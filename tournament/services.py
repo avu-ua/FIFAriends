@@ -33,6 +33,7 @@ KNOCKOUT_STAGES = (
     ("FINAL", "Final"),
 )
 FINISHED_STATUSES = {"FINISHED", "AWARDED"}
+REFUNDED_STATUSES = {"CANCELLED"}
 ZURICH_TIMEZONE = ZoneInfo("Europe/Zurich")
 STAGE_LABELS = {
     "LAST_32": "Round of 32",
@@ -156,7 +157,8 @@ def refresh_snapshot(force=False):
 
 
 def get_snapshot():
-    return refresh_snapshot(force=False)
+    snapshot, _ = CompetitionSnapshot.objects.get_or_create(key=SNAPSHOT_KEY)
+    return snapshot
 
 
 def _safe_crest(value):
@@ -422,8 +424,12 @@ def build_schedule(payload):
                 "away": away,
                 "home_score": home_score if has_result else None,
                 "away_score": away_score if has_result else None,
+                "settlement_home_score": home_score if has_result else None,
+                "settlement_away_score": away_score if has_result else None,
                 "home_winner": has_result and winner == "HOME_TEAM",
                 "away_winner": has_result and winner == "AWAY_TEAM",
+                "status": match.get("status") or "",
+                "is_refunded": match.get("status") in REFUNDED_STATUSES,
             }
         )
 
@@ -475,3 +481,119 @@ def match_by_id(payload, match_id):
         ),
         None,
     )
+
+
+def _allocate_integer_points(total, bets):
+    ordered = sorted(bets, key=lambda bet: (bet.created_at, bet.pk))
+    if not ordered:
+        return {}
+    share, remainder = divmod(total, len(ordered))
+    return {
+        bet.pk: share + int(index < remainder)
+        for index, bet in enumerate(ordered)
+    }
+
+
+def _is_second_prize(prediction, home_score, away_score):
+    predicted_home, predicted_away = prediction
+    if home_score > away_score:
+        return predicted_home > predicted_away and predicted_home == home_score
+    if away_score > home_score:
+        return predicted_away > predicted_home and predicted_away == away_score
+    return False
+
+
+def calculate_settlements(payload, bets):
+    matches = {str(match["id"]): match for match in build_schedule(payload)}
+    bets_by_match = {}
+    for bet in bets:
+        if bet.prediction is not None:
+            bets_by_match.setdefault(str(bet.match_id), []).append(bet)
+
+    settlements = []
+    for match_id, match in matches.items():
+        has_result = (
+            match["settlement_home_score"] is not None
+            and match["settlement_away_score"] is not None
+        )
+        if not has_result and not match["is_refunded"]:
+            continue
+        match_bets = bets_by_match.get(match_id, [])
+
+        participants = []
+        by_bet_id = {}
+        for bet in sorted(match_bets, key=lambda item: (item.created_at, item.pk)):
+            participant = {
+                "bet": bet,
+                "user": bet.user,
+                "prediction": bet.prediction,
+                "bet_price": -100,
+                "win_points": 0,
+                "second_prize_points": 0,
+                "returned_points": 0,
+                "balance": -100,
+                "is_winner": False,
+                "is_second_prize_winner": False,
+            }
+            participants.append(participant)
+            by_bet_id[bet.pk] = participant
+
+        pot = len(match_bets) * 100
+        if match["is_refunded"]:
+            returned = _allocate_integer_points(pot, match_bets)
+            for bet_id, points in returned.items():
+                by_bet_id[bet_id]["returned_points"] = points
+        else:
+            home_score = match["settlement_home_score"]
+            away_score = match["settlement_away_score"]
+            exact_winners = [
+                bet for bet in match_bets if bet.prediction == (home_score, away_score)
+            ]
+            if exact_winners:
+                winnings = _allocate_integer_points(pot, exact_winners)
+                for bet_id, points in winnings.items():
+                    by_bet_id[bet_id]["win_points"] = points
+                    by_bet_id[bet_id]["is_winner"] = True
+            else:
+                second_winners = [
+                    bet
+                    for bet in match_bets
+                    if _is_second_prize(bet.prediction, home_score, away_score)
+                ]
+                if second_winners:
+                    second_pool = pot // 2
+                    returned_pool = pot - second_pool
+                    second_prizes = _allocate_integer_points(
+                        second_pool,
+                        second_winners,
+                    )
+                    returned = _allocate_integer_points(returned_pool, match_bets)
+                    for bet_id, points in second_prizes.items():
+                        by_bet_id[bet_id]["second_prize_points"] = points
+                        by_bet_id[bet_id]["is_second_prize_winner"] = True
+                    for bet_id, points in returned.items():
+                        by_bet_id[bet_id]["returned_points"] = points
+                else:
+                    returned = _allocate_integer_points(pot, match_bets)
+                    for bet_id, points in returned.items():
+                        by_bet_id[bet_id]["returned_points"] = points
+
+        for participant in participants:
+            participant["balance"] = (
+                participant["bet_price"]
+                + participant["win_points"]
+                + participant["second_prize_points"]
+                + participant["returned_points"]
+            )
+
+        settlements.append(
+            {
+                "match": match,
+                "participants": participants,
+                "pot": pot,
+                "is_refunded": match["is_refunded"],
+            }
+        )
+
+    settlements.sort(key=lambda item: item["match"]["kickoff"], reverse=True)
+    return settlements

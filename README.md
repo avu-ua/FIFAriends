@@ -19,8 +19,9 @@ Gmail app password in `.env`.
 ## World Cup data
 
 Set `FOOTBALL_DATA_API_TOKEN` in `.env` to a football-data.org v4 API token.
-The app requests `WC` matches for season `2026`, derives group standings from
-finished matches, and caches the response for one hour.
+The hourly refresh command requests `WC` matches for season `2026` and stores
+the response in the database. Web page requests only read that stored snapshot
+and never contact football-data.org directly.
 
 Schedule venues fall back to `tournament/data/world_cup_2026_venues.json`,
 generated from `FIFA_World_Cup_2026_match_schedule.xlsx`, which was prepared

@@ -13,6 +13,7 @@
   <script src="{% static 'js/schedules.js' %}" defer></script>
   <script src="{% static 'js/rules.js' %}" defer></script>
   <script src="{% static 'js/biddings.js' %}" defer></script>
+  <script src="{% static 'js/outcomes.js' %}" defer></script>
   <script src="{% static 'js/messages.js' %}" defer></script>
 </head>
 <body{% if user.is_authenticated %} data-user-id="{{ user.pk }}"{% endif %}>
@@ -41,7 +42,7 @@
           <a class="nav-link{% if request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'knockouts' %} active{% endif %}" data-nav-key="standings" href="{% url 'tournament:index' %}"{% if request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'knockouts' %} aria-current="page"{% endif %}>Standings</a>
           <a class="nav-link{% if request.resolver_match.url_name == 'schedules' %} active{% endif %}" data-nav-key="schedules" href="{% url 'tournament:schedules' %}"{% if request.resolver_match.url_name == 'schedules' %} aria-current="page"{% endif %}>Schedules</a>
           <a class="nav-link{% if request.resolver_match.url_name == 'open-biddings' %} active{% endif %}" data-nav-key="make-bet" href="{% url 'tournament:open-biddings' %}"{% if request.resolver_match.url_name == 'open-biddings' %} aria-current="page"{% endif %}>Make Bet</a>
-          <a class="nav-link" data-nav-key="results" href="/#/">Results</a>
+          <a class="nav-link{% if request.resolver_match.url_name == 'outcomes' or request.resolver_match.url_name == 'pending-bids' or request.resolver_match.url_name == 'played-bids' %} active{% endif %}" data-nav-key="outcomes" href="{% url 'tournament:outcomes' %}"{% if request.resolver_match.url_name == 'outcomes' or request.resolver_match.url_name == 'pending-bids' or request.resolver_match.url_name == 'played-bids' %} aria-current="page"{% endif %}>Outcomes</a>
           {% if user.is_admin %}
             <a class="nav-link{% if request.resolver_match.url_name == 'admin-panel' or request.resolver_match.url_name == 'approve-user' %} active{% endif %}" href="{% url 'accounts:admin-panel' %}"{% if request.resolver_match.url_name == 'admin-panel' or request.resolver_match.url_name == 'approve-user' %} aria-current="page"{% endif %}>Admin</a>
           {% endif %}
@@ -58,7 +59,7 @@
         <a class="nav-link{% if request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'knockouts' %} active{% endif %}" data-nav-key="standings" href="{% url 'tournament:index' %}"{% if request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'knockouts' %} aria-current="page"{% endif %}>Standings</a>
         <a class="nav-link{% if request.resolver_match.url_name == 'schedules' %} active{% endif %}" data-nav-key="schedules" href="{% url 'tournament:schedules' %}"{% if request.resolver_match.url_name == 'schedules' %} aria-current="page"{% endif %}>Schedules</a>
         <a class="nav-link{% if request.resolver_match.url_name == 'open-biddings' %} active{% endif %}" data-nav-key="make-bet" href="{% url 'tournament:open-biddings' %}"{% if request.resolver_match.url_name == 'open-biddings' %} aria-current="page"{% endif %}>Make Bet</a>
-        <a class="nav-link" data-nav-key="results" href="/#/">Results</a>
+        <a class="nav-link{% if request.resolver_match.url_name == 'outcomes' or request.resolver_match.url_name == 'pending-bids' or request.resolver_match.url_name == 'played-bids' %} active{% endif %}" data-nav-key="outcomes" href="{% url 'tournament:outcomes' %}"{% if request.resolver_match.url_name == 'outcomes' or request.resolver_match.url_name == 'pending-bids' or request.resolver_match.url_name == 'played-bids' %} aria-current="page"{% endif %}>Outcomes</a>
         {% if user.is_admin %}
           <a class="nav-link{% if request.resolver_match.url_name == 'admin-panel' or request.resolver_match.url_name == 'approve-user' %} active{% endif %}" href="{% url 'accounts:admin-panel' %}"{% if request.resolver_match.url_name == 'admin-panel' or request.resolver_match.url_name == 'approve-user' %} aria-current="page"{% endif %}>Admin</a>
         {% endif %}

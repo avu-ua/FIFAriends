@@ -13,6 +13,8 @@ from .services import (
     build_group_tables,
     build_knockout_stages,
     build_schedule,
+    calculate_settlements,
+    get_snapshot,
     refresh_snapshot,
 )
 
@@ -313,6 +315,15 @@ class TournamentTests(TestCase):
         self.assertEqual(snapshot.last_error, "Previous API error")
         fetch_matches.assert_not_called()
 
+    @patch(
+        "tournament.services._fetch_matches",
+        side_effect=AssertionError("Page reads must not call the API."),
+    )
+    def test_cached_snapshot_reads_never_call_api(self, fetch_matches):
+        snapshot = get_snapshot()
+        self.assertEqual(snapshot.payload, {})
+        fetch_matches.assert_not_called()
+
     def test_navigation_is_available_to_standard_users(self):
         response = self.client.get(reverse("home"))
         for label in (
@@ -320,10 +331,10 @@ class TournamentTests(TestCase):
             "Schedules",
             "Betting Rules",
             "Make Bet",
-            "Results",
+            "Outcomes",
         ):
             self.assertContains(response, label)
-        self.assertContains(response, 'href="/#/"')
+        self.assertContains(response, reverse("tournament:outcomes"))
         self.assertContains(response, reverse("tournament:schedules"))
         self.assertContains(response, reverse("tournament:rules"))
 
@@ -367,6 +378,266 @@ class TournamentTests(TestCase):
 
     def betting_now(self):
         return datetime(2026, 6, 7, 12, 0, tzinfo=datetime_timezone.utc)
+
+    def settlement_payload(
+        self,
+        *,
+        match_id=9001,
+        status="FINISHED",
+        home_score=2,
+        away_score=1,
+        penalties=None,
+    ):
+        winner = None
+        if home_score is not None and away_score is not None:
+            winner = (
+                "HOME_TEAM"
+                if home_score > away_score
+                else "AWAY_TEAM" if away_score > home_score else "DRAW"
+            )
+        score = {
+            "winner": winner,
+            "fullTime": {"home": home_score, "away": away_score},
+        }
+        if penalties is not None:
+            score["penalties"] = {
+                "home": penalties[0],
+                "away": penalties[1],
+            }
+        return {
+            "matches": [
+                {
+                    "id": match_id,
+                    "utcDate": "2026-06-11T18:00:00Z",
+                    "status": status,
+                    "stage": "GROUP_STAGE",
+                    "group": "GROUP_A",
+                    "homeTeam": {
+                        "id": 10,
+                        "name": "Mexico",
+                        "shortName": "Mexico",
+                        "tla": "MEX",
+                    },
+                    "awayTeam": {
+                        "id": 20,
+                        "name": "USA",
+                        "shortName": "USA",
+                        "tla": "USA",
+                    },
+                    "score": score,
+                }
+            ]
+        }
+
+    def create_bet(self, user, match_id, prediction, created_at):
+        bet = Bet(user=user, match_id=match_id)
+        bet.prediction = prediction
+        bet.save()
+        Bet.objects.filter(pk=bet.pk).update(created_at=created_at)
+        bet.refresh_from_db()
+        return bet
+
+    def test_exact_winner_remainder_goes_to_earliest_qualifying_bidder(self):
+        users = [self.user]
+        for index in range(2, 5):
+            users.append(
+                User.objects.create_user(
+                    f"player{index}@example.com",
+                    f"Player {index}",
+                    "WorldCup!2026",
+                    is_active=True,
+                )
+            )
+        created = self.betting_now()
+        predictions = [(2, 1), (2, 1), (2, 1), (0, 0)]
+        for index, (user, prediction) in enumerate(zip(users, predictions)):
+            self.create_bet(
+                user,
+                9001,
+                prediction,
+                created + timedelta(seconds=index),
+            )
+
+        settlement = calculate_settlements(
+            self.settlement_payload(),
+            Bet.objects.select_related("user").all(),
+        )[0]
+        participants = settlement["participants"]
+        self.assertEqual(
+            [participant["win_points"] for participant in participants],
+            [134, 133, 133, 0],
+        )
+        self.assertEqual(
+            [participant["balance"] for participant in participants],
+            [34, 33, 33, -100],
+        )
+        self.assertEqual(sum(item["balance"] for item in participants), 0)
+
+    def test_second_prize_distribution_is_integer_and_zero_sum(self):
+        users = [self.user]
+        for index in range(2, 6):
+            users.append(
+                User.objects.create_user(
+                    f"second{index}@example.com",
+                    f"Second {index}",
+                    "WorldCup!2026",
+                    is_active=True,
+                )
+            )
+        created = self.betting_now()
+        predictions = [(2, 0), (2, 0), (2, 0), (1, 0), (0, 0)]
+        for index, (user, prediction) in enumerate(zip(users, predictions)):
+            self.create_bet(
+                user,
+                9001,
+                prediction,
+                created + timedelta(seconds=index),
+            )
+
+        participants = calculate_settlements(
+            self.settlement_payload(),
+            Bet.objects.select_related("user").all(),
+        )[0]["participants"]
+        self.assertEqual(
+            [item["second_prize_points"] for item in participants],
+            [84, 83, 83, 0, 0],
+        )
+        self.assertEqual(
+            [item["returned_points"] for item in participants],
+            [50, 50, 50, 50, 50],
+        )
+        self.assertEqual(
+            [item["balance"] for item in participants],
+            [34, 33, 33, -50, -50],
+        )
+        self.assertEqual(sum(item["balance"] for item in participants), 0)
+
+    def test_shootout_goals_are_added_to_settlement_score(self):
+        friend = User.objects.create_user(
+            "shootout@example.com",
+            "Shootout",
+            "WorldCup!2026",
+            is_active=True,
+        )
+        created = self.betting_now()
+        self.create_bet(self.user, 9001, (1, 1), created)
+        self.create_bet(friend, 9001, (6, 5), created + timedelta(seconds=1))
+
+        settlement = calculate_settlements(
+            self.settlement_payload(
+                home_score=6,
+                away_score=5,
+                penalties=(5, 4),
+            ),
+            Bet.objects.select_related("user").all(),
+        )[0]
+        self.assertEqual(settlement["match"]["settlement_home_score"], 6)
+        self.assertEqual(settlement["match"]["settlement_away_score"], 5)
+        self.assertFalse(settlement["participants"][0]["is_winner"])
+        self.assertTrue(settlement["participants"][1]["is_winner"])
+
+    def test_cancelled_match_refunds_every_stake(self):
+        friend = User.objects.create_user(
+            "refund@example.com",
+            "Refund",
+            "WorldCup!2026",
+            is_active=True,
+        )
+        created = self.betting_now()
+        self.create_bet(self.user, 9001, (1, 0), created)
+        self.create_bet(friend, 9001, (0, 1), created + timedelta(seconds=1))
+        payload = self.settlement_payload(
+            status="CANCELLED",
+            home_score=None,
+            away_score=None,
+        )
+
+        participants = calculate_settlements(
+            payload,
+            Bet.objects.select_related("user").all(),
+        )[0]["participants"]
+        self.assertEqual([item["returned_points"] for item in participants], [100, 100])
+        self.assertEqual([item["balance"] for item in participants], [0, 0])
+
+    def test_outcomes_index_links_to_pending_and_played_bids(self):
+        response = self.client.get(reverse("tournament:outcomes"))
+        self.assertContains(response, "Pending bids")
+        self.assertContains(response, "Played bids")
+        self.assertContains(response, reverse("tournament:pending-bids"))
+        self.assertContains(response, reverse("tournament:played-bids"))
+        self.assertContains(response, 'aria-current="page"')
+
+    @patch("tournament.views.get_snapshot")
+    @patch("tournament.views.timezone.now")
+    def test_pending_bids_show_prediction_jackpot_and_status(
+        self,
+        now_mock,
+        get_snapshot,
+    ):
+        now = self.betting_now()
+        now_mock.return_value = now
+        payload = self.betting_payload(now, [timedelta(hours=2)])
+        get_snapshot.return_value = SimpleNamespace(
+            payload=payload,
+            fetched_at=now,
+            last_error="",
+        )
+        match_id = payload["matches"][0]["id"]
+        friend = User.objects.create_user(
+            "pending@example.com",
+            "Pending Friend",
+            "WorldCup!2026",
+            is_active=True,
+        )
+        self.create_bet(self.user, match_id, (2, 1), now)
+        self.create_bet(friend, match_id, (0, 0), now + timedelta(seconds=1))
+
+        response = self.client.get(reverse("tournament:pending-bids"))
+        self.assertContains(response, "Home 1")
+        self.assertContains(response, "Away 1")
+        self.assertContains(response, "200")
+        self.assertContains(response, "Editable until")
+        self.assertContains(response, "See Played Bids")
+
+    @patch("tournament.views.get_snapshot")
+    def test_played_bids_show_summary_and_detailed_zero_sum_rows(
+        self,
+        get_snapshot,
+    ):
+        payload = self.settlement_payload()
+        get_snapshot.return_value = SimpleNamespace(
+            payload=payload,
+            fetched_at=self.betting_now(),
+            last_error="",
+        )
+        friend = User.objects.create_user(
+            "played@example.com",
+            "Played Friend",
+            "WorldCup!2026",
+            is_active=True,
+        )
+        never_bet = User.objects.create_user(
+            "never@example.com",
+            "Never Bet",
+            "WorldCup!2026",
+            is_active=True,
+        )
+        created = self.betting_now()
+        self.create_bet(self.user, 9001, (2, 1), created)
+        self.create_bet(friend, 9001, (0, 0), created + timedelta(seconds=1))
+
+        response = self.client.get(reverse("tournament:played-bids"))
+        self.assertContains(response, "Summary")
+        self.assertContains(response, "Detailed")
+        self.assertContains(response, "Number of bets")
+        self.assertContains(response, "Points balance")
+        self.assertContains(response, self.user.nickname)
+        self.assertContains(response, friend.nickname)
+        self.assertNotContains(response, never_bet.nickname)
+        self.assertContains(response, "Clean win points")
+        self.assertContains(response, "Returned points")
+        self.assertContains(response, 'data-outcome-toggle="match-9001"')
+        self.assertContains(response, "See Pending Bids")
 
     @patch("tournament.views.get_snapshot")
     @patch("tournament.views.timezone.now")

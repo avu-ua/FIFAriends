@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Pending bids · FIFAriends{% endblock %}
+{% block content %}
+<section class="standings-page outcomes-page">
+  <header class="standings-heading">
+    <div>
+      <div class="eyebrow">Outcomes</div>
+      <h1>Pending bids</h1>
+      <p class="schedule-timezone">Kickoff times and deadlines are shown in CET/Zurich time.</p>
+    </div>
+    <a class="btn btn-secondary" href="{% url 'tournament:played-bids' %}">See Played Bids</a>
+  </header>
+
+  {% if snapshot.fetched_at %}
+    <p class="data-updated">Updated {{ snapshot.fetched_at|date:"j M Y, H:i T" }}</p>
+  {% endif %}
+
+  {% if rows %}
+    <div class="outcome-table-card pending-table-card">
+      <div class="outcome-table-wrap">
+        <table class="outcome-table pending-table">
+          <thead>
+            <tr>
+              <th scope="col">Kickoff</th>
+              <th scope="col">Team 1 prediction</th>
+              <th scope="col">Team 2 prediction</th>
+              <th scope="col">Jackpot</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in rows %}
+              <tr>
+                <td><time datetime="{{ row.match.kickoff|date:'c' }}">{{ row.match.kickoff|date:"d.m.Y" }}<br>{{ row.match.kickoff|date:"H:i" }}</time></td>
+                <td>
+                  <span class="outcome-team">
+                    {% if row.match.home.crest %}<img src="{{ row.match.home.crest }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+                    <span>{{ row.match.home.name }}</span>
+                    <b>{{ row.home_prediction }}</b>
+                  </span>
+                </td>
+                <td>
+                  <span class="outcome-team">
+                    {% if row.match.away.crest %}<img src="{{ row.match.away.crest }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+                    <span>{{ row.match.away.name }}</span>
+                    <b>{{ row.away_prediction }}</b>
+                  </span>
+                </td>
+                <td class="outcome-points">{{ row.jackpot }}</td>
+                <td>{% if row.is_final %}<strong>Final</strong>{% else %}Editable until<br>{{ row.deadline|date:"d.m.Y @ H:i" }}{% endif %}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="pending-mobile-list">
+      {% for row in rows %}
+        <article class="pending-mobile-card">
+          <header>
+            <strong>{{ row.match.stage }}</strong>
+            <time datetime="{{ row.match.kickoff|date:'c' }}">{{ row.match.kickoff|date:"d.m.Y @ H:i" }}</time>
+          </header>
+          <div class="pending-mobile-match">
+            <span class="outcome-team">
+              {% if row.match.home.crest %}<img src="{{ row.match.home.crest }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+              <span>{{ row.match.home.name }}</span>
+              <b>{{ row.home_prediction }}</b>
+            </span>
+            <span class="outcome-team">
+              {% if row.match.away.crest %}<img src="{{ row.match.away.crest }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+              <span>{{ row.match.away.name }}</span>
+              <b>{{ row.away_prediction }}</b>
+            </span>
+          </div>
+          <dl>
+            <div><dt>Jackpot</dt><dd>{{ row.jackpot }} points</dd></div>
+            <div><dt>Status</dt><dd>{% if row.is_final %}<strong>Final</strong>{% else %}Editable until {{ row.deadline|date:"d.m.Y @ H:i" }}{% endif %}</dd></div>
+          </dl>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="data-notice">You have no pending bids.</div>
+  {% endif %}
+</section>
+{% endblock %}

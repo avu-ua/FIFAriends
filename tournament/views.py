@@ -17,6 +17,7 @@ from .services import (
     build_group_tables,
     build_knockout_stages,
     build_schedule,
+    calculate_settlements,
     get_snapshot,
     match_by_id,
     nearest_future_match,
@@ -70,6 +71,141 @@ def schedules(request):
 @login_required
 def rules(request):
     return render(request, "tournament/rules.html")
+
+
+@login_required
+def outcomes(request):
+    return render(request, "tournament/outcomes.html")
+
+
+@login_required
+def pending_bids(request):
+    snapshot = get_snapshot()
+    matches = {str(match["id"]): match for match in build_schedule(snapshot.payload)}
+    all_match_ids = [int(match_id) for match_id in matches if match_id.isdigit()]
+    bet_counts = {
+        row["match_id"]: row["total"]
+        for row in Bet.objects.filter(match_id__in=all_match_ids)
+        .values("match_id")
+        .annotate(total=Count("id"))
+    }
+    rows = []
+    now = timezone.now()
+    for bet in Bet.objects.filter(user=request.user).order_by("created_at", "pk"):
+        match = matches.get(str(bet.match_id))
+        if not match or bet.prediction is None:
+            continue
+        is_settled = (
+            match["settlement_home_score"] is not None
+            and match["settlement_away_score"] is not None
+        ) or match["is_refunded"]
+        if is_settled:
+            continue
+        deadline = betting_deadline(match)
+        rows.append(
+            {
+                "match": match,
+                "home_prediction": bet.prediction[0],
+                "away_prediction": bet.prediction[1],
+                "jackpot": bet_counts.get(bet.match_id, 0) * 100,
+                "deadline": deadline,
+                "is_final": now >= deadline,
+            }
+        )
+    rows.sort(key=lambda row: row["match"]["kickoff"])
+    return render(
+        request,
+        "tournament/pending_bids.html",
+        {"rows": rows, "snapshot": snapshot},
+    )
+
+
+@login_required
+def played_bids(request):
+    snapshot = get_snapshot()
+    bets = list(Bet.objects.select_related("user").order_by("created_at", "pk"))
+    settlements = calculate_settlements(snapshot.payload, bets)
+
+    users_by_id = {}
+    for settlement in settlements:
+        for participant in settlement["participants"]:
+            users_by_id[participant["user"].pk] = participant["user"]
+    users = sorted(users_by_id.values(), key=lambda user: user.nickname.casefold())
+
+    summary_by_user = {
+        user.pk: {
+            "user": user,
+            "number_of_bets": 0,
+            "number_of_wins": 0,
+            "number_of_second_prize_wins": 0,
+            "points_balance": 0,
+        }
+        for user in users
+    }
+    detailed_rows = []
+    for settlement in settlements:
+        participants = {
+            participant["user"].pk: participant
+            for participant in settlement["participants"]
+        }
+        cells = []
+        for user in users:
+            participant = participants.get(user.pk)
+            if participant:
+                summary = summary_by_user[user.pk]
+                summary["number_of_bets"] += 1
+                summary["number_of_wins"] += int(participant["is_winner"])
+                summary["number_of_second_prize_wins"] += int(
+                    participant["is_second_prize_winner"]
+                )
+                summary["points_balance"] += participant["balance"]
+                cells.append({**participant, "did_bet": True})
+            else:
+                cells.append(
+                    {
+                        "user": user,
+                        "did_bet": False,
+                        "bet_price": 0,
+                        "win_points": 0,
+                        "second_prize_points": 0,
+                        "returned_points": 0,
+                        "balance": 0,
+                    }
+                )
+        detailed_rows.append({**settlement, "cells": cells})
+
+    summaries = list(summary_by_user.values())
+    summary_lines = [
+        {
+            "label": "Number of bets",
+            "values": [summary["number_of_bets"] for summary in summaries],
+        },
+        {
+            "label": "Number of wins",
+            "values": [summary["number_of_wins"] for summary in summaries],
+        },
+        {
+            "label": "Number of second-prize wins",
+            "values": [
+                summary["number_of_second_prize_wins"] for summary in summaries
+            ],
+        },
+        {
+            "label": "Points balance",
+            "values": [summary["points_balance"] for summary in summaries],
+            "is_balance": True,
+        },
+    ]
+    return render(
+        request,
+        "tournament/played_bids.html",
+        {
+            "users": users,
+            "summary_lines": summary_lines,
+            "settlements": detailed_rows,
+            "snapshot": snapshot,
+        },
+    )
 
 
 @login_required

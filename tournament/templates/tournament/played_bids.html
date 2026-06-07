@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Played bids · FIFAriends{% endblock %}
+{% block content %}
+<section class="standings-page outcomes-page">
+  <header class="standings-heading">
+    <div>
+      <div class="eyebrow">Outcomes</div>
+      <h1>Played bids</h1>
+    </div>
+    <a class="btn btn-secondary" href="{% url 'tournament:pending-bids' %}">See Pending Bids</a>
+  </header>
+
+  {% if snapshot.fetched_at %}
+    <p class="data-updated">Updated {{ snapshot.fetched_at|date:"j M Y, H:i T" }}</p>
+  {% endif %}
+
+  {% if settlements %}
+    <div class="outcome-sections">
+      <details class="outcome-section">
+        <summary><span>Summary</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+        <div class="outcome-section-body outcome-table-wrap">
+          {% if users %}
+            <table class="outcome-table played-summary-table">
+              <thead>
+                <tr>
+                  <th scope="col"><span class="sr-only">Description</span></th>
+                  {% for user in users %}<th scope="col">{{ user.nickname }}</th>{% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for line in summary_lines %}
+                  <tr{% if line.is_balance %} class="points-balance-row"{% endif %}>
+                    <th scope="row">{{ line.label }}</th>
+                    {% for value in line.values %}<td>{{ value }}</td>{% endfor %}
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          {% else %}
+            <p class="outcome-empty-copy">No users have a settled bid yet.</p>
+          {% endif %}
+        </div>
+      </details>
+
+      <details class="outcome-section" open>
+        <summary><span>Detailed</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+        <div class="outcome-section-body">
+          <h2 class="outcome-subheading">Bids</h2>
+          <div class="outcome-table-wrap">
+            <table class="outcome-table played-bids-table">
+              <thead>
+                <tr>
+                  <th scope="col">Matches</th>
+                  {% for user in users %}<th scope="col">{{ user.nickname }}</th>{% endfor %}
+                </tr>
+              </thead>
+              <tbody>
+                {% for settlement in settlements %}
+                  <tr class="played-match-row">
+                    <th scope="row">
+                      <button type="button" class="played-match-toggle" data-outcome-toggle="match-{{ settlement.match.id }}" aria-expanded="false">
+                        <time datetime="{{ settlement.match.kickoff|date:'c' }}">{{ settlement.match.kickoff|date:"d.m.y" }}</time>
+                        <span class="played-match-teams">
+                          {% if settlement.match.home.crest %}<img src="{{ settlement.match.home.crest }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+                          {{ settlement.match.home.tla|default:"TBD" }}
+                          <span>v</span>
+                          {{ settlement.match.away.tla|default:"TBD" }}
+                          {% if settlement.match.away.crest %}<img src="{{ settlement.match.away.crest }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+                        </span>
+                        <span class="stage-chevron" aria-hidden="true"></span>
+                      </button>
+                    </th>
+                    {% for cell in settlement.cells %}<td>{% if cell.did_bet %}{{ cell.balance }}{% else %}–{% endif %}</td>{% endfor %}
+                  </tr>
+                  <tr id="match-{{ settlement.match.id }}" class="played-match-detail" hidden>
+                    <td colspan="{{ users|length|add:'1' }}">
+                      {% if settlement.cells %}
+                        <div class="played-detail-grid">
+                          {% for cell in settlement.cells %}
+                            <section>
+                              <h3>{{ cell.user.nickname }}</h3>
+                              {% if cell.did_bet %}
+                                <dl>
+                                  <div><dt>Bet price</dt><dd>{{ cell.bet_price }}</dd></div>
+                                  <div><dt>Clean win points</dt><dd>{{ cell.win_points }}</dd></div>
+                                  <div><dt>Second prize points</dt><dd>{{ cell.second_prize_points }}</dd></div>
+                                  <div><dt>Returned points</dt><dd>{{ cell.returned_points }}</dd></div>
+                                </dl>
+                              {% else %}
+                                <p>No bet for this match.</p>
+                              {% endif %}
+                            </section>
+                          {% endfor %}
+                        </div>
+                      {% else %}
+                        <p class="outcome-empty-copy">No bids were placed for this match.</p>
+                      {% endif %}
+                    </td>
+                  </tr>
+                {% empty %}
+                  <tr><td colspan="{{ users|length|add:'1' }}">No settled bids yet.</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </div>
+  {% else %}
+    <div class="data-notice">No bids have been settled yet.</div>
+  {% endif %}
+</section>
+{% endblock %}
