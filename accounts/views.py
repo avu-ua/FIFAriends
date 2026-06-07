@@ -7,7 +7,7 @@ from django.db import transaction
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_http_methods, require_POST
 
 from .crypto import blind_index
 from .forms import CodeForm, EmailForm, LoginForm, PasswordChangeForm, SignupForm
@@ -15,7 +15,20 @@ from .models import RegistrationCode, User
 from .services import generated_password, issue_registration_code
 
 
+@require_http_methods(["GET", "POST"])
+def terms(request):
+    if request.method == "POST":
+        if request.POST.get("decision") == "agree":
+            request.session["terms_accepted"] = True
+            return redirect("accounts:signup")
+        return redirect("accounts:login")
+    return render(request, "accounts/terms.html")
+
+
 def signup(request):
+    if not request.session.get("terms_accepted"):
+        return redirect("accounts:terms")
+
     allow_admin = not User.objects.filter(is_admin=True).exists()
     form = SignupForm(request.POST or None, allow_admin=allow_admin)
     if request.method == "POST" and form.is_valid():
@@ -37,6 +50,7 @@ def signup(request):
                 )
                 issue_registration_code(user, purpose)
                 request.session["pending_registration_id"] = user.pk
+                request.session.pop("terms_accepted", None)
                 return redirect(
                     "accounts:verify-admin"
                     if wants_admin

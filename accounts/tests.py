@@ -24,6 +24,13 @@ from .services import issue_registration_code
 class AccountFlowTests(TestCase):
     strong_password = "WorldCup!2026"
 
+    def accept_terms(self):
+        response = self.client.post(
+            reverse("accounts:terms"),
+            {"decision": "agree"},
+        )
+        self.assertRedirects(response, reverse("accounts:signup"))
+
     def create_admin(self):
         return User.objects.create_user(
             "owner@example.com",
@@ -35,6 +42,7 @@ class AccountFlowTests(TestCase):
         )
 
     def test_initial_admin_registration_and_resend(self):
+        self.accept_terms()
         response = self.client.post(
             reverse("accounts:signup"),
             {
@@ -64,6 +72,7 @@ class AccountFlowTests(TestCase):
 
     def test_standard_registration_is_approved_without_identity_disclosure(self):
         admin = self.create_admin()
+        self.accept_terms()
         response = self.client.post(
             reverse("accounts:signup"),
             {
@@ -212,6 +221,7 @@ class AccountFlowTests(TestCase):
         self.assertRedirects(response, reverse("home"))
 
     def test_password_complexity_is_enforced(self):
+        self.accept_terms()
         response = self.client.post(
             reverse("accounts:signup"),
             {
@@ -225,3 +235,31 @@ class AccountFlowTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "uppercase letter")
         self.assertFalse(User.objects.exists())
+
+    def test_signup_requires_terms_acceptance(self):
+        response = self.client.get(reverse("accounts:signup"))
+        self.assertRedirects(response, reverse("accounts:terms"))
+
+        response = self.client.get(reverse("accounts:login"))
+        self.assertContains(response, reverse("accounts:terms"))
+        self.assertNotContains(
+            response,
+            f'href="{reverse("accounts:signup")}"',
+        )
+
+    def test_terms_cancel_and_acceptance(self):
+        response = self.client.get(reverse("accounts:terms"))
+        self.assertContains(response, "Welcome to FIFAriends")
+        self.assertContains(response, "Agree &amp; continue", html=True)
+
+        response = self.client.post(
+            reverse("accounts:terms"),
+            {"decision": "cancel"},
+        )
+        self.assertRedirects(response, reverse("accounts:login"))
+        self.assertNotIn("terms_accepted", self.client.session)
+
+        self.accept_terms()
+        response = self.client.get(reverse("accounts:signup"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Create your account")

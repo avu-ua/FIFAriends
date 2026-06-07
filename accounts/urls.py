@@ -6,6 +6,7 @@ from . import views
 app_name = "accounts"
 
 urlpatterns = [
+    path("terms/", views.terms, name="terms"),
     path("signup/", views.signup, name="signup"),
     path("signup/pending/", views.signup_pending, name="signup-pending"),
     path("signup/admin/verify/", views.verify_admin, name="verify-admin"),

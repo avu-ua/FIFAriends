@@ -191,6 +191,7 @@ button, input { font: inherit; }
   box-shadow: var(--shadow);
 }
 .content-card { width: min(100%, 760px); }
+.terms-card { width: min(100%, 880px); }
 .hero-card { position: relative; width: min(100%, 760px); overflow: hidden; }
 h1 { margin: 7px 0 12px; font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1; letter-spacing: -.055em; }
 .signup-card h1 { font-size: clamp(2rem, 5.2vw, 2.75rem); white-space: nowrap; }
@@ -304,6 +305,25 @@ p { line-height: 1.65; }
 .status-icon { width: 64px; height: 64px; display: grid; place-items: center; margin: 0 auto 20px; border-radius: 50%; color: var(--green-950); background: var(--lime); font-size: 1.6rem; }
 .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding-top: 22px; border-top: 1px solid #dbe4df; }
 .setting-row p { margin: 0; color: var(--muted); }
+.terms-lead { margin: 0 0 30px; color: var(--muted); font-size: 1.05rem; }
+.terms-content { display: grid; gap: 24px; }
+.terms-content section { padding-top: 22px; border-top: 1px solid #dbe4df; }
+.terms-content h2 { color: var(--green-800); font-size: 1.15rem; }
+.terms-content p { margin: 8px 0 0; }
+.terms-content ul { margin: 10px 0 0; padding-left: 22px; }
+.terms-content li { margin: 8px 0; line-height: 1.55; }
+.terms-actions {
+  display: grid;
+  grid-template-columns: minmax(130px, .45fr) minmax(190px, 1fr);
+  gap: 14px;
+  margin-top: 32px;
+}
+.btn-cancel {
+  border: 1px solid #b9c8c0;
+  color: var(--ink);
+  background: transparent;
+}
+.btn-cancel:hover { background: #edf3ef; }
 .admin-card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -433,6 +453,7 @@ footer { position: relative; z-index: 1; padding: 0 20px 22px; color: rgba(255,2
   }
   .card-links, .setting-row { align-items: stretch; flex-direction: column; }
   .setting-row .btn { width: 100%; }
+  .terms-actions { grid-template-columns: 1fr; }
 }
 
 @media (orientation: portrait) {
