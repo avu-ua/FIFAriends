@@ -424,6 +424,50 @@ class TournamentTests(TestCase):
 
     @patch("tournament.views.get_snapshot")
     @patch("tournament.views.timezone.now")
+    def test_bet_participation_text_reflects_active_bets(
+        self,
+        now_mock,
+        get_snapshot,
+    ):
+        now = self.betting_now()
+        now_mock.return_value = now
+        payload = self.betting_payload(now, [timedelta(hours=2)])
+        get_snapshot.return_value = SimpleNamespace(
+            payload=payload,
+            fetched_at=now,
+            last_error="",
+        )
+        match_id = payload["matches"][0]["id"]
+
+        response = self.client.get(reverse("tournament:open-biddings"))
+        self.assertContains(response, "No bids yet for this match")
+
+        friend = User.objects.create_user(
+            "friend@example.com",
+            "Friend",
+            "WorldCup!2026",
+            is_active=True,
+        )
+        friend_bet = Bet(user=friend, match_id=match_id)
+        friend_bet.prediction = (1, 0)
+        friend_bet.save()
+
+        response = self.client.get(reverse("tournament:open-biddings"))
+        self.assertContains(response, "1 friend made a bet")
+
+        user_bet = Bet(user=self.user, match_id=match_id)
+        user_bet.prediction = (2, 1)
+        user_bet.save()
+
+        response = self.client.get(reverse("tournament:open-biddings"))
+        self.assertContains(response, "You and 1 friend made bets")
+
+        friend_bet.delete()
+        response = self.client.get(reverse("tournament:open-biddings"))
+        self.assertContains(response, "You made a bet")
+
+    @patch("tournament.views.get_snapshot")
+    @patch("tournament.views.timezone.now")
     def test_bet_can_be_created_updated_and_cancelled(
         self,
         now_mock,

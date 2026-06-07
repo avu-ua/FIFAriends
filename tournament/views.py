@@ -3,6 +3,7 @@ import re
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
+from django.db.models import Count
 from django.shortcuts import render
 from django.shortcuts import redirect
 from django.utils import timezone
@@ -138,17 +139,26 @@ def open_biddings(request):
 
     now = timezone.now()
     matches = betting_matches(snapshot.payload, now)
+    match_ids = [match["id"] for match in matches]
     existing_bets = {
         bet.match_id: bet
         for bet in Bet.objects.filter(
             user=request.user,
-            match_id__in=[match["id"] for match in matches],
+            match_id__in=match_ids,
         )
+    }
+    bet_counts = {
+        row["match_id"]: row["total"]
+        for row in Bet.objects.filter(match_id__in=match_ids)
+        .values("match_id")
+        .annotate(total=Count("id"))
     }
     cards = []
     for match in matches:
         bet = existing_bets.get(match["id"])
         prediction = bet.prediction if bet else None
+        has_bet = prediction is not None
+        friend_count = max(bet_counts.get(match["id"], 0) - int(has_bet), 0)
         cards.append(
             {
                 **match,
@@ -156,7 +166,8 @@ def open_biddings(request):
                 "is_open": betting_is_open(match, now),
                 "home_prediction": prediction[0] if prediction else "",
                 "away_prediction": prediction[1] if prediction else "",
-                "has_bet": prediction is not None,
+                "has_bet": has_bet,
+                "friend_bet_count": friend_count,
             }
         )
 

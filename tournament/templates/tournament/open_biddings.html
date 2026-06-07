@@ -39,6 +39,23 @@
                 <strong>{{ match.away.name }}</strong>
               </span>
             </div>
+            <p class="bet-participation">
+              {% if match.has_bet %}
+                {% if match.friend_bet_count == 0 %}
+                  You made a bet
+                {% elif match.friend_bet_count == 1 %}
+                  You and 1 friend made bets
+                {% else %}
+                  You and {{ match.friend_bet_count }} friends made bets
+                {% endif %}
+              {% elif match.friend_bet_count == 0 %}
+                No bids yet for this match
+              {% elif match.friend_bet_count == 1 %}
+                1 friend made a bet
+              {% else %}
+                {{ match.friend_bet_count }} friends made bets
+              {% endif %}
+            </p>
           </header>
 
           <form method="post" class="bet-form" data-bet-form data-locked="{{ match.is_open|yesno:'false,true' }}" data-has-bet="{{ match.has_bet|yesno:'true,false' }}" data-deadline="{{ match.deadline|date:'c' }}">
