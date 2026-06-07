@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Standings · FIFAriends{% endblock %}
+{% block content %}
+<section class="content-card standings-index">
+  <div class="eyebrow">FIFA World Cup 2026</div>
+  <h1>Standings</h1>
+  <p class="intro">Choose a tournament stage to view the latest cached information.</p>
+  <div class="standings-choices">
+    <a class="standings-choice" href="{% url 'tournament:groups' %}">
+      <span class="standings-choice-icon" aria-hidden="true">A–L</span>
+      <span>
+        <strong>Groups</strong>
+        <small>Tables for Groups A to L</small>
+      </span>
+    </a>
+    <a class="standings-choice" href="{% url 'tournament:knockouts' %}">
+      <span class="standings-choice-icon" aria-hidden="true">32</span>
+      <span>
+        <strong>Knockouts</strong>
+        <small>Fixtures from the Round of 32 to the Final</small>
+      </span>
+    </a>
+  </div>
+</section>
+{% endblock %}

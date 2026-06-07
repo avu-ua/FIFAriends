@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Group standings · FIFAriends{% endblock %}
+{% block content %}
+<section class="standings-page">
+  <header class="standings-heading">
+    <div>
+      <div class="eyebrow">FIFA World Cup 2026</div>
+      <h1>Group standings</h1>
+    </div>
+    <a class="btn btn-secondary" href="{% url 'tournament:knockouts' %}">See Knockouts</a>
+  </header>
+
+  {% if snapshot.last_error and not snapshot.fetched_at %}
+    <div class="data-notice">Live tournament data is not available yet. Configure the API token or try again later.</div>
+  {% elif snapshot.fetched_at %}
+    <p class="data-updated">Updated {{ snapshot.fetched_at|date:"j M Y, H:i T" }}</p>
+  {% endif %}
+
+  <div class="group-grid">
+    {% for group in groups %}
+      <article class="group-card">
+        <h2>{{ group.name }}</h2>
+        <div class="standings-table-wrap">
+          <table class="standings-table compact-team-table">
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr-only">Position</span>#</th>
+                <th scope="col">
+                  <button class="team-column-toggle" type="button" aria-expanded="false">
+                    <span class="team-toggle-wide">Team</span>
+                    <span class="team-toggle-label">Team &gt;&gt;</span>
+                  </button>
+                </th>
+                <th scope="col"><abbr title="Games played">P</abbr></th>
+                <th scope="col"><abbr title="Games won">W</abbr></th>
+                <th scope="col"><abbr title="Games drawn">D</abbr></th>
+                <th scope="col"><abbr title="Games lost">L</abbr></th>
+                <th scope="col"><abbr title="Points">Pts</abbr></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for team in group.teams %}
+                <tr>
+                  <td class="position">{{ forloop.counter }}</td>
+                  <th scope="row">
+                    <span class="team-cell">
+                      <span class="team-code">{{ team.tla|default:"–" }}</span>
+                      <span class="team-full">
+                        {% if team.crest %}
+                          <img src="{{ team.crest }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+                        {% else %}
+                          <span class="flag-placeholder" aria-hidden="true">{{ team.tla|default:"–" }}</span>
+                        {% endif %}
+                        <span>{{ team.name }}</span>
+                      </span>
+                    </span>
+                  </th>
+                  <td>{{ team.played }}</td>
+                  <td>{{ team.won }}</td>
+                  <td>{{ team.draw }}</td>
+                  <td>{{ team.lost }}</td>
+                  <td class="points">{{ team.points }}</td>
+                </tr>
+              {% empty %}
+                <tr>
+                  <td class="empty-table" colspan="7">Teams will appear when supplied by the competition data provider.</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

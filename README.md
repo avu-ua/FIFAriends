@@ -16,6 +16,17 @@ Development defaults to SQLite and console email. To send real email, set
 `EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend` and configure the
 Gmail app password in `.env`.
 
+## World Cup data
+
+Set `FOOTBALL_DATA_API_TOKEN` in `.env` to a football-data.org v4 API token.
+The app requests `WC` matches for season `2026`, derives group standings from
+finished matches, and caches the response for one hour.
+
+For production, schedule the following command to run hourly (for example with
+Heroku Scheduler):
+
+`python manage.py refresh_world_cup`
+
 ## Data protection
 
 Email addresses and nicknames are encrypted before database storage. Email

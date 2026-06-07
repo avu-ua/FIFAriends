@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Knockout fixtures · FIFAriends{% endblock %}
+{% block content %}
+<section class="standings-page">
+  <header class="standings-heading">
+    <div>
+      <div class="eyebrow">FIFA World Cup 2026</div>
+      <h1>Knockouts</h1>
+    </div>
+    <a class="btn btn-secondary" href="{% url 'tournament:groups' %}">See Groups</a>
+  </header>
+
+  {% if snapshot.last_error and not snapshot.fetched_at %}
+    <div class="data-notice">Live tournament data is not available yet. Configure the API token or try again later.</div>
+  {% elif snapshot.fetched_at %}
+    <p class="data-updated">Updated {{ snapshot.fetched_at|date:"j M Y, H:i T" }}</p>
+  {% endif %}
+
+  <div class="knockout-grid">
+    {% for stage in stages %}
+      <details class="knockout-card knockout-stage" data-stage="{{ stage.code }}">
+        <summary>
+          <span>{{ stage.name }}</span>
+          <span class="stage-chevron" aria-hidden="true"></span>
+        </summary>
+        <div class="knockout-list">
+          {% for match in stage.matches %}
+            <div class="knockout-match">
+              <span class="knockout-team{% if match.home_winner %} winner{% endif %}">{{ match.home.name }}</span>
+              <span class="knockout-score">{{ match.home_score }} <span aria-hidden="true">–</span><span class="sr-only">to</span> {{ match.away_score }}</span>
+              <span class="knockout-team away{% if match.away_winner %} winner{% endif %}">{{ match.away.name }}</span>
+            </div>
+          {% empty %}
+            <p class="empty-stage">Fixtures will appear when participants are determined.</p>
+          {% endfor %}
+        </div>
+      </details>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

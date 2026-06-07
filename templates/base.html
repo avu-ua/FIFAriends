@@ -9,8 +9,9 @@
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
   <script src="{% static 'js/pitch-ball.js' %}" defer></script>
   <script src="{% static 'js/navigation.js' %}" defer></script>
+  <script src="{% static 'js/standings.js' %}" defer></script>
 </head>
-<body>
+<body{% if user.is_authenticated %} data-user-id="{{ user.pk }}"{% endif %}>
   <div class="pitch-lines" aria-hidden="true"></div>
   <div class="pitch-ball" aria-hidden="true">
     <span class="ball-patch ball-patch-centre"></span>
@@ -20,7 +21,7 @@
     <span class="ball-patch ball-patch-left"></span>
   </div>
   <header class="site-header{% if user.is_authenticated %} authenticated-header{% endif %}">
-    {% if user.is_authenticated and user.is_admin %}
+    {% if user.is_authenticated %}
       <details class="mobile-menu">
         <summary aria-label="Open navigation menu">
           <span></span>
@@ -28,7 +29,14 @@
           <span></span>
         </summary>
         <nav class="mobile-menu-panel" aria-label="Mobile navigation">
-          <a href="{% url 'accounts:admin-panel' %}">Admin</a>
+          <a class="nav-link{% if request.resolver_match.app_name == 'tournament' %} active{% endif %}" data-nav-key="standings" href="{% url 'tournament:index' %}"{% if request.resolver_match.app_name == 'tournament' %} aria-current="page"{% endif %}>Standings</a>
+          <a class="nav-link" data-nav-key="schedules" href="/#/">Schedules</a>
+          <a class="nav-link" data-nav-key="betting-rules" href="/#/">Betting Rules</a>
+          <a class="nav-link" data-nav-key="make-bet" href="/#/">Make Bet</a>
+          <a class="nav-link" data-nav-key="results" href="/#/">Results</a>
+          {% if user.is_admin %}
+            <a class="nav-link{% if request.resolver_match.url_name == 'admin-panel' or request.resolver_match.url_name == 'approve-user' %} active{% endif %}" href="{% url 'accounts:admin-panel' %}"{% if request.resolver_match.url_name == 'admin-panel' or request.resolver_match.url_name == 'approve-user' %} aria-current="page"{% endif %}>Admin</a>
+          {% endif %}
         </nav>
       </details>
     {% endif %}
@@ -38,8 +46,13 @@
     </a>
     {% if user.is_authenticated %}
       <nav class="primary-nav" aria-label="Main navigation">
+        <a class="nav-link{% if request.resolver_match.app_name == 'tournament' %} active{% endif %}" data-nav-key="standings" href="{% url 'tournament:index' %}"{% if request.resolver_match.app_name == 'tournament' %} aria-current="page"{% endif %}>Standings</a>
+        <a class="nav-link" data-nav-key="schedules" href="/#/">Schedules</a>
+        <a class="nav-link" data-nav-key="betting-rules" href="/#/">Betting Rules</a>
+        <a class="nav-link" data-nav-key="make-bet" href="/#/">Make Bet</a>
+        <a class="nav-link" data-nav-key="results" href="/#/">Results</a>
         {% if user.is_admin %}
-          <a href="{% url 'accounts:admin-panel' %}">Admin</a>
+          <a class="nav-link{% if request.resolver_match.url_name == 'admin-panel' or request.resolver_match.url_name == 'approve-user' %} active{% endif %}" href="{% url 'accounts:admin-panel' %}"{% if request.resolver_match.url_name == 'admin-panel' or request.resolver_match.url_name == 'approve-user' %} aria-current="page"{% endif %}>Admin</a>
         {% endif %}
       </nav>
       <div class="account-nav">
