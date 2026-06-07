@@ -1,0 +1,242 @@
+{
+  "algeria": {
+    "country": "Algeria",
+    "large": "https://flagcdn.com/256x192/dz.png",
+    "small": "https://flagcdn.com/48x36/dz.png"
+  },
+  "argentina": {
+    "country": "Argentina",
+    "large": "https://flagcdn.com/256x192/ar.png",
+    "small": "https://flagcdn.com/48x36/ar.png"
+  },
+  "australia": {
+    "country": "Australia",
+    "large": "https://flagcdn.com/256x192/au.png",
+    "small": "https://flagcdn.com/48x36/au.png"
+  },
+  "austria": {
+    "country": "Austria",
+    "large": "https://flagcdn.com/256x192/at.png",
+    "small": "https://flagcdn.com/48x36/at.png"
+  },
+  "belgium": {
+    "country": "Belgium",
+    "large": "https://flagcdn.com/256x192/be.png",
+    "small": "https://flagcdn.com/48x36/be.png"
+  },
+  "bosniaandherzegovina": {
+    "country": "Bosnia and Herzegovina",
+    "large": "https://flagcdn.com/256x192/ba.png",
+    "small": "https://flagcdn.com/48x36/ba.png"
+  },
+  "brazil": {
+    "country": "Brazil",
+    "large": "https://flagcdn.com/256x192/br.png",
+    "small": "https://flagcdn.com/48x36/br.png"
+  },
+  "canada": {
+    "country": "Canada",
+    "large": "https://flagcdn.com/256x192/ca.png",
+    "small": "https://flagcdn.com/48x36/ca.png"
+  },
+  "capeverde": {
+    "country": "Cape Verde",
+    "large": "https://flagcdn.com/256x192/cv.png",
+    "small": "https://flagcdn.com/48x36/cv.png"
+  },
+  "colombia": {
+    "country": "Colombia",
+    "large": "https://flagcdn.com/256x192/co.png",
+    "small": "https://flagcdn.com/48x36/co.png"
+  },
+  "cotedivoire": {
+    "country": "Côte d'Ivoire",
+    "large": "https://flagcdn.com/256x192/ci.png",
+    "small": "https://flagcdn.com/48x36/ci.png"
+  },
+  "croatia": {
+    "country": "Croatia",
+    "large": "https://flagcdn.com/256x192/hr.png",
+    "small": "https://flagcdn.com/48x36/hr.png"
+  },
+  "curacao": {
+    "country": "Curaçao",
+    "large": "https://flagcdn.com/256x192/cw.png",
+    "small": "https://flagcdn.com/48x36/cw.png"
+  },
+  "czechia": {
+    "country": "Czechia",
+    "large": "https://flagcdn.com/256x192/cz.png",
+    "small": "https://flagcdn.com/48x36/cz.png"
+  },
+  "drcongo": {
+    "country": "DR Congo",
+    "large": "https://flagcdn.com/256x192/cd.png",
+    "small": "https://flagcdn.com/48x36/cd.png"
+  },
+  "ecuador": {
+    "country": "Ecuador",
+    "large": "https://flagcdn.com/256x192/ec.png",
+    "small": "https://flagcdn.com/48x36/ec.png"
+  },
+  "egypt": {
+    "country": "Egypt",
+    "large": "https://flagcdn.com/256x192/eg.png",
+    "small": "https://flagcdn.com/48x36/eg.png"
+  },
+  "england": {
+    "country": "England",
+    "large": "https://flagcdn.com/256x192/gb-eng.png",
+    "small": "https://flagcdn.com/48x36/gb-eng.png"
+  },
+  "france": {
+    "country": "France",
+    "large": "https://flagcdn.com/256x192/fr.png",
+    "small": "https://flagcdn.com/48x36/fr.png"
+  },
+  "germany": {
+    "country": "Germany",
+    "large": "https://flagcdn.com/256x192/de.png",
+    "small": "https://flagcdn.com/48x36/de.png"
+  },
+  "ghana": {
+    "country": "Ghana",
+    "large": "https://flagcdn.com/256x192/gh.png",
+    "small": "https://flagcdn.com/48x36/gh.png"
+  },
+  "haiti": {
+    "country": "Haiti",
+    "large": "https://flagcdn.com/256x192/ht.png",
+    "small": "https://flagcdn.com/48x36/ht.png"
+  },
+  "iran": {
+    "country": "Iran",
+    "large": "https://flagcdn.com/256x192/ir.png",
+    "small": "https://flagcdn.com/48x36/ir.png"
+  },
+  "iraq": {
+    "country": "Iraq",
+    "large": "https://flagcdn.com/256x192/iq.png",
+    "small": "https://flagcdn.com/48x36/iq.png"
+  },
+  "japan": {
+    "country": "Japan",
+    "large": "https://flagcdn.com/256x192/jp.png",
+    "small": "https://flagcdn.com/48x36/jp.png"
+  },
+  "jordan": {
+    "country": "Jordan",
+    "large": "https://flagcdn.com/256x192/jo.png",
+    "small": "https://flagcdn.com/48x36/jo.png"
+  },
+  "korearepublic": {
+    "country": "Korea Republic",
+    "large": "https://flagcdn.com/256x192/kr.png",
+    "small": "https://flagcdn.com/48x36/kr.png"
+  },
+  "mexico": {
+    "country": "Mexico",
+    "large": "https://flagcdn.com/256x192/mx.png",
+    "small": "https://flagcdn.com/48x36/mx.png"
+  },
+  "morocco": {
+    "country": "Morocco",
+    "large": "https://flagcdn.com/256x192/ma.png",
+    "small": "https://flagcdn.com/48x36/ma.png"
+  },
+  "netherlands": {
+    "country": "Netherlands",
+    "large": "https://flagcdn.com/256x192/nl.png",
+    "small": "https://flagcdn.com/48x36/nl.png"
+  },
+  "newzealand": {
+    "country": "New Zealand",
+    "large": "https://flagcdn.com/256x192/nz.png",
+    "small": "https://flagcdn.com/48x36/nz.png"
+  },
+  "norway": {
+    "country": "Norway",
+    "large": "https://flagcdn.com/256x192/no.png",
+    "small": "https://flagcdn.com/48x36/no.png"
+  },
+  "panama": {
+    "country": "Panama",
+    "large": "https://flagcdn.com/256x192/pa.png",
+    "small": "https://flagcdn.com/48x36/pa.png"
+  },
+  "paraguay": {
+    "country": "Paraguay",
+    "large": "https://flagcdn.com/256x192/py.png",
+    "small": "https://flagcdn.com/48x36/py.png"
+  },
+  "portugal": {
+    "country": "Portugal",
+    "large": "https://flagcdn.com/256x192/pt.png",
+    "small": "https://flagcdn.com/48x36/pt.png"
+  },
+  "qatar": {
+    "country": "Qatar",
+    "large": "https://flagcdn.com/256x192/qa.png",
+    "small": "https://flagcdn.com/48x36/qa.png"
+  },
+  "saudiarabia": {
+    "country": "Saudi Arabia",
+    "large": "https://flagcdn.com/256x192/sa.png",
+    "small": "https://flagcdn.com/48x36/sa.png"
+  },
+  "scotland": {
+    "country": "Scotland",
+    "large": "https://flagcdn.com/256x192/gb-sct.png",
+    "small": "https://flagcdn.com/48x36/gb-sct.png"
+  },
+  "senegal": {
+    "country": "Senegal",
+    "large": "https://flagcdn.com/256x192/sn.png",
+    "small": "https://flagcdn.com/48x36/sn.png"
+  },
+  "southafrica": {
+    "country": "South Africa",
+    "large": "https://flagcdn.com/256x192/za.png",
+    "small": "https://flagcdn.com/48x36/za.png"
+  },
+  "spain": {
+    "country": "Spain",
+    "large": "https://flagcdn.com/256x192/es.png",
+    "small": "https://flagcdn.com/48x36/es.png"
+  },
+  "sweden": {
+    "country": "Sweden",
+    "large": "https://flagcdn.com/256x192/se.png",
+    "small": "https://flagcdn.com/48x36/se.png"
+  },
+  "switzerland": {
+    "country": "Switzerland",
+    "large": "https://flagcdn.com/256x192/ch.png",
+    "small": "https://flagcdn.com/48x36/ch.png"
+  },
+  "tunisia": {
+    "country": "Tunisia",
+    "large": "https://flagcdn.com/256x192/tn.png",
+    "small": "https://flagcdn.com/48x36/tn.png"
+  },
+  "turkiye": {
+    "country": "Türkiye",
+    "large": "https://flagcdn.com/256x192/tr.png",
+    "small": "https://flagcdn.com/48x36/tr.png"
+  },
+  "uruguay": {
+    "country": "Uruguay",
+    "large": "https://flagcdn.com/256x192/uy.png",
+    "small": "https://flagcdn.com/48x36/uy.png"
+  },
+  "usa": {
+    "country": "USA",
+    "large": "https://flagcdn.com/256x192/us.png",
+    "small": "https://flagcdn.com/48x36/us.png"
+  },
+  "uzbekistan": {
+    "country": "Uzbekistan",
+    "large": "https://flagcdn.com/256x192/uz.png",
+    "small": "https://flagcdn.com/48x36/uz.png"
+  }
+}

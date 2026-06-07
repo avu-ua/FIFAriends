@@ -769,8 +769,187 @@ p { line-height: 1.65; }
 .rules-answer ul,
 .rules-answer ol { margin: 8px 0 14px; padding-left: 24px; }
 .rules-answer li { margin: 6px 0; line-height: 1.55; }
+.bet-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.bet-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.68);
+  border-radius: 20px;
+  background: rgba(255,255,255,.97);
+  box-shadow: 0 14px 40px rgba(3,30,22,.18);
+}
+.bet-card-header {
+  padding: 17px 20px 19px;
+  color: var(--white);
+  background: var(--green-800);
+}
+.bet-stage {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--lime);
+  font-size: .72rem;
+  font-weight: 850;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.bet-matchup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+.bet-team {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.bet-team-away { justify-content: flex-end; text-align: right; }
+.bet-header-flag {
+  width: 40px;
+  height: 30px;
+  display: grid;
+  overflow: hidden;
+  flex: 0 0 auto;
+  place-items: center;
+}
+.bet-header-flag img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bet-header-flag .flag-placeholder { width: 40px; height: 30px; }
+.bet-team strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.bet-versus { color: rgba(255,255,255,.65); font-size: .78rem; font-weight: 850; text-transform: uppercase; }
+.bet-form { padding: 20px; }
+.bet-details { display: grid; gap: 10px; margin: 0 0 20px; }
+.bet-details div {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 12px;
+}
+.bet-details dt { color: var(--muted); font-size: .75rem; font-weight: 850; text-transform: uppercase; }
+.bet-details dd { margin: 0; font-size: .88rem; font-weight: 700; }
+.bet-score-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 15px;
+  background: #f0f6f2;
+}
+.bet-score-field {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  color: var(--green-800);
+  font-size: .76rem;
+  font-weight: 850;
+}
+.bet-score-field > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bet-score-team {
+  width: 36px;
+  height: 27px;
+  display: grid;
+  overflow: hidden;
+  place-items: center;
+}
+.bet-score-team img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bet-score-team .flag-placeholder {
+  width: 36px;
+  height: 27px;
+}
+.bet-score-field input {
+  width: 76px;
+  height: 54px;
+  border: 1px solid #b8c8bf;
+  border-radius: 11px;
+  color: var(--ink);
+  background: var(--white);
+  font-size: 1.35rem;
+  font-weight: 850;
+  text-align: center;
+  outline: none;
+  appearance: textfield;
+}
+.bet-score-field input::-webkit-outer-spin-button,
+.bet-score-field input::-webkit-inner-spin-button { margin: 0; appearance: none; }
+.bet-score-field input:focus { border-color: var(--green-600); box-shadow: 0 0 0 3px rgba(19,135,95,.14); }
+.bet-score-field input:disabled { color: #87928d; background: #e2e8e4; cursor: not-allowed; }
+.bet-score-separator { padding-bottom: 13px; color: var(--green-800); font-size: 1.4rem; font-weight: 900; }
+.bet-form-error { min-height: 21px; margin: 8px 0 4px; color: var(--danger); font-size: .78rem; font-weight: 700; text-align: center; }
+.bet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.bet-actions > span { display: block; }
+.bet-actions .btn { width: 100%; }
+.bet-confirm { color: var(--white); background: var(--green-600); }
+.bet-cancel { color: #7f2635; background: #f6dce1; }
+.bet-confirm:disabled,
+.bet-cancel:disabled { color: #8a938e; background: #dfe5e1; cursor: not-allowed; transform: none; }
+.deadline-tooltip { position: relative; }
+.deadline-tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  z-index: 8;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  width: min(260px, calc(100vw - 48px));
+  padding: 9px 11px;
+  border-radius: 8px;
+  color: var(--white);
+  background: var(--green-950);
+  box-shadow: 0 8px 22px rgba(0,0,0,.22);
+  font-size: .75rem;
+  font-weight: 650;
+  line-height: 1.4;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity .15s ease, transform .15s ease;
+}
+.deadline-tooltip:hover::after,
+.deadline-tooltip:focus-within::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.bet-dialog {
+  width: min(430px, calc(100% - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+.bet-dialog::backdrop { background: rgba(3, 25, 19, .64); backdrop-filter: blur(3px); }
+.bet-dialog form { padding: 28px; }
+.bet-dialog h2 { margin-bottom: 10px; font-size: 1.45rem; }
+.bet-dialog p { margin: 0 0 24px; color: var(--muted); }
+.bet-dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.bet-dialog-actions .btn-primary { width: auto; }
+.no-bets-card { width: min(100%, 760px); }
+.no-bets-card p { margin: 0; }
 .messages { position: fixed; z-index: 5; top: 84px; right: 22px; width: min(390px, calc(100% - 44px)); }
-.message { margin-bottom: 8px; padding: 13px 16px; border-radius: 11px; background: var(--white); box-shadow: 0 8px 30px rgba(0,0,0,.18); font-weight: 700; }
+.message {
+  margin-bottom: 8px;
+  padding: 13px 16px;
+  border-radius: 11px;
+  background: var(--white);
+  box-shadow: 0 8px 30px rgba(0,0,0,.18);
+  font-weight: 700;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity .3s ease, transform .3s ease;
+}
+.message.message-hiding { opacity: 0; transform: translateY(-8px); }
 .message.success { border-left: 5px solid var(--green-600); }
 .message.error { border-left: 5px solid var(--danger); }
 .ball-animation { position: absolute; right: 8%; bottom: -24px; color: var(--lime); font-size: 7rem; opacity: .24; animation: float 3s ease-in-out infinite; }
@@ -884,6 +1063,9 @@ footer { position: relative; z-index: 1; padding: 0 20px 22px; color: rgba(255,2
   .rules-list { gap: 11px; }
   .rules-item > summary { padding: 15px 16px; font-size: .9rem; }
   .rules-answer { padding: 16px; font-size: .9rem; }
+  .bet-card-grid { grid-template-columns: 1fr; gap: 16px; }
+  .bet-card { border-radius: 16px; }
+  .bet-team strong { font-size: .9rem; }
 }
 
 @media (max-width: 600px) {
@@ -903,6 +1085,9 @@ footer { position: relative; z-index: 1; padding: 0 20px 22px; color: rgba(255,2
   .card-links, .setting-row { align-items: stretch; flex-direction: column; }
   .setting-row .btn { width: 100%; }
   .terms-actions { grid-template-columns: 1fr; }
+  .bet-actions,
+  .bet-dialog-actions { grid-template-columns: 1fr; }
+  .bet-dialog-actions .btn { width: 100%; }
   .standings-choices { grid-template-columns: 1fr; }
   .standings-choice { min-height: 115px; padding: 20px; }
   .standings-heading { align-items: stretch; flex-direction: column; }

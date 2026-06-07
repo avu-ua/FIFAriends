@@ -1,4 +1,7 @@
 from django.db import models
+from django.conf import settings
+
+from accounts.crypto import decrypt, encrypt
 
 
 class CompetitionSnapshot(models.Model):
@@ -11,3 +14,41 @@ class CompetitionSnapshot(models.Model):
 
     def __str__(self):
         return self.key
+
+
+class Bet(models.Model):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="bets",
+    )
+    match_id = models.PositiveBigIntegerField()
+    encrypted_prediction = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "match_id"],
+                name="unique_user_match_bet",
+            )
+        ]
+
+    @property
+    def prediction(self):
+        value = decrypt(self.encrypted_prediction)
+        if ":" not in value:
+            return None
+        home, away = value.split(":", 1)
+        if not home.isdigit() or not away.isdigit():
+            return None
+        return int(home), int(away)
+
+    @prediction.setter
+    def prediction(self, value):
+        home, away = value
+        self.encrypted_prediction = encrypt(f"{home}:{away}")
+
+    def __str__(self):
+        return f"Bet {self.pk or 'new'}"

@@ -1,3 +1,4 @@
+from datetime import datetime, timedelta, timezone as datetime_timezone
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -7,7 +8,7 @@ from django.utils import timezone
 
 from accounts.models import User
 
-from .models import CompetitionSnapshot
+from .models import Bet, CompetitionSnapshot
 from .services import (
     build_group_tables,
     build_knockout_stages,
@@ -61,6 +62,8 @@ SAMPLE_PAYLOAD = {
 
 @override_settings(
     FOOTBALL_DATA_API_TOKEN="",
+    FIELD_ENCRYPTION_KEY="L0d6_PkNlxxXRI2vS0FgfJKNRxQ4jKJss5cwaffVl_Q=",
+    BLIND_INDEX_KEY="test-only-blind-index-key",
     STORAGES={
         "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
         "staticfiles": {
@@ -89,6 +92,34 @@ class TournamentTests(TestCase):
         self.assertEqual(group_a["teams"][0]["points"], 3)
         self.assertEqual(group_a["teams"][1]["lost"], 1)
         self.assertEqual(len(groups), 12)
+
+    def test_known_teams_use_uniform_flagcdn_assets(self):
+        payload = {
+            "matches": [
+                {
+                    "id": 10,
+                    "stage": "GROUP_STAGE",
+                    "group": "GROUP_A",
+                    "status": "TIMED",
+                    "homeTeam": {"id": 30, "shortName": "Korea Republic"},
+                    "awayTeam": {"id": 40, "shortName": "Czechia"},
+                    "score": {"winner": None, "fullTime": {}},
+                }
+            ]
+        }
+
+        teams = {
+            team["name"]: team
+            for team in build_group_tables(payload)[0]["teams"]
+        }
+        self.assertEqual(
+            teams["Korea Republic"]["crest"],
+            "https://flagcdn.com/48x36/kr.png",
+        )
+        self.assertEqual(
+            teams["Czechia"]["crest"],
+            "https://flagcdn.com/48x36/cz.png",
+        )
 
     def test_knockout_scores_and_winner_are_derived(self):
         stages = build_knockout_stages(SAMPLE_PAYLOAD)
@@ -305,3 +336,222 @@ class TournamentTests(TestCase):
         self.assertContains(response, 'data-rule-id="duty"')
         self.assertNotContains(response, 'data-rule-id="duty" open')
         self.assertContains(response, 'aria-current="page"')
+
+    def betting_payload(self, now, offsets):
+        matches = []
+        for index, offset in enumerate(offsets, start=1):
+            matches.append(
+                {
+                    "id": 8000 + index,
+                    "utcDate": (now + offset).isoformat().replace("+00:00", "Z"),
+                    "status": "TIMED",
+                    "stage": "GROUP_STAGE",
+                    "group": "GROUP_A",
+                    "venue": "Estadio Azteca",
+                    "homeTeam": {
+                        "id": 100 + index,
+                        "name": f"Home {index}",
+                        "shortName": f"Home {index}",
+                        "tla": f"H{index}",
+                    },
+                    "awayTeam": {
+                        "id": 200 + index,
+                        "name": f"Away {index}",
+                        "shortName": f"Away {index}",
+                        "tla": f"A{index}",
+                    },
+                    "score": {"winner": None, "fullTime": {}},
+                }
+            )
+        return {"matches": matches}
+
+    def betting_now(self):
+        return datetime(2026, 6, 7, 12, 0, tzinfo=datetime_timezone.utc)
+
+    @patch("tournament.views.get_snapshot")
+    @patch("tournament.views.timezone.now")
+    def test_open_biddings_shows_future_and_recent_matches(
+        self,
+        now_mock,
+        get_snapshot,
+    ):
+        now = self.betting_now()
+        now_mock.return_value = now
+        get_snapshot.return_value = SimpleNamespace(
+            payload=self.betting_payload(
+                now,
+                [
+                    timedelta(hours=-4),
+                    timedelta(hours=2),
+                    timedelta(hours=144),
+                    timedelta(hours=145),
+                    timedelta(hours=-6),
+                ],
+            ),
+            fetched_at=now,
+            last_error="",
+        )
+        response = self.client.get(reverse("tournament:open-biddings"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Place bet", count=3)
+        self.assertNotContains(response, "Update bet")
+        self.assertContains(response, "Home 1")
+        self.assertContains(response, "Home 2")
+        self.assertContains(response, "Home 3")
+        self.assertNotContains(response, "Home 4")
+        self.assertNotContains(response, "Home 5")
+        self.assertContains(response, "bet-card-locked")
+        self.assertContains(response, 'aria-current="page"')
+
+    @patch("tournament.views.get_snapshot")
+    @patch("tournament.views.timezone.now")
+    def test_no_open_biddings_message_shows_nearest_match(
+        self,
+        now_mock,
+        get_snapshot,
+    ):
+        now = self.betting_now()
+        now_mock.return_value = now
+        get_snapshot.return_value = SimpleNamespace(
+            payload=self.betting_payload(now, [timedelta(hours=200)]),
+            fetched_at=now,
+            last_error="",
+        )
+        response = self.client.get(reverse("tournament:open-biddings"))
+        self.assertContains(response, "No bids can be placed at the moment")
+        self.assertContains(response, "Home 1 vs Away 1")
+        self.assertContains(response, "bet from")
+
+    @patch("tournament.views.get_snapshot")
+    @patch("tournament.views.timezone.now")
+    def test_bet_can_be_created_updated_and_cancelled(
+        self,
+        now_mock,
+        get_snapshot,
+    ):
+        now = self.betting_now()
+        now_mock.return_value = now
+        payload = self.betting_payload(now, [timedelta(hours=2)])
+        get_snapshot.return_value = SimpleNamespace(
+            payload=payload,
+            fetched_at=now,
+            last_error="",
+        )
+        match_id = payload["matches"][0]["id"]
+
+        response = self.client.post(
+            reverse("tournament:open-biddings"),
+            {
+                "match_id": match_id,
+                "action": "confirm",
+                "home_score": "2",
+                "away_score": "1",
+            },
+        )
+        self.assertRedirects(response, reverse("tournament:open-biddings"))
+        bet = Bet.objects.get(user=self.user, match_id=match_id)
+        self.assertEqual(bet.prediction, (2, 1))
+        self.assertNotIn("2:1", bet.encrypted_prediction)
+
+        response = self.client.get(reverse("tournament:open-biddings"))
+        self.assertContains(response, 'value="2"')
+        self.assertContains(response, 'value="1"')
+        self.assertContains(response, "Update bet")
+        self.assertNotContains(response, "Place bet")
+
+        self.client.post(
+            reverse("tournament:open-biddings"),
+            {
+                "match_id": match_id,
+                "action": "confirm",
+                "home_score": "3",
+                "away_score": "3",
+            },
+        )
+        bet.refresh_from_db()
+        self.assertEqual(bet.prediction, (3, 3))
+
+        self.client.post(
+            reverse("tournament:open-biddings"),
+            {"match_id": match_id, "action": "cancel"},
+        )
+        self.assertFalse(Bet.objects.filter(pk=bet.pk).exists())
+
+        response = self.client.get(reverse("tournament:open-biddings"))
+        self.assertContains(response, "Place bet")
+        self.assertNotContains(response, "Update bet")
+
+    @patch("tournament.views.get_snapshot")
+    @patch("tournament.views.timezone.now")
+    def test_invalid_predictions_are_rejected(
+        self,
+        now_mock,
+        get_snapshot,
+    ):
+        now = self.betting_now()
+        now_mock.return_value = now
+        payload = self.betting_payload(now, [timedelta(hours=2)])
+        get_snapshot.return_value = SimpleNamespace(
+            payload=payload,
+            fetched_at=now,
+            last_error="",
+        )
+        match_id = payload["matches"][0]["id"]
+
+        invalid_scores = [
+            ("", "1"),
+            ("1", ""),
+            ("-1", "1"),
+            ("10", "1"),
+            ("1.5", "1"),
+            ("x", "1"),
+        ]
+        for home_score, away_score in invalid_scores:
+            with self.subTest(home_score=home_score, away_score=away_score):
+                self.client.post(
+                    reverse("tournament:open-biddings"),
+                    {
+                        "match_id": match_id,
+                        "action": "confirm",
+                        "home_score": home_score,
+                        "away_score": away_score,
+                    },
+                )
+                self.assertFalse(Bet.objects.exists())
+
+    @patch("tournament.views.get_snapshot")
+    @patch("tournament.views.timezone.now")
+    def test_deadline_is_enforced_on_create_and_cancel(
+        self,
+        now_mock,
+        get_snapshot,
+    ):
+        now = self.betting_now()
+        now_mock.return_value = now
+        payload = self.betting_payload(now, [timedelta(minutes=20)])
+        get_snapshot.return_value = SimpleNamespace(
+            payload=payload,
+            fetched_at=now,
+            last_error="",
+        )
+        match_id = payload["matches"][0]["id"]
+
+        self.client.post(
+            reverse("tournament:open-biddings"),
+            {
+                "match_id": match_id,
+                "action": "confirm",
+                "home_score": "1",
+                "away_score": "0",
+            },
+        )
+        self.assertFalse(Bet.objects.exists())
+
+        bet = Bet(user=self.user, match_id=match_id)
+        bet.prediction = (1, 0)
+        bet.save()
+        self.client.post(
+            reverse("tournament:open-biddings"),
+            {"match_id": match_id, "action": "cancel"},
+        )
+        self.assertTrue(Bet.objects.filter(pk=bet.pk).exists())

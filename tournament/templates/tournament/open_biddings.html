@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Make Bet · FIFAriends{% endblock %}
+{% block content %}
+<section class="standings-page betting-page">
+  <header class="standings-heading">
+    <div>
+      <div class="eyebrow">FIFA World Cup 2026</div>
+      <h1>Open biddings</h1>
+    </div>
+  </header>
+
+  {% if cards %}
+    <div class="bet-card-grid">
+      {% for match in cards %}
+        <article class="bet-card{% if not match.is_open %} bet-card-locked{% endif %}">
+          <header class="bet-card-header">
+            <span class="bet-stage">{{ match.stage }}</span>
+            <div class="bet-matchup">
+              <span class="bet-team">
+                <span class="bet-header-flag">
+                  {% if match.home.crest %}
+                    <img src="{{ match.home.crest }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+                  {% else %}
+                    <span class="flag-placeholder" aria-hidden="true">{{ match.home.tla|default:"–" }}</span>
+                  {% endif %}
+                </span>
+                <strong>{{ match.home.name }}</strong>
+              </span>
+              <span class="bet-versus">v</span>
+              <span class="bet-team bet-team-away">
+                <span class="bet-header-flag">
+                  {% if match.away.crest %}
+                    <img src="{{ match.away.crest }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+                  {% else %}
+                    <span class="flag-placeholder" aria-hidden="true">{{ match.away.tla|default:"–" }}</span>
+                  {% endif %}
+                </span>
+                <strong>{{ match.away.name }}</strong>
+              </span>
+            </div>
+          </header>
+
+          <form method="post" class="bet-form" data-bet-form data-locked="{{ match.is_open|yesno:'false,true' }}" data-has-bet="{{ match.has_bet|yesno:'true,false' }}" data-deadline="{{ match.deadline|date:'c' }}">
+            {% csrf_token %}
+            <input type="hidden" name="match_id" value="{{ match.id }}">
+            <input type="hidden" name="action" value="">
+
+            <dl class="bet-details">
+              <div>
+                <dt>Kickoff</dt>
+                <dd>{{ match.kickoff|date:"d.m.Y @ H:i" }} CET</dd>
+              </div>
+              <div>
+                <dt>Betting closes</dt>
+                <dd>{{ match.deadline|date:"d.m.Y @ H:i" }} CET</dd>
+              </div>
+            </dl>
+
+            <div class="bet-score-row">
+              <label class="bet-score-field{% if not match.is_open %} deadline-tooltip{% endif %}"{% if not match.is_open %} data-tooltip="Placing or altering the bet is no longer possible as the deadline has passed."{% endif %}>
+                <span class="bet-score-team">
+                  {% if match.home.crest %}
+                    <img src="{{ match.home.crest }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+                  {% else %}
+                    <span class="flag-placeholder" aria-hidden="true">{{ match.home.tla|default:"–" }}</span>
+                  {% endif %}
+                  <span class="sr-only">{{ match.home.name }}</span>
+                </span>
+                <input
+                  type="number"
+                  name="home_score"
+                  min="0"
+                  max="9"
+                  step="1"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  value="{{ match.home_prediction }}"
+                  data-original="{{ match.home_prediction }}"
+                  aria-label="{{ match.home.name }} predicted score"
+                  {% if not match.is_open %}disabled{% endif %}
+                >
+              </label>
+              <span class="bet-score-separator">:</span>
+              <label class="bet-score-field{% if not match.is_open %} deadline-tooltip{% endif %}"{% if not match.is_open %} data-tooltip="Placing or altering the bet is no longer possible as the deadline has passed."{% endif %}>
+                <span class="bet-score-team">
+                  {% if match.away.crest %}
+                    <img src="{{ match.away.crest }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+                  {% else %}
+                    <span class="flag-placeholder" aria-hidden="true">{{ match.away.tla|default:"–" }}</span>
+                  {% endif %}
+                  <span class="sr-only">{{ match.away.name }}</span>
+                </span>
+                <input
+                  type="number"
+                  name="away_score"
+                  min="0"
+                  max="9"
+                  step="1"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  value="{{ match.away_prediction }}"
+                  data-original="{{ match.away_prediction }}"
+                  aria-label="{{ match.away.name }} predicted score"
+                  {% if not match.is_open %}disabled{% endif %}
+                >
+              </label>
+            </div>
+            <p class="bet-form-error" data-bet-error aria-live="polite"></p>
+
+            <div class="bet-actions">
+              <span class="{% if not match.is_open %}deadline-tooltip{% endif %}"{% if not match.is_open %} data-tooltip="Placing or altering the bet is no longer possible as the deadline has passed."{% endif %}>
+                <button class="btn bet-confirm" type="button" data-bet-action="confirm" disabled>{% if match.has_bet %}Update bet{% else %}Place bet{% endif %}</button>
+              </span>
+              <span class="{% if not match.is_open %}deadline-tooltip{% endif %}"{% if not match.is_open %} data-tooltip="Placing or altering the bet is no longer possible as the deadline has passed."{% endif %}>
+                <button class="btn bet-cancel" type="button" data-bet-action="cancel"{% if not match.is_open or not match.has_bet %} disabled{% endif %}>Cancel bet</button>
+              </span>
+            </div>
+          </form>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <section class="content-card no-bets-card">
+      {% if nearest %}
+        <p>No bids can be placed at the moment as no match starts within the next 144 hours. Please come back here later. The nearest match is <strong>{{ nearest.home.name }} vs {{ nearest.away.name }} on {{ nearest.kickoff|date:"d.m.Y" }} at {{ nearest.kickoff|date:"H:i" }} (CET)</strong> and you can <strong>bet from {{ nearest.betting_opens|date:"H:i" }} on {{ nearest.betting_opens|date:"d.m.Y" }}</strong>.</p>
+      {% else %}
+        <p>No bids can be placed at the moment. There are no future matches in the current schedule.</p>
+      {% endif %}
+    </section>
+  {% endif %}
+</section>
+
+<dialog class="bet-dialog" data-bet-dialog>
+  <form method="dialog">
+    <h2>Confirm action</h2>
+    <p data-dialog-message>Are you sure you want to continue?</p>
+    <div class="bet-dialog-actions">
+      <button class="btn btn-cancel" value="cancel">No, cancel</button>
+      <button class="btn btn-primary" value="confirm">Yes, proceed</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}

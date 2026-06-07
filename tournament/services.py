@@ -20,6 +20,9 @@ from .models import CompetitionSnapshot
 SNAPSHOT_KEY = "world-cup-2026"
 CACHE_LIFETIME = timedelta(hours=1)
 REFRESH_TIMEOUT = timedelta(minutes=5)
+BET_OPEN_WINDOW = timedelta(hours=144)
+BET_RECENT_WINDOW = timedelta(hours=5)
+BET_DEADLINE_OFFSET = timedelta(minutes=30)
 GROUP_NAMES = [f"GROUP_{letter}" for letter in "ABCDEFGHIJKL"]
 KNOCKOUT_STAGES = (
     ("LAST_32", "Round of 32"),
@@ -164,12 +167,48 @@ def _safe_crest(value):
     return ""
 
 
+def _normalize_team_name(value):
+    value = unicodedata.normalize("NFKD", value or "")
+    value = value.encode("ascii", "ignore").decode().casefold()
+    value = re.sub(r"[^a-z0-9]", "", value)
+    aliases = {
+        "bosniaandherzegovina": "bosniaherzegovina",
+        "bosniah": "bosniaherzegovina",
+        "capeverde": "capeverdeislands",
+        "cotedivoire": "ivorycoast",
+        "czechia": "czechrepublic",
+        "drcongo": "congodr",
+        "korea": "southkorea",
+        "korearepublic": "southkorea",
+        "turkiye": "turkey",
+        "usa": "unitedstates",
+    }
+    return aliases.get(value, value)
+
+
+@lru_cache(maxsize=1)
+def _team_flags():
+    source = files("tournament.data").joinpath("world_cup_2026_flags.json")
+    raw_mapping = json.loads(source.read_text(encoding="utf-8"))
+    mapping = {}
+    for name, data in raw_mapping.items():
+        mapping[_normalize_team_name(name)] = data
+        mapping[_normalize_team_name(data["country"])] = data
+    return mapping
+
+
+def _flag_url(team_name):
+    data = _team_flags().get(_normalize_team_name(team_name))
+    return data["small"] if data else ""
+
+
 def _team(team):
     team = team or {}
+    name = team.get("shortName") or team.get("name") or "TBD"
     return {
         "id": team.get("id"),
-        "name": team.get("shortName") or team.get("name") or "TBD",
-        "crest": _safe_crest(team.get("crest")),
+        "name": name,
+        "crest": _flag_url(name) or _safe_crest(team.get("crest")),
         "tla": team.get("tla") or "",
     }
 
@@ -313,24 +352,6 @@ def _host_country(match, venue):
     return "To be confirmed"
 
 
-def _normalize_team_name(value):
-    value = unicodedata.normalize("NFKD", value or "")
-    value = value.encode("ascii", "ignore").decode().casefold()
-    value = re.sub(r"[^a-z0-9]", "", value)
-    aliases = {
-        "bosniaandherzegovina": "bosniaherzegovina",
-        "bosniah": "bosniaherzegovina",
-        "capeverde": "capeverdeislands",
-        "cotedivoire": "ivorycoast",
-        "czechia": "czechrepublic",
-        "drcongo": "congodr",
-        "korearepublic": "southkorea",
-        "turkiye": "turkey",
-        "usa": "unitedstates",
-    }
-    return aliases.get(value, value)
-
-
 @lru_cache(maxsize=1)
 def _venue_fallbacks():
     source = files("tournament.data").joinpath("world_cup_2026_venues.json")
@@ -408,3 +429,49 @@ def build_schedule(payload):
 
     result.sort(key=lambda match: match["kickoff"])
     return result
+
+
+def betting_matches(payload, now=None):
+    now = now or timezone.now()
+    earliest = now - BET_RECENT_WINDOW
+    latest = now + BET_OPEN_WINDOW
+    return [
+        match
+        for match in build_schedule(payload)
+        if earliest <= match["kickoff"] <= latest
+    ]
+
+
+def nearest_future_match(payload, now=None):
+    now = now or timezone.now()
+    return next(
+        (
+            match
+            for match in build_schedule(payload)
+            if match["kickoff"] > now
+        ),
+        None,
+    )
+
+
+def betting_deadline(match):
+    return match["kickoff"] - BET_DEADLINE_OFFSET
+
+
+def betting_is_open(match, now=None):
+    now = now or timezone.now()
+    return (
+        now >= match["kickoff"] - BET_OPEN_WINDOW
+        and now < betting_deadline(match)
+    )
+
+
+def match_by_id(payload, match_id):
+    return next(
+        (
+            match
+            for match in build_schedule(payload)
+            if str(match["id"]) == str(match_id)
+        ),
+        None,
+    )

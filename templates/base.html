@@ -12,6 +12,8 @@
   <script src="{% static 'js/standings.js' %}" defer></script>
   <script src="{% static 'js/schedules.js' %}" defer></script>
   <script src="{% static 'js/rules.js' %}" defer></script>
+  <script src="{% static 'js/biddings.js' %}" defer></script>
+  <script src="{% static 'js/messages.js' %}" defer></script>
 </head>
 <body{% if user.is_authenticated %} data-user-id="{{ user.pk }}"{% endif %}>
   <div class="pitch-lines" aria-hidden="true"></div>
@@ -38,7 +40,7 @@
           <a class="nav-link{% if request.resolver_match.url_name == 'rules' %} active{% endif %}" data-nav-key="betting-rules" href="{% url 'tournament:rules' %}"{% if request.resolver_match.url_name == 'rules' %} aria-current="page"{% endif %}>Betting Rules</a>
           <a class="nav-link{% if request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'knockouts' %} active{% endif %}" data-nav-key="standings" href="{% url 'tournament:index' %}"{% if request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'knockouts' %} aria-current="page"{% endif %}>Standings</a>
           <a class="nav-link{% if request.resolver_match.url_name == 'schedules' %} active{% endif %}" data-nav-key="schedules" href="{% url 'tournament:schedules' %}"{% if request.resolver_match.url_name == 'schedules' %} aria-current="page"{% endif %}>Schedules</a>
-          <a class="nav-link" data-nav-key="make-bet" href="/#/">Make Bet</a>
+          <a class="nav-link{% if request.resolver_match.url_name == 'open-biddings' %} active{% endif %}" data-nav-key="make-bet" href="{% url 'tournament:open-biddings' %}"{% if request.resolver_match.url_name == 'open-biddings' %} aria-current="page"{% endif %}>Make Bet</a>
           <a class="nav-link" data-nav-key="results" href="/#/">Results</a>
           {% if user.is_admin %}
             <a class="nav-link{% if request.resolver_match.url_name == 'admin-panel' or request.resolver_match.url_name == 'approve-user' %} active{% endif %}" href="{% url 'accounts:admin-panel' %}"{% if request.resolver_match.url_name == 'admin-panel' or request.resolver_match.url_name == 'approve-user' %} aria-current="page"{% endif %}>Admin</a>
@@ -55,7 +57,7 @@
         <a class="nav-link{% if request.resolver_match.url_name == 'rules' %} active{% endif %}" data-nav-key="betting-rules" href="{% url 'tournament:rules' %}"{% if request.resolver_match.url_name == 'rules' %} aria-current="page"{% endif %}>Betting Rules</a>
         <a class="nav-link{% if request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'knockouts' %} active{% endif %}" data-nav-key="standings" href="{% url 'tournament:index' %}"{% if request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'knockouts' %} aria-current="page"{% endif %}>Standings</a>
         <a class="nav-link{% if request.resolver_match.url_name == 'schedules' %} active{% endif %}" data-nav-key="schedules" href="{% url 'tournament:schedules' %}"{% if request.resolver_match.url_name == 'schedules' %} aria-current="page"{% endif %}>Schedules</a>
-        <a class="nav-link" data-nav-key="make-bet" href="/#/">Make Bet</a>
+        <a class="nav-link{% if request.resolver_match.url_name == 'open-biddings' %} active{% endif %}" data-nav-key="make-bet" href="{% url 'tournament:open-biddings' %}"{% if request.resolver_match.url_name == 'open-biddings' %} aria-current="page"{% endif %}>Make Bet</a>
         <a class="nav-link" data-nav-key="results" href="/#/">Results</a>
         {% if user.is_admin %}
           <a class="nav-link{% if request.resolver_match.url_name == 'admin-panel' or request.resolver_match.url_name == 'approve-user' %} active{% endif %}" href="{% url 'accounts:admin-panel' %}"{% if request.resolver_match.url_name == 'admin-panel' or request.resolver_match.url_name == 'approve-user' %} aria-current="page"{% endif %}>Admin</a>
@@ -83,7 +85,7 @@
     {% if messages %}
       <div class="messages" aria-live="polite">
         {% for message in messages %}
-          <div class="message {{ message.tags }}">{{ message }}</div>
+          <div class="message {{ message.tags }}" data-flash-message>{{ message }}</div>
         {% endfor %}
       </div>
     {% endif %}
