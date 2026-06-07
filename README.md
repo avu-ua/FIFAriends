@@ -1,0 +1,26 @@
+# FIFAriends
+
+Private FIFA World Cup 2026 prediction app. This milestone implements encrypted
+identity storage, two-stage registration, administrator approval, login,
+password recovery, password changes, and a responsive placeholder home page.
+
+## Local setup
+
+1. Create and activate a virtual environment.
+2. Install dependencies with `pip install -r requirements.txt`.
+3. Copy `.env.example` to `.env` and replace all placeholder secrets.
+4. Run `python manage.py migrate`.
+5. Start the app with `python manage.py runserver`.
+
+Development defaults to SQLite and console email. To send real email, set
+`EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend` and configure the
+Gmail app password in `.env`.
+
+## Data protection
+
+Email addresses and nicknames are encrypted before database storage. Email
+lookup uses a keyed, non-reversible blind index. Registration codes and
+passwords are stored as keyed digests or Django password hashes rather than
+reversible plaintext. Keep `FIELD_ENCRYPTION_KEY`, `BLIND_INDEX_KEY`, and
+`DJANGO_SECRET_KEY` stable and backed up; losing them makes encrypted account
+data inaccessible.

@@ -1,0 +1,20 @@
+from django.urls import path
+
+from . import views
+
+
+app_name = "accounts"
+
+urlpatterns = [
+    path("signup/", views.signup, name="signup"),
+    path("signup/pending/", views.signup_pending, name="signup-pending"),
+    path("signup/admin/verify/", views.verify_admin, name="verify-admin"),
+    path("signup/admin/resend/", views.resend_admin_code, name="resend-admin-code"),
+    path("login/", views.login_view, name="login"),
+    path("logout/", views.logout_view, name="logout"),
+    path("forgot-password/", views.forgot_password, name="forgot-password"),
+    path("admin/", views.admin_panel, name="admin-panel"),
+    path("admin/approve-user/", views.approve_user, name="approve-user"),
+    path("settings/", views.settings_view, name="settings"),
+    path("settings/change-password/", views.change_password, name="change-password"),
+]

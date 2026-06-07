@@ -1,0 +1,75 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082f24">
+  <title>{% block title %}FIFAriends{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="{% static 'js/pitch-ball.js' %}" defer></script>
+  <script src="{% static 'js/navigation.js' %}" defer></script>
+</head>
+<body>
+  <div class="pitch-lines" aria-hidden="true"></div>
+  <div class="pitch-ball" aria-hidden="true">
+    <span class="ball-patch ball-patch-centre"></span>
+    <span class="ball-patch ball-patch-top"></span>
+    <span class="ball-patch ball-patch-right"></span>
+    <span class="ball-patch ball-patch-bottom"></span>
+    <span class="ball-patch ball-patch-left"></span>
+  </div>
+  <header class="site-header{% if user.is_authenticated %} authenticated-header{% endif %}">
+    {% if user.is_authenticated and user.is_admin %}
+      <details class="mobile-menu">
+        <summary aria-label="Open navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </summary>
+        <nav class="mobile-menu-panel" aria-label="Mobile navigation">
+          <a href="{% url 'accounts:admin-panel' %}">Admin</a>
+        </nav>
+      </details>
+    {% endif %}
+    <a class="brand" href="{% url 'home' %}">
+      <span class="brand-ball" aria-hidden="true">◆</span>
+      FIFA<span>riends</span>
+    </a>
+    {% if user.is_authenticated %}
+      <nav class="primary-nav" aria-label="Main navigation">
+        {% if user.is_admin %}
+          <a href="{% url 'accounts:admin-panel' %}">Admin</a>
+        {% endif %}
+      </nav>
+      <div class="account-nav">
+        <span class="account-name">{{ user.nickname }}</span>
+        <details class="profile-menu">
+          <summary aria-label="Open account menu">
+            <img src="{% static 'images/profile.png' %}" alt="">
+          </summary>
+          <div class="menu-panel">
+            <a href="{% url 'accounts:settings' %}">⚙ <span>Settings</span></a>
+            <form method="post" action="{% url 'accounts:logout' %}">
+              {% csrf_token %}
+              <button type="submit">↪ <span>Log out</span></button>
+            </form>
+          </div>
+        </details>
+      </div>
+    {% endif %}
+  </header>
+
+  <main class="page">
+    {% if messages %}
+      <div class="messages" aria-live="polite">
+        {% for message in messages %}
+          <div class="message {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>FIFAriends · Private predictions for friends</footer>
+</body>
+</html>

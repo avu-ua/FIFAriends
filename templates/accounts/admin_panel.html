@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Admin panel · FIFAriends{% endblock %}
+{% block content %}
+<section class="content-card admin-panel">
+  <div class="eyebrow">Administration</div>
+  <h1>Admin panel</h1>
+  <p class="intro">Manage access and application settings.</p>
+  <div class="admin-card-grid">
+    <a class="admin-option-card" href="{% url 'accounts:approve-user' %}">
+      <span class="admin-option-icon" aria-hidden="true">+</span>
+      <span>
+        <strong>Approve user</strong>
+        <small>Enter a friend's six-digit registration code.</small>
+      </span>
+    </a>
+  </div>
+</section>
+{% endblock %}
