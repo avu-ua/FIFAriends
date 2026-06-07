@@ -1,0 +1,730 @@
+[
+  {
+    "kickoff": "2026-06-11T21:00:00+02:00",
+    "home": "Mexico",
+    "away": "South Africa",
+    "country": "Mexico",
+    "stadium": "Estadio Azteca"
+  },
+  {
+    "kickoff": "2026-06-12T04:00:00+02:00",
+    "home": "Korea Republic",
+    "away": "Czechia",
+    "country": "Mexico",
+    "stadium": "Estadio Akron"
+  },
+  {
+    "kickoff": "2026-06-12T21:00:00+02:00",
+    "home": "Canada",
+    "away": "Bosnia and Herzegovina",
+    "country": "Canada",
+    "stadium": "BMO Field"
+  },
+  {
+    "kickoff": "2026-06-13T03:00:00+02:00",
+    "home": "USA",
+    "away": "Paraguay",
+    "country": "United States",
+    "stadium": "SoFi Stadium"
+  },
+  {
+    "kickoff": "2026-06-14T03:00:00+02:00",
+    "home": "Haiti",
+    "away": "Scotland",
+    "country": "United States",
+    "stadium": "Gillette Stadium"
+  },
+  {
+    "kickoff": "2026-06-14T06:00:00+02:00",
+    "home": "Australia",
+    "away": "Türkiye",
+    "country": "Canada",
+    "stadium": "BC Place"
+  },
+  {
+    "kickoff": "2026-06-14T00:00:00+02:00",
+    "home": "Brazil",
+    "away": "Morocco",
+    "country": "United States",
+    "stadium": "MetLife Stadium"
+  },
+  {
+    "kickoff": "2026-06-13T21:00:00+02:00",
+    "home": "Qatar",
+    "away": "Switzerland",
+    "country": "United States",
+    "stadium": "Levi's Stadium"
+  },
+  {
+    "kickoff": "2026-06-15T01:00:00+02:00",
+    "home": "Côte d'Ivoire",
+    "away": "Ecuador",
+    "country": "United States",
+    "stadium": "Lincoln Financial Field"
+  },
+  {
+    "kickoff": "2026-06-14T19:00:00+02:00",
+    "home": "Germany",
+    "away": "Curaçao",
+    "country": "United States",
+    "stadium": "NRG Stadium"
+  },
+  {
+    "kickoff": "2026-06-14T22:00:00+02:00",
+    "home": "Netherlands",
+    "away": "Japan",
+    "country": "United States",
+    "stadium": "AT&T Stadium"
+  },
+  {
+    "kickoff": "2026-06-15T04:00:00+02:00",
+    "home": "Sweden",
+    "away": "Tunisia",
+    "country": "Mexico",
+    "stadium": "Estadio BBVA"
+  },
+  {
+    "kickoff": "2026-06-16T00:00:00+02:00",
+    "home": "Saudi Arabia",
+    "away": "Uruguay",
+    "country": "United States",
+    "stadium": "Hard Rock Stadium"
+  },
+  {
+    "kickoff": "2026-06-15T18:00:00+02:00",
+    "home": "Spain",
+    "away": "Cape Verde",
+    "country": "United States",
+    "stadium": "Mercedes-Benz Stadium"
+  },
+  {
+    "kickoff": "2026-06-16T03:00:00+02:00",
+    "home": "Iran",
+    "away": "New Zealand",
+    "country": "United States",
+    "stadium": "SoFi Stadium"
+  },
+  {
+    "kickoff": "2026-06-15T21:00:00+02:00",
+    "home": "Belgium",
+    "away": "Egypt",
+    "country": "United States",
+    "stadium": "Lumen Field"
+  },
+  {
+    "kickoff": "2026-06-16T21:00:00+02:00",
+    "home": "France",
+    "away": "Senegal",
+    "country": "United States",
+    "stadium": "MetLife Stadium"
+  },
+  {
+    "kickoff": "2026-06-17T00:00:00+02:00",
+    "home": "Iraq",
+    "away": "Norway",
+    "country": "United States",
+    "stadium": "Gillette Stadium"
+  },
+  {
+    "kickoff": "2026-06-17T03:00:00+02:00",
+    "home": "Argentina",
+    "away": "Algeria",
+    "country": "United States",
+    "stadium": "GEHA Field at Arrowhead Stadium"
+  },
+  {
+    "kickoff": "2026-06-17T06:00:00+02:00",
+    "home": "Austria",
+    "away": "Jordan",
+    "country": "United States",
+    "stadium": "Levi's Stadium"
+  },
+  {
+    "kickoff": "2026-06-18T01:00:00+02:00",
+    "home": "Ghana",
+    "away": "Panama",
+    "country": "Canada",
+    "stadium": "BMO Field"
+  },
+  {
+    "kickoff": "2026-06-17T22:00:00+02:00",
+    "home": "England",
+    "away": "Croatia",
+    "country": "United States",
+    "stadium": "AT&T Stadium"
+  },
+  {
+    "kickoff": "2026-06-17T19:00:00+02:00",
+    "home": "Portugal",
+    "away": "DR Congo",
+    "country": "United States",
+    "stadium": "NRG Stadium"
+  },
+  {
+    "kickoff": "2026-06-18T04:00:00+02:00",
+    "home": "Uzbekistan",
+    "away": "Colombia",
+    "country": "Mexico",
+    "stadium": "Estadio Azteca"
+  },
+  {
+    "kickoff": "2026-06-18T18:00:00+02:00",
+    "home": "Czechia",
+    "away": "South Africa",
+    "country": "United States",
+    "stadium": "Mercedes-Benz Stadium"
+  },
+  {
+    "kickoff": "2026-06-18T21:00:00+02:00",
+    "home": "Switzerland",
+    "away": "Bosnia and Herzegovina",
+    "country": "United States",
+    "stadium": "SoFi Stadium"
+  },
+  {
+    "kickoff": "2026-06-19T00:00:00+02:00",
+    "home": "Canada",
+    "away": "Qatar",
+    "country": "Canada",
+    "stadium": "BC Place"
+  },
+  {
+    "kickoff": "2026-06-19T03:00:00+02:00",
+    "home": "Mexico",
+    "away": "Korea Republic",
+    "country": "Mexico",
+    "stadium": "Estadio Akron"
+  },
+  {
+    "kickoff": "2026-06-20T02:30:00+02:00",
+    "home": "Brazil",
+    "away": "Haiti",
+    "country": "United States",
+    "stadium": "Lincoln Financial Field"
+  },
+  {
+    "kickoff": "2026-06-20T00:00:00+02:00",
+    "home": "Scotland",
+    "away": "Morocco",
+    "country": "United States",
+    "stadium": "Gillette Stadium"
+  },
+  {
+    "kickoff": "2026-06-20T05:00:00+02:00",
+    "home": "Türkiye",
+    "away": "Paraguay",
+    "country": "United States",
+    "stadium": "Levi's Stadium"
+  },
+  {
+    "kickoff": "2026-06-19T21:00:00+02:00",
+    "home": "USA",
+    "away": "Australia",
+    "country": "United States",
+    "stadium": "Lumen Field"
+  },
+  {
+    "kickoff": "2026-06-20T22:00:00+02:00",
+    "home": "Germany",
+    "away": "Côte d'Ivoire",
+    "country": "Canada",
+    "stadium": "BMO Field"
+  },
+  {
+    "kickoff": "2026-06-21T02:00:00+02:00",
+    "home": "Ecuador",
+    "away": "Curaçao",
+    "country": "United States",
+    "stadium": "GEHA Field at Arrowhead Stadium"
+  },
+  {
+    "kickoff": "2026-06-20T19:00:00+02:00",
+    "home": "Netherlands",
+    "away": "Sweden",
+    "country": "United States",
+    "stadium": "NRG Stadium"
+  },
+  {
+    "kickoff": "2026-06-21T06:00:00+02:00",
+    "home": "Tunisia",
+    "away": "Japan",
+    "country": "Mexico",
+    "stadium": "Estadio BBVA"
+  },
+  {
+    "kickoff": "2026-06-22T00:00:00+02:00",
+    "home": "Uruguay",
+    "away": "Cape Verde",
+    "country": "United States",
+    "stadium": "Hard Rock Stadium"
+  },
+  {
+    "kickoff": "2026-06-21T18:00:00+02:00",
+    "home": "Spain",
+    "away": "Saudi Arabia",
+    "country": "United States",
+    "stadium": "Mercedes-Benz Stadium"
+  },
+  {
+    "kickoff": "2026-06-21T21:00:00+02:00",
+    "home": "Belgium",
+    "away": "Iran",
+    "country": "United States",
+    "stadium": "SoFi Stadium"
+  },
+  {
+    "kickoff": "2026-06-22T03:00:00+02:00",
+    "home": "New Zealand",
+    "away": "Egypt",
+    "country": "Canada",
+    "stadium": "BC Place"
+  },
+  {
+    "kickoff": "2026-06-23T02:00:00+02:00",
+    "home": "Norway",
+    "away": "Senegal",
+    "country": "United States",
+    "stadium": "MetLife Stadium"
+  },
+  {
+    "kickoff": "2026-06-22T23:00:00+02:00",
+    "home": "France",
+    "away": "Iraq",
+    "country": "United States",
+    "stadium": "Lincoln Financial Field"
+  },
+  {
+    "kickoff": "2026-06-22T19:00:00+02:00",
+    "home": "Argentina",
+    "away": "Austria",
+    "country": "United States",
+    "stadium": "AT&T Stadium"
+  },
+  {
+    "kickoff": "2026-06-23T05:00:00+02:00",
+    "home": "Jordan",
+    "away": "Algeria",
+    "country": "United States",
+    "stadium": "Levi's Stadium"
+  },
+  {
+    "kickoff": "2026-06-23T22:00:00+02:00",
+    "home": "England",
+    "away": "Ghana",
+    "country": "United States",
+    "stadium": "Gillette Stadium"
+  },
+  {
+    "kickoff": "2026-06-24T01:00:00+02:00",
+    "home": "Panama",
+    "away": "Croatia",
+    "country": "Canada",
+    "stadium": "BMO Field"
+  },
+  {
+    "kickoff": "2026-06-23T19:00:00+02:00",
+    "home": "Portugal",
+    "away": "Uzbekistan",
+    "country": "United States",
+    "stadium": "NRG Stadium"
+  },
+  {
+    "kickoff": "2026-06-24T04:00:00+02:00",
+    "home": "Colombia",
+    "away": "DR Congo",
+    "country": "Mexico",
+    "stadium": "Estadio Akron"
+  },
+  {
+    "kickoff": "2026-06-25T00:00:00+02:00",
+    "home": "Scotland",
+    "away": "Brazil",
+    "country": "United States",
+    "stadium": "Hard Rock Stadium"
+  },
+  {
+    "kickoff": "2026-06-25T00:00:00+02:00",
+    "home": "Morocco",
+    "away": "Haiti",
+    "country": "United States",
+    "stadium": "Mercedes-Benz Stadium"
+  },
+  {
+    "kickoff": "2026-06-24T21:00:00+02:00",
+    "home": "Switzerland",
+    "away": "Canada",
+    "country": "Canada",
+    "stadium": "BC Place"
+  },
+  {
+    "kickoff": "2026-06-24T21:00:00+02:00",
+    "home": "Bosnia and Herzegovina",
+    "away": "Qatar",
+    "country": "United States",
+    "stadium": "Lumen Field"
+  },
+  {
+    "kickoff": "2026-06-25T03:00:00+02:00",
+    "home": "Czechia",
+    "away": "Mexico",
+    "country": "Mexico",
+    "stadium": "Estadio Azteca"
+  },
+  {
+    "kickoff": "2026-06-25T03:00:00+02:00",
+    "home": "South Africa",
+    "away": "Korea Republic",
+    "country": "Mexico",
+    "stadium": "Estadio BBVA"
+  },
+  {
+    "kickoff": "2026-06-25T22:00:00+02:00",
+    "home": "Curaçao",
+    "away": "Côte d'Ivoire",
+    "country": "United States",
+    "stadium": "Lincoln Financial Field"
+  },
+  {
+    "kickoff": "2026-06-25T22:00:00+02:00",
+    "home": "Ecuador",
+    "away": "Germany",
+    "country": "United States",
+    "stadium": "MetLife Stadium"
+  },
+  {
+    "kickoff": "2026-06-26T01:00:00+02:00",
+    "home": "Japan",
+    "away": "Sweden",
+    "country": "United States",
+    "stadium": "AT&T Stadium"
+  },
+  {
+    "kickoff": "2026-06-26T01:00:00+02:00",
+    "home": "Tunisia",
+    "away": "Netherlands",
+    "country": "United States",
+    "stadium": "GEHA Field at Arrowhead Stadium"
+  },
+  {
+    "kickoff": "2026-06-26T04:00:00+02:00",
+    "home": "Türkiye",
+    "away": "USA",
+    "country": "United States",
+    "stadium": "SoFi Stadium"
+  },
+  {
+    "kickoff": "2026-06-26T04:00:00+02:00",
+    "home": "Paraguay",
+    "away": "Australia",
+    "country": "United States",
+    "stadium": "Levi's Stadium"
+  },
+  {
+    "kickoff": "2026-06-26T21:00:00+02:00",
+    "home": "Norway",
+    "away": "France",
+    "country": "United States",
+    "stadium": "Gillette Stadium"
+  },
+  {
+    "kickoff": "2026-06-26T21:00:00+02:00",
+    "home": "Senegal",
+    "away": "Iraq",
+    "country": "Canada",
+    "stadium": "BMO Field"
+  },
+  {
+    "kickoff": "2026-06-27T05:00:00+02:00",
+    "home": "Egypt",
+    "away": "Iran",
+    "country": "United States",
+    "stadium": "Lumen Field"
+  },
+  {
+    "kickoff": "2026-06-27T05:00:00+02:00",
+    "home": "New Zealand",
+    "away": "Belgium",
+    "country": "Canada",
+    "stadium": "BC Place"
+  },
+  {
+    "kickoff": "2026-06-27T02:00:00+02:00",
+    "home": "Cape Verde",
+    "away": "Saudi Arabia",
+    "country": "United States",
+    "stadium": "NRG Stadium"
+  },
+  {
+    "kickoff": "2026-06-27T02:00:00+02:00",
+    "home": "Uruguay",
+    "away": "Spain",
+    "country": "Mexico",
+    "stadium": "Estadio Akron"
+  },
+  {
+    "kickoff": "2026-06-27T23:00:00+02:00",
+    "home": "Panama",
+    "away": "England",
+    "country": "United States",
+    "stadium": "MetLife Stadium"
+  },
+  {
+    "kickoff": "2026-06-27T23:00:00+02:00",
+    "home": "Croatia",
+    "away": "Ghana",
+    "country": "United States",
+    "stadium": "Lincoln Financial Field"
+  },
+  {
+    "kickoff": "2026-06-28T04:00:00+02:00",
+    "home": "Algeria",
+    "away": "Austria",
+    "country": "United States",
+    "stadium": "GEHA Field at Arrowhead Stadium"
+  },
+  {
+    "kickoff": "2026-06-28T04:00:00+02:00",
+    "home": "Jordan",
+    "away": "Argentina",
+    "country": "United States",
+    "stadium": "AT&T Stadium"
+  },
+  {
+    "kickoff": "2026-06-28T01:30:00+02:00",
+    "home": "Colombia",
+    "away": "Portugal",
+    "country": "United States",
+    "stadium": "Hard Rock Stadium"
+  },
+  {
+    "kickoff": "2026-06-28T01:30:00+02:00",
+    "home": "DR Congo",
+    "away": "Uzbekistan",
+    "country": "United States",
+    "stadium": "Mercedes-Benz Stadium"
+  },
+  {
+    "kickoff": "2026-06-28T21:00:00+02:00",
+    "home": "Group A runner-up",
+    "away": "Group B runner-up",
+    "country": "United States",
+    "stadium": "SoFi Stadium"
+  },
+  {
+    "kickoff": "2026-06-29T22:30:00+02:00",
+    "home": "Group E winner",
+    "away": "Group A/B/C/D/F third place",
+    "country": "United States",
+    "stadium": "Gillette Stadium"
+  },
+  {
+    "kickoff": "2026-06-30T03:00:00+02:00",
+    "home": "Group F winner",
+    "away": "Group C runner-up",
+    "country": "Mexico",
+    "stadium": "Estadio BBVA"
+  },
+  {
+    "kickoff": "2026-06-29T19:00:00+02:00",
+    "home": "Group C winner",
+    "away": "Group F runner-up",
+    "country": "United States",
+    "stadium": "NRG Stadium"
+  },
+  {
+    "kickoff": "2026-06-30T23:00:00+02:00",
+    "home": "Group I winner",
+    "away": "Group C/D/F/G/H third place",
+    "country": "United States",
+    "stadium": "Lincoln Financial Field"
+  },
+  {
+    "kickoff": "2026-06-30T19:00:00+02:00",
+    "home": "Group E runner-up",
+    "away": "Group I runner-up",
+    "country": "United States",
+    "stadium": "MetLife Stadium"
+  },
+  {
+    "kickoff": "2026-07-01T03:00:00+02:00",
+    "home": "Group A winner",
+    "away": "Group C/E/F/H/I third place",
+    "country": "Mexico",
+    "stadium": "Estadio Azteca"
+  },
+  {
+    "kickoff": "2026-07-01T18:00:00+02:00",
+    "home": "Group L winner",
+    "away": "Group E/H/I/J/K third place",
+    "country": "United States",
+    "stadium": "Mercedes-Benz Stadium"
+  },
+  {
+    "kickoff": "2026-07-02T02:00:00+02:00",
+    "home": "Group D winner",
+    "away": "Group B/E/F/I/J third place",
+    "country": "United States",
+    "stadium": "Levi's Stadium"
+  },
+  {
+    "kickoff": "2026-07-01T22:00:00+02:00",
+    "home": "Group G winner",
+    "away": "Group A/E/H/I/J third place",
+    "country": "United States",
+    "stadium": "Lumen Field"
+  },
+  {
+    "kickoff": "2026-07-03T20:00:00+02:00",
+    "home": "Group D runner-up",
+    "away": "Group G runner-up",
+    "country": "United States",
+    "stadium": "AT&T Stadium"
+  },
+  {
+    "kickoff": "2026-07-02T21:00:00+02:00",
+    "home": "Group H winner",
+    "away": "Group J runner-up",
+    "country": "United States",
+    "stadium": "SoFi Stadium"
+  },
+  {
+    "kickoff": "2026-07-03T05:00:00+02:00",
+    "home": "Group B winner",
+    "away": "Group E/F/G/I/J third place",
+    "country": "Canada",
+    "stadium": "BC Place"
+  },
+  {
+    "kickoff": "2026-07-04T00:00:00+02:00",
+    "home": "Group J winner",
+    "away": "Group H runner-up",
+    "country": "United States",
+    "stadium": "Hard Rock Stadium"
+  },
+  {
+    "kickoff": "2026-07-04T03:30:00+02:00",
+    "home": "Group K winner",
+    "away": "Group D/E/I/J/L third place",
+    "country": "United States",
+    "stadium": "GEHA Field at Arrowhead Stadium"
+  },
+  {
+    "kickoff": "2026-07-03T01:00:00+02:00",
+    "home": "Group K runner-up",
+    "away": "Group L runner-up",
+    "country": "Canada",
+    "stadium": "BMO Field"
+  },
+  {
+    "kickoff": "2026-07-04T23:00:00+02:00",
+    "home": "Winner Match 74",
+    "away": "Winner Match 77",
+    "country": "United States",
+    "stadium": "Lincoln Financial Field"
+  },
+  {
+    "kickoff": "2026-07-04T19:00:00+02:00",
+    "home": "Winner Match 73",
+    "away": "Winner Match 75",
+    "country": "United States",
+    "stadium": "NRG Stadium"
+  },
+  {
+    "kickoff": "2026-07-05T22:00:00+02:00",
+    "home": "Winner Match 76",
+    "away": "Winner Match 78",
+    "country": "United States",
+    "stadium": "MetLife Stadium"
+  },
+  {
+    "kickoff": "2026-07-06T02:00:00+02:00",
+    "home": "Winner Match 79",
+    "away": "Winner Match 80",
+    "country": "Mexico",
+    "stadium": "Estadio Azteca"
+  },
+  {
+    "kickoff": "2026-07-06T21:00:00+02:00",
+    "home": "Winner Match 83",
+    "away": "Winner Match 84",
+    "country": "United States",
+    "stadium": "AT&T Stadium"
+  },
+  {
+    "kickoff": "2026-07-07T02:00:00+02:00",
+    "home": "Winner Match 81",
+    "away": "Winner Match 82",
+    "country": "United States",
+    "stadium": "Lumen Field"
+  },
+  {
+    "kickoff": "2026-07-07T18:00:00+02:00",
+    "home": "Winner Match 86",
+    "away": "Winner Match 88",
+    "country": "United States",
+    "stadium": "Mercedes-Benz Stadium"
+  },
+  {
+    "kickoff": "2026-07-07T22:00:00+02:00",
+    "home": "Winner Match 85",
+    "away": "Winner Match 87",
+    "country": "Canada",
+    "stadium": "BC Place"
+  },
+  {
+    "kickoff": "2026-07-09T22:00:00+02:00",
+    "home": "Winner Match 89",
+    "away": "Winner Match 90",
+    "country": "United States",
+    "stadium": "Gillette Stadium"
+  },
+  {
+    "kickoff": "2026-07-10T21:00:00+02:00",
+    "home": "Winner Match 93",
+    "away": "Winner Match 94",
+    "country": "United States",
+    "stadium": "SoFi Stadium"
+  },
+  {
+    "kickoff": "2026-07-11T23:00:00+02:00",
+    "home": "Winner Match 91",
+    "away": "Winner Match 92",
+    "country": "United States",
+    "stadium": "Hard Rock Stadium"
+  },
+  {
+    "kickoff": "2026-07-12T03:00:00+02:00",
+    "home": "Winner Match 95",
+    "away": "Winner Match 96",
+    "country": "United States",
+    "stadium": "GEHA Field at Arrowhead Stadium"
+  },
+  {
+    "kickoff": "2026-07-14T21:00:00+02:00",
+    "home": "Winner Match 97",
+    "away": "Winner Match 98",
+    "country": "United States",
+    "stadium": "AT&T Stadium"
+  },
+  {
+    "kickoff": "2026-07-15T21:00:00+02:00",
+    "home": "Winner Match 99",
+    "away": "Winner Match 100",
+    "country": "United States",
+    "stadium": "Mercedes-Benz Stadium"
+  },
+  {
+    "kickoff": "2026-07-18T23:00:00+02:00",
+    "home": "Loser Match 101",
+    "away": "Loser Match 102",
+    "country": "United States",
+    "stadium": "Hard Rock Stadium"
+  },
+  {
+    "kickoff": "2026-07-19T21:00:00+02:00",
+    "home": "Winner Match 101",
+    "away": "Winner Match 102",
+    "country": "United States",
+    "stadium": "MetLife Stadium"
+  }
+]

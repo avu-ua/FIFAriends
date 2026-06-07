@@ -8,5 +8,5 @@ urlpatterns = [
     path("django-admin/", admin.site.urls),
     path("", views.home, name="home"),
     path("accounts/", include("accounts.urls")),
-    path("standings/", include("tournament.urls")),
+    path("", include("tournament.urls")),
 ]

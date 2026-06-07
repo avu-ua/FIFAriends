@@ -1,7 +1,12 @@
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
 
-from .services import build_group_tables, build_knockout_stages, get_snapshot
+from .services import (
+    build_group_tables,
+    build_knockout_stages,
+    build_schedule,
+    get_snapshot,
+)
 
 
 @login_required
@@ -30,6 +35,19 @@ def knockouts(request):
         "tournament/knockouts.html",
         {
             "stages": build_knockout_stages(snapshot.payload),
+            "snapshot": snapshot,
+        },
+    )
+
+
+@login_required
+def schedules(request):
+    snapshot = get_snapshot()
+    return render(
+        request,
+        "tournament/schedules.html",
+        {
+            "matches": build_schedule(snapshot.payload),
             "snapshot": snapshot,
         },
     )

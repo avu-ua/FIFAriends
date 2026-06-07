@@ -11,6 +11,7 @@ from .models import CompetitionSnapshot
 from .services import (
     build_group_tables,
     build_knockout_stages,
+    build_schedule,
     refresh_snapshot,
 )
 
@@ -113,6 +114,125 @@ class TournamentTests(TestCase):
         match = build_knockout_stages(payload)[-1]["matches"][0]
         self.assertEqual(match["home_score"], "?")
         self.assertEqual(match["away_score"], "?")
+        self.assertEqual(match["home"]["name"], "TBD")
+        self.assertEqual(match["away"]["name"], "TBD")
+
+    def test_schedule_is_sorted_and_converted_to_zurich_time(self):
+        payload = {
+            "matches": [
+                {
+                    "id": 4,
+                    "utcDate": "2026-06-12T20:00:00Z",
+                    "status": "TIMED",
+                    "stage": "GROUP_STAGE",
+                    "group": "GROUP_B",
+                    "venue": "BMO Field Toronto",
+                    "homeTeam": {"id": 30, "name": "Korea", "shortName": "Korea", "tla": "KOR"},
+                    "awayTeam": {"id": 40, "name": "Czechia", "shortName": "Czechia", "tla": "CZE"},
+                    "score": {"winner": None, "fullTime": {"home": None, "away": None}},
+                },
+                {
+                    "id": 3,
+                    "utcDate": "2026-06-11T18:00:00Z",
+                    "status": "FINISHED",
+                    "stage": "GROUP_STAGE",
+                    "group": "GROUP_A",
+                    "venue": "Estadio Azteca",
+                    "homeTeam": {"id": 10, "name": "Mexico", "shortName": "Mexico", "tla": "MEX"},
+                    "awayTeam": {"id": 20, "name": "USA", "shortName": "USA", "tla": "USA"},
+                    "score": {"winner": "HOME_TEAM", "fullTime": {"home": 2, "away": 0}},
+                },
+            ]
+        }
+        matches = build_schedule(payload)
+        self.assertEqual([match["id"] for match in matches], [3, 4])
+        self.assertEqual(matches[0]["kickoff"].hour, 20)
+        self.assertEqual(matches[0]["host_country"], "Mexico")
+        self.assertEqual(matches[1]["host_country"], "Canada")
+        self.assertEqual(matches[0]["home_score"], 2)
+        self.assertTrue(matches[0]["home_winner"])
+        self.assertIsNone(matches[1]["home_score"])
+
+    def test_schedule_uses_workbook_venue_fallback(self):
+        payload = {
+            "matches": [
+                {
+                    "id": 99,
+                    "utcDate": "2026-06-11T19:00:00Z",
+                    "status": "TIMED",
+                    "stage": "GROUP_STAGE",
+                    "group": "GROUP_A",
+                    "venue": None,
+                    "homeTeam": {"id": 10, "name": "Mexico", "shortName": "Mexico"},
+                    "awayTeam": {
+                        "id": 20,
+                        "name": "South Africa",
+                        "shortName": "South Africa",
+                    },
+                    "score": {"winner": None, "fullTime": {}},
+                }
+            ]
+        }
+        match = build_schedule(payload)[0]
+        self.assertEqual(match["host_country"], "Mexico")
+        self.assertEqual(match["venue"], "Estadio Azteca")
+
+    def test_api_venue_takes_precedence_over_workbook_fallback(self):
+        payload = {
+            "matches": [
+                {
+                    "id": 99,
+                    "utcDate": "2026-06-11T19:00:00Z",
+                    "status": "TIMED",
+                    "stage": "GROUP_STAGE",
+                    "group": "GROUP_A",
+                    "venue": "Estadio Akron",
+                    "homeTeam": {"id": 10, "name": "Mexico", "shortName": "Mexico"},
+                    "awayTeam": {
+                        "id": 20,
+                        "name": "South Africa",
+                        "shortName": "South Africa",
+                    },
+                    "score": {"winner": None, "fullTime": {}},
+                }
+            ]
+        }
+        match = build_schedule(payload)[0]
+        self.assertEqual(match["venue"], "Estadio Akron")
+
+    @patch("tournament.views.get_snapshot")
+    def test_schedule_page_renders_table_and_collapsible_cards(self, get_snapshot):
+        payload = {
+            "matches": [
+                {
+                    "id": 3,
+                    "utcDate": "2026-06-11T18:00:00Z",
+                    "status": "FINISHED",
+                    "stage": "GROUP_STAGE",
+                    "group": "GROUP_A",
+                    "venue": "Estadio Azteca",
+                    "homeTeam": {"id": 10, "name": "Mexico", "shortName": "Mexico", "tla": "MEX"},
+                    "awayTeam": {"id": 20, "name": "USA", "shortName": "USA", "tla": "USA"},
+                    "score": {"winner": "HOME_TEAM", "fullTime": {"home": 2, "away": 0}},
+                }
+            ]
+        }
+        get_snapshot.return_value = SimpleNamespace(
+            payload=payload,
+            fetched_at=timezone.now(),
+            last_error="",
+        )
+        response = self.client.get(reverse("tournament:schedules"))
+        self.assertContains(response, "Schedules")
+        self.assertContains(response, "Group A")
+        self.assertContains(response, "Estadio Azteca")
+        self.assertContains(response, "MEX v USA")
+        self.assertContains(response, 'data-match-id="3"')
+        self.assertContains(response, "schedule-score-pair")
+        self.assertContains(response, "<b>2</b><span>:</span><b>0</b>", html=True)
+        self.assertNotContains(response, "Zurich</dd>")
+        self.assertContains(response, 'aria-current="page"')
+        self.assertNotContains(response, 'data-match-id="3" open')
 
     @patch("tournament.views.get_snapshot")
     def test_standings_pages_render_cached_data(self, get_snapshot):
@@ -173,3 +293,4 @@ class TournamentTests(TestCase):
         ):
             self.assertContains(response, label)
         self.assertContains(response, 'href="/#/"')
+        self.assertContains(response, reverse("tournament:schedules"))

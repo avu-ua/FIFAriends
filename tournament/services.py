@@ -1,5 +1,10 @@
 import json
-from datetime import timedelta
+import re
+import unicodedata
+from datetime import timedelta, timezone as datetime_timezone
+from functools import lru_cache
+from importlib.resources import files
+from zoneinfo import ZoneInfo
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -7,6 +12,7 @@ from urllib.request import Request, urlopen
 from django.conf import settings
 from django.db import transaction
 from django.utils import timezone
+from django.utils.dateparse import parse_datetime
 
 from .models import CompetitionSnapshot
 
@@ -24,6 +30,55 @@ KNOCKOUT_STAGES = (
     ("FINAL", "Final"),
 )
 FINISHED_STATUSES = {"FINISHED", "AWARDED"}
+ZURICH_TIMEZONE = ZoneInfo("Europe/Zurich")
+STAGE_LABELS = {
+    "LAST_32": "Round of 32",
+    "LAST_16": "Round of 16",
+    "QUARTER_FINALS": "Quarter-final",
+    "SEMI_FINALS": "Semi-final",
+    "THIRD_PLACE": "Play-off for third place",
+    "FINAL": "Final",
+}
+VENUE_COUNTRIES = {
+    "azteca": "Mexico",
+    "akron": "Mexico",
+    "bbva": "Mexico",
+    "guadalajara": "Mexico",
+    "monterrey": "Mexico",
+    "mexico city": "Mexico",
+    "toronto": "Canada",
+    "bmo field": "Canada",
+    "bc place": "Canada",
+    "vancouver": "Canada",
+    "atlanta": "USA",
+    "boston": "USA",
+    "dallas": "USA",
+    "houston": "USA",
+    "kansas city": "USA",
+    "los angeles": "USA",
+    "miami": "USA",
+    "new york": "USA",
+    "new jersey": "USA",
+    "east rutherford": "USA",
+    "philadelphia": "USA",
+    "san francisco": "USA",
+    "santa clara": "USA",
+    "seattle": "USA",
+    "foxborough": "USA",
+    "inglewood": "USA",
+    "arlington": "USA",
+    "metlife": "USA",
+    "sofi": "USA",
+    "gillette": "USA",
+    "hard rock": "USA",
+    "lincoln financial": "USA",
+    "lumen": "USA",
+    "levi": "USA",
+    "arrowhead": "USA",
+    "nrg": "USA",
+    "mercedes-benz": "USA",
+    "at&t": "USA",
+}
 
 
 class FootballDataError(Exception):
@@ -113,7 +168,7 @@ def _team(team):
     team = team or {}
     return {
         "id": team.get("id"),
-        "name": team.get("shortName") or team.get("name") or "To be determined",
+        "name": team.get("shortName") or team.get("name") or "TBD",
         "crest": _safe_crest(team.get("crest")),
         "tla": team.get("tla") or "",
     }
@@ -234,4 +289,122 @@ def build_knockout_stages(payload):
     for stage, label in KNOCKOUT_STAGES:
         grouped[stage].sort(key=lambda match: match["utc_date"] or "")
         result.append({"code": stage, "name": label, "matches": grouped[stage]})
+    return result
+
+
+def _stage_label(match):
+    group = match.get("group") or ""
+    if group.startswith("GROUP_"):
+        return f"Group {group[-1]}"
+    return STAGE_LABELS.get(
+        match.get("stage"),
+        (match.get("stage") or "Stage to be confirmed").replace("_", " ").title(),
+    )
+
+
+def _host_country(match, venue):
+    normalized_venue = venue.casefold()
+    for marker, country in VENUE_COUNTRIES.items():
+        if marker in normalized_venue:
+            return country
+    area_name = (match.get("area") or {}).get("name")
+    if area_name in {"Canada", "Mexico", "United States", "USA"}:
+        return "USA" if area_name in {"United States", "USA"} else area_name
+    return "To be confirmed"
+
+
+def _normalize_team_name(value):
+    value = unicodedata.normalize("NFKD", value or "")
+    value = value.encode("ascii", "ignore").decode().casefold()
+    value = re.sub(r"[^a-z0-9]", "", value)
+    aliases = {
+        "bosniaandherzegovina": "bosniaherzegovina",
+        "bosniah": "bosniaherzegovina",
+        "capeverde": "capeverdeislands",
+        "cotedivoire": "ivorycoast",
+        "czechia": "czechrepublic",
+        "drcongo": "congodr",
+        "korearepublic": "southkorea",
+        "turkiye": "turkey",
+        "usa": "unitedstates",
+    }
+    return aliases.get(value, value)
+
+
+@lru_cache(maxsize=1)
+def _venue_fallbacks():
+    source = files("tournament.data").joinpath("world_cup_2026_venues.json")
+    records = json.loads(source.read_text(encoding="utf-8"))
+    by_kickoff = {}
+    for record in records:
+        kickoff = parse_datetime(record["kickoff"])
+        if kickoff is None:
+            continue
+        key = kickoff.astimezone(ZURICH_TIMEZONE).strftime("%Y-%m-%d %H:%M")
+        by_kickoff.setdefault(key, []).append(record)
+    return by_kickoff
+
+
+def _fallback_venue(kickoff, home, away):
+    key = kickoff.astimezone(ZURICH_TIMEZONE).strftime("%Y-%m-%d %H:%M")
+    candidates = _venue_fallbacks().get(key, [])
+    home_name = _normalize_team_name(home["name"])
+    away_name = _normalize_team_name(away["name"])
+    for candidate in candidates:
+        if (
+            _normalize_team_name(candidate["home"]) == home_name
+            and _normalize_team_name(candidate["away"]) == away_name
+        ):
+            return candidate
+    if len(candidates) == 1:
+        return candidates[0]
+    return None
+
+
+def build_schedule(payload):
+    matches = payload.get("matches", []) if isinstance(payload, dict) else []
+    result = []
+
+    for match in matches:
+        utc_date = parse_datetime(match.get("utcDate") or "")
+        if utc_date is None:
+            continue
+        if timezone.is_naive(utc_date):
+            utc_date = timezone.make_aware(utc_date, datetime_timezone.utc)
+        kickoff = utc_date.astimezone(ZURICH_TIMEZONE)
+        home_score, away_score, winner = _score(match)
+        has_result = (
+            match.get("status") in FINISHED_STATUSES
+            and home_score is not None
+            and away_score is not None
+        )
+        home = _team(match.get("homeTeam"))
+        away = _team(match.get("awayTeam"))
+        fallback = _fallback_venue(kickoff, home, away)
+        api_venue = (match.get("venue") or "").strip()
+        venue = api_venue or (
+            fallback["stadium"] if fallback else "Stadium to be confirmed"
+        )
+        host_country = (
+            _host_country(match, api_venue)
+            if api_venue
+            else fallback["country"] if fallback else "To be confirmed"
+        )
+        result.append(
+            {
+                "id": match.get("id") or f"{match.get('utcDate')}-{home['name']}",
+                "stage": _stage_label(match),
+                "kickoff": kickoff,
+                "host_country": host_country,
+                "venue": venue,
+                "home": home,
+                "away": away,
+                "home_score": home_score if has_result else None,
+                "away_score": away_score if has_result else None,
+                "home_winner": has_result and winner == "HOME_TEAM",
+                "away_winner": has_result and winner == "AWAY_TEAM",
+            }
+        )
+
+    result.sort(key=lambda match: match["kickoff"])
     return result

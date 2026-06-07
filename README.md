@@ -22,6 +22,11 @@ Set `FOOTBALL_DATA_API_TOKEN` in `.env` to a football-data.org v4 API token.
 The app requests `WC` matches for season `2026`, derives group standings from
 finished matches, and caches the response for one hour.
 
+Schedule venues fall back to `tournament/data/world_cup_2026_venues.json`,
+generated from `FIFA_World_Cup_2026_match_schedule.xlsx`, which was prepared
+from FIFA's official published schedule. A venue supplied by football-data.org
+always takes precedence over this fallback.
+
 For production, schedule the following command to run hourly (for example with
 Heroku Scheduler):
 

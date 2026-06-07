@@ -6,7 +6,8 @@ from . import views
 app_name = "tournament"
 
 urlpatterns = [
-    path("", views.index, name="index"),
-    path("groups/", views.groups, name="groups"),
-    path("knockouts/", views.knockouts, name="knockouts"),
+    path("standings/", views.index, name="index"),
+    path("standings/groups/", views.groups, name="groups"),
+    path("standings/knockouts/", views.knockouts, name="knockouts"),
+    path("schedules/", views.schedules, name="schedules"),
 ]
