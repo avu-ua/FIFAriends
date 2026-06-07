@@ -10,4 +10,5 @@ urlpatterns = [
     path("standings/groups/", views.groups, name="groups"),
     path("standings/knockouts/", views.knockouts, name="knockouts"),
     path("schedules/", views.schedules, name="schedules"),
+    path("rules/", views.rules, name="rules"),
 ]

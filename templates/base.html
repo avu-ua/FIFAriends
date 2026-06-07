@@ -11,6 +11,7 @@
   <script src="{% static 'js/navigation.js' %}" defer></script>
   <script src="{% static 'js/standings.js' %}" defer></script>
   <script src="{% static 'js/schedules.js' %}" defer></script>
+  <script src="{% static 'js/rules.js' %}" defer></script>
 </head>
 <body{% if user.is_authenticated %} data-user-id="{{ user.pk }}"{% endif %}>
   <div class="pitch-lines" aria-hidden="true"></div>
@@ -36,7 +37,7 @@
         <nav class="mobile-menu-panel" aria-label="Mobile navigation">
           <a class="nav-link{% if request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'knockouts' %} active{% endif %}" data-nav-key="standings" href="{% url 'tournament:index' %}"{% if request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'knockouts' %} aria-current="page"{% endif %}>Standings</a>
           <a class="nav-link{% if request.resolver_match.url_name == 'schedules' %} active{% endif %}" data-nav-key="schedules" href="{% url 'tournament:schedules' %}"{% if request.resolver_match.url_name == 'schedules' %} aria-current="page"{% endif %}>Schedules</a>
-          <a class="nav-link" data-nav-key="betting-rules" href="/#/">Betting Rules</a>
+          <a class="nav-link{% if request.resolver_match.url_name == 'rules' %} active{% endif %}" data-nav-key="betting-rules" href="{% url 'tournament:rules' %}"{% if request.resolver_match.url_name == 'rules' %} aria-current="page"{% endif %}>Betting Rules</a>
           <a class="nav-link" data-nav-key="make-bet" href="/#/">Make Bet</a>
           <a class="nav-link" data-nav-key="results" href="/#/">Results</a>
           {% if user.is_admin %}
@@ -53,7 +54,7 @@
       <nav class="primary-nav" aria-label="Main navigation">
         <a class="nav-link{% if request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'knockouts' %} active{% endif %}" data-nav-key="standings" href="{% url 'tournament:index' %}"{% if request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'knockouts' %} aria-current="page"{% endif %}>Standings</a>
         <a class="nav-link{% if request.resolver_match.url_name == 'schedules' %} active{% endif %}" data-nav-key="schedules" href="{% url 'tournament:schedules' %}"{% if request.resolver_match.url_name == 'schedules' %} aria-current="page"{% endif %}>Schedules</a>
-        <a class="nav-link" data-nav-key="betting-rules" href="/#/">Betting Rules</a>
+        <a class="nav-link{% if request.resolver_match.url_name == 'rules' %} active{% endif %}" data-nav-key="betting-rules" href="{% url 'tournament:rules' %}"{% if request.resolver_match.url_name == 'rules' %} aria-current="page"{% endif %}>Betting Rules</a>
         <a class="nav-link" data-nav-key="make-bet" href="/#/">Make Bet</a>
         <a class="nav-link" data-nav-key="results" href="/#/">Results</a>
         {% if user.is_admin %}

@@ -294,3 +294,14 @@ class TournamentTests(TestCase):
             self.assertContains(response, label)
         self.assertContains(response, 'href="/#/"')
         self.assertContains(response, reverse("tournament:schedules"))
+        self.assertContains(response, reverse("tournament:rules"))
+
+    def test_rules_page_is_collapsible_and_active_in_navigation(self):
+        response = self.client.get(reverse("tournament:rules"))
+        self.assertContains(response, "FIFAriends Rules Explained")
+        self.assertContains(response, "Do I have a duty to place bets?")
+        self.assertContains(response, "What happens if nobody predicts the exact score?")
+        self.assertContains(response, "Final note")
+        self.assertContains(response, 'data-rule-id="duty"')
+        self.assertNotContains(response, 'data-rule-id="duty" open')
+        self.assertContains(response, 'aria-current="page"')

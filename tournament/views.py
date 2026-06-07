@@ -51,3 +51,8 @@ def schedules(request):
             "snapshot": snapshot,
         },
     )
+
+
+@login_required
+def rules(request):
+    return render(request, "tournament/rules.html")
