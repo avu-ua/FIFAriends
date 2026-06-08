@@ -47,7 +47,7 @@
                   </span>
                 </td>
                 <td class="outcome-points">{{ row.jackpot }}</td>
-                <td>{% if row.is_final %}<strong>Final</strong>{% else %}Editable until<br>{{ row.deadline|date:"d.m.Y @ H:i" }}{% endif %}</td>
+                <td>{% if row.is_final %}<strong>Final</strong>{% else %}<a href="{% url 'tournament:open-biddings' %}">Editable until</a><br>{{ row.deadline|date:"d.m.Y @ H:i" }}{% endif %}</td>
               </tr>
             {% endfor %}
           </tbody>
@@ -76,7 +76,7 @@
           </div>
           <dl>
             <div><dt>Jackpot</dt><dd>{{ row.jackpot }} points</dd></div>
-            <div><dt>Status</dt><dd>{% if row.is_final %}<strong>Final</strong>{% else %}Editable until {{ row.deadline|date:"d.m.Y @ H:i" }}{% endif %}</dd></div>
+            <div><dt>Status</dt><dd>{% if row.is_final %}<strong>Final</strong>{% else %}<a href="{% url 'tournament:open-biddings' %}">Editable until</a> {{ row.deadline|date:"d.m.Y @ H:i" }}{% endif %}</dd></div>
           </dl>
         </article>
       {% endfor %}

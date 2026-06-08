@@ -675,6 +675,11 @@ class TournamentTests(TestCase):
         self.assertContains(response, "Away 1")
         self.assertContains(response, "200")
         self.assertContains(response, "Editable until")
+        self.assertContains(
+            response,
+            f'href="{reverse("tournament:open-biddings")}">Editable until</a>',
+            count=2,
+        )
         self.assertContains(response, "See Played Bids")
 
     @patch("tournament.views.get_snapshot")
