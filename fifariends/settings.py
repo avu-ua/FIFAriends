@@ -1,19 +1,37 @@
 import os
 from pathlib import Path
 
+import dj_database_url
+from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
-SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "dev-only-insecure-secret-key")
 DEBUG = os.getenv("DEBUG", "True").lower() == "true"
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "dev-only-insecure-secret-key")
+
+
+def require_production_setting(name, value):
+    if not DEBUG and not value:
+        raise ImproperlyConfigured(f"{name} must be configured when DEBUG=False.")
+    return value
+
+
+if not DEBUG and SECRET_KEY == "dev-only-insecure-secret-key":
+    raise ImproperlyConfigured(
+        "DJANGO_SECRET_KEY must be configured when DEBUG=False."
+    )
+
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.getenv("ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
     if host.strip()
 ]
+if not DEBUG and os.getenv("ALLOWED_HOSTS") is None:
+    raise ImproperlyConfigured("ALLOWED_HOSTS must be configured when DEBUG=False.")
+
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.getenv("CSRF_TRUSTED_ORIGINS", "").split(",")
@@ -62,11 +80,14 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "fifariends.wsgi.application"
 
+DATABASE_URL = os.getenv("DATABASE_URL", "")
+require_production_setting("DATABASE_URL", DATABASE_URL)
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
+    "default": dj_database_url.config(
+        default=f"sqlite:///{(BASE_DIR / 'db.sqlite3').as_posix()}",
+        conn_max_age=int(os.getenv("DATABASE_CONN_MAX_AGE", "60")),
+        conn_health_checks=True,
+    )
 }
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -103,8 +124,14 @@ LOGIN_URL = "accounts:login"
 LOGIN_REDIRECT_URL = "home"
 LOGOUT_REDIRECT_URL = "accounts:login"
 
-FIELD_ENCRYPTION_KEY = os.getenv("FIELD_ENCRYPTION_KEY", "")
-BLIND_INDEX_KEY = os.getenv("BLIND_INDEX_KEY", SECRET_KEY)
+FIELD_ENCRYPTION_KEY = require_production_setting(
+    "FIELD_ENCRYPTION_KEY",
+    os.getenv("FIELD_ENCRYPTION_KEY", ""),
+)
+BLIND_INDEX_KEY = require_production_setting(
+    "BLIND_INDEX_KEY",
+    os.getenv("BLIND_INDEX_KEY", SECRET_KEY if DEBUG else ""),
+)
 
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "fifariend@gmail.com")
 SERVICE_EMAIL = os.getenv("SERVICE_EMAIL", DEFAULT_FROM_EMAIL)
@@ -129,5 +156,24 @@ SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
 SECURE_SSL_REDIRECT = os.getenv("SECURE_SSL_REDIRECT", str(not DEBUG)).lower() == "true"
+SECURE_HSTS_SECONDS = int(os.getenv("SECURE_HSTS_SECONDS", "0" if DEBUG else "3600"))
+SECURE_HSTS_INCLUDE_SUBDOMAINS = (
+    os.getenv("SECURE_HSTS_INCLUDE_SUBDOMAINS", "False").lower() == "true"
+)
+SECURE_HSTS_PRELOAD = os.getenv("SECURE_HSTS_PRELOAD", "False").lower() == "true"
 X_FRAME_OPTIONS = "DENY"
 SECURE_CONTENT_TYPE_NOSNIFF = True
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+        },
+    },
+    "root": {
+        "handlers": ["console"],
+        "level": os.getenv("DJANGO_LOG_LEVEL", "INFO"),
+    },
+}

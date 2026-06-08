@@ -361,6 +361,21 @@ class TournamentTests(TestCase):
         self.assertEqual(second.payload, SAMPLE_PAYLOAD)
 
     @patch(
+        "tournament.services._fetch_matches",
+        side_effect=AssertionError("An active refresh must not be duplicated."),
+    )
+    def test_forced_refresh_does_not_overlap_active_refresh(self, fetch_matches):
+        CompetitionSnapshot.objects.create(
+            key="world-cup-2026",
+            last_attempt_at=timezone.now(),
+            refresh_started_at=timezone.now(),
+        )
+
+        refresh_snapshot(force=True)
+
+        fetch_matches.assert_not_called()
+
+    @patch(
         "tournament.services._fetch_standings",
         return_value={"standings": [{"group": "GROUP_A"}]},
     )

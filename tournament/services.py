@@ -143,7 +143,7 @@ def refresh_snapshot(force=False):
             snapshot.refresh_started_at
             and now - snapshot.refresh_started_at < REFRESH_TIMEOUT
         )
-        if not force and (attempted_recently or refresh_running):
+        if refresh_running or (attempted_recently and not force):
             return snapshot
         snapshot.last_attempt_at = now
         snapshot.refresh_started_at = now
