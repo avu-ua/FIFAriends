@@ -4,7 +4,7 @@ from tournament.services import refresh_snapshot
 
 
 class Command(BaseCommand):
-    help = "Refresh the cached FIFA World Cup 2026 match data."
+    help = "Refresh the cached FIFA World Cup 2026 match and standings data."
 
     def add_arguments(self, parser):
         parser.add_argument(

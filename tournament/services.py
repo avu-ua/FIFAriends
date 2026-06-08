@@ -89,12 +89,12 @@ class FootballDataError(Exception):
     pass
 
 
-def _fetch_matches():
+def _fetch_competition_resource(resource):
     if not settings.FOOTBALL_DATA_API_TOKEN:
         raise FootballDataError("FOOTBALL_DATA_API_TOKEN is not configured.")
 
     query = urlencode({"season": settings.FOOTBALL_DATA_SEASON})
-    url = f"{settings.FOOTBALL_DATA_API_URL}/competitions/WC/matches?{query}"
+    url = f"{settings.FOOTBALL_DATA_API_URL}/competitions/WC/{resource}?{query}"
     request = Request(
         url,
         headers={
@@ -119,6 +119,14 @@ def _fetch_matches():
         raise FootballDataError("Could not retrieve World Cup data.") from exc
 
 
+def _fetch_matches():
+    return _fetch_competition_resource("matches")
+
+
+def _fetch_standings():
+    return _fetch_competition_resource("standings")
+
+
 def refresh_snapshot(force=False):
     now = timezone.now()
     with transaction.atomic():
@@ -140,13 +148,25 @@ def refresh_snapshot(force=False):
         snapshot.save(update_fields=["last_attempt_at", "refresh_started_at"])
 
     try:
-        payload = _fetch_matches()
+        payload = dict(_fetch_matches())
     except FootballDataError as exc:
         CompetitionSnapshot.objects.filter(pk=snapshot.pk).update(
             refresh_started_at=None,
             last_error=str(exc),
         )
     else:
+        try:
+            standings_payload = _fetch_standings()
+        except FootballDataError:
+            previous_standings = (
+                snapshot.payload.get("officialStandings")
+                if isinstance(snapshot.payload, dict)
+                else None
+            )
+            if previous_standings:
+                payload["officialStandings"] = previous_standings
+        else:
+            payload["officialStandings"] = standings_payload
         CompetitionSnapshot.objects.filter(pk=snapshot.pk).update(
             payload=payload,
             fetched_at=timezone.now(),
@@ -222,6 +242,71 @@ def _score(match):
 
 
 def build_group_tables(payload):
+    official_groups = _official_group_tables(payload)
+    calculated_groups = _calculated_group_tables(payload)
+    return [
+        official_groups.get(group["code"], group)
+        for group in calculated_groups
+    ]
+
+
+def _official_group_tables(payload):
+    if not isinstance(payload, dict):
+        return {}
+    standings_payload = payload.get("officialStandings")
+    if not isinstance(standings_payload, dict):
+        return {}
+
+    result = {}
+    for standing in standings_payload.get("standings", []):
+        group_name = standing.get("group")
+        if (
+            standing.get("stage") != "GROUP_STAGE"
+            or standing.get("type") != "TOTAL"
+            or group_name not in GROUP_NAMES
+        ):
+            continue
+
+        rows = []
+        for entry in standing.get("table", []):
+            team = _team(entry.get("team"))
+            goals_for = entry.get("goalsFor") or 0
+            goals_against = entry.get("goalsAgainst") or 0
+            rows.append(
+                {
+                    **team,
+                    "position": entry.get("position"),
+                    "played": entry.get("playedGames") or 0,
+                    "won": entry.get("won") or 0,
+                    "draw": entry.get("draw") or 0,
+                    "lost": entry.get("lost") or 0,
+                    "points": entry.get("points") or 0,
+                    "goals_for": goals_for,
+                    "goals_against": goals_against,
+                    "goal_difference": (
+                        entry.get("goalDifference")
+                        if entry.get("goalDifference") is not None
+                        else goals_for - goals_against
+                    ),
+                }
+            )
+        if not rows:
+            continue
+        rows.sort(
+            key=lambda row: (
+                row["position"] is None,
+                row["position"] if row["position"] is not None else 0,
+            )
+        )
+        result[group_name] = {
+            "code": group_name,
+            "name": f"Group {group_name[-1]}",
+            "teams": rows,
+        }
+    return result
+
+
+def _calculated_group_tables(payload):
     groups = {name: {} for name in GROUP_NAMES}
     matches = payload.get("matches", []) if isinstance(payload, dict) else []
 

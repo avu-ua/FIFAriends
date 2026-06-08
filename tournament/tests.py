@@ -95,6 +95,65 @@ class TournamentTests(TestCase):
         self.assertEqual(group_a["teams"][1]["lost"], 1)
         self.assertEqual(len(groups), 12)
 
+    def test_group_tables_prefer_official_api_positions(self):
+        payload = {
+            **SAMPLE_PAYLOAD,
+            "officialStandings": {
+                "standings": [
+                    {
+                        "stage": "GROUP_STAGE",
+                        "type": "TOTAL",
+                        "group": "GROUP_A",
+                        "table": [
+                            {
+                                "position": 1,
+                                "team": {
+                                    "id": 20,
+                                    "name": "USA",
+                                    "shortName": "USA",
+                                    "tla": "USA",
+                                },
+                                "playedGames": 1,
+                                "won": 1,
+                                "draw": 0,
+                                "lost": 0,
+                                "points": 3,
+                                "goalsFor": 4,
+                                "goalsAgainst": 0,
+                                "goalDifference": 4,
+                            },
+                            {
+                                "position": 2,
+                                "team": {
+                                    "id": 10,
+                                    "name": "Mexico",
+                                    "shortName": "Mexico",
+                                    "tla": "MEX",
+                                },
+                                "playedGames": 1,
+                                "won": 0,
+                                "draw": 0,
+                                "lost": 1,
+                                "points": 0,
+                                "goalsFor": 0,
+                                "goalsAgainst": 4,
+                                "goalDifference": -4,
+                            },
+                        ],
+                    }
+                ]
+            },
+        }
+
+        group_a = build_group_tables(payload)[0]
+
+        self.assertEqual(
+            [team["name"] for team in group_a["teams"]],
+            ["USA", "Mexico"],
+        )
+        self.assertEqual(group_a["teams"][0]["position"], 1)
+        self.assertEqual(group_a["teams"][0]["points"], 3)
+
     def test_known_teams_use_uniform_flagcdn_assets(self):
         payload = {
             "matches": [
@@ -300,6 +359,25 @@ class TournamentTests(TestCase):
         self.assertEqual(first.pk, second.pk)
         self.assertEqual(fetch_matches.call_count, 1)
         self.assertEqual(second.payload, SAMPLE_PAYLOAD)
+
+    @patch(
+        "tournament.services._fetch_standings",
+        return_value={"standings": [{"group": "GROUP_A"}]},
+    )
+    @patch("tournament.services._fetch_matches", return_value=SAMPLE_PAYLOAD)
+    def test_snapshot_caches_official_standings(
+        self,
+        fetch_matches,
+        fetch_standings,
+    ):
+        snapshot = refresh_snapshot()
+
+        self.assertEqual(fetch_matches.call_count, 1)
+        self.assertEqual(fetch_standings.call_count, 1)
+        self.assertEqual(
+            snapshot.payload["officialStandings"],
+            {"standings": [{"group": "GROUP_A"}]},
+        )
 
     @patch(
         "tournament.services._fetch_matches",
