@@ -1,8 +1,10 @@
 import re
 from datetime import timedelta
-from io import BytesIO
+from io import BytesIO, StringIO
+from unittest.mock import patch
 
 from django.core import mail
+from django.core.management import call_command
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
@@ -43,6 +45,34 @@ class AccountFlowTests(TestCase):
             is_admin=True,
             is_staff=True,
         )
+
+    def test_create_superuser_sets_all_administrator_flags(self):
+        user = User.objects.create_superuser(
+            "superuser@example.com",
+            "Superuser",
+            self.strong_password,
+        )
+
+        self.assertTrue(user.is_active)
+        self.assertTrue(user.is_admin)
+        self.assertTrue(user.is_staff)
+        self.assertTrue(user.is_superuser)
+
+    def test_createsuperuser_command_uses_plain_email_and_nickname(self):
+        output = StringIO()
+        environment = {
+            "DJANGO_SUPERUSER_EMAIL": "command@example.com",
+            "DJANGO_SUPERUSER_NICKNAME": "CommandAdmin",
+            "DJANGO_SUPERUSER_PASSWORD": self.strong_password,
+        }
+
+        with patch.dict("os.environ", environment):
+            call_command("createsuperuser", interactive=False, stdout=output)
+
+        user = User.objects.get_by_natural_key("command@example.com")
+        self.assertEqual(user.nickname, "CommandAdmin")
+        self.assertTrue(user.is_admin)
+        self.assertIn("FIFAriends administrator created.", output.getvalue())
 
     def test_home_uses_ball_following_tips_instead_of_construction_card(self):
         user = User.objects.create_user(

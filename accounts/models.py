@@ -31,8 +31,11 @@ class UserManager(BaseUserManager):
         extra_fields.setdefault("is_staff", True)
         extra_fields.setdefault("is_superuser", True)
         extra_fields.setdefault("is_active", True)
+        extra_fields.setdefault("is_admin", True)
         if not extra_fields["is_staff"] or not extra_fields["is_superuser"]:
             raise ValueError("A superuser must have staff and superuser status.")
+        if not extra_fields["is_admin"]:
+            raise ValueError("A superuser must have FIFAriends administrator status.")
         return self.create_user(email, nickname, password, **extra_fields)
 
 
