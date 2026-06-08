@@ -1,9 +1,9 @@
 {% extends "base.html" %}
+{% load static %}
 {% block content %}
-<section class="hero-card">
-  <div class="eyebrow">FIFA World Cup 2026</div>
-  <h1>Under construction</h1>
-  <p>The pitch is being prepared. Match predictions are coming next.</p>
-  <div class="ball-animation" aria-hidden="true">◆</div>
+<section class="ball-tip" data-ball-tip aria-live="polite">
+  <span class="ball-tip-count" data-ball-tip-count>Tip 1 / 6</span>
+  <span class="ball-tip-text" data-ball-tip-text>Click on User Profile icon to select a language</span>
 </section>
+<script src="{% static 'js/home-tips.js' %}" defer></script>
 {% endblock %}

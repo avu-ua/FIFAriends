@@ -1255,9 +1255,39 @@ p { line-height: 1.65; }
 .message.message-hiding { opacity: 0; transform: translateY(-8px); }
 .message.success { border-left: 5px solid var(--green-600); }
 .message.error { border-left: 5px solid var(--danger); }
-.ball-animation { position: absolute; right: 8%; bottom: -24px; color: var(--lime); font-size: 7rem; opacity: .24; animation: float 3s ease-in-out infinite; }
+.ball-tip {
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: min(310px, calc(100vw - 24px));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  pointer-events: none;
+  color: var(--white);
+  background: transparent;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, .72);
+  opacity: 1;
+  transition: opacity .5s ease;
+  will-change: transform, opacity;
+}
+.ball-tip-changing { opacity: 0; }
+.ball-tip-count,
+.ball-tip-text { display: block; }
+.ball-tip-count {
+  margin-bottom: 3px;
+  font-size: .76rem;
+  font-weight: 850;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.ball-tip-text {
+  font-size: clamp(.88rem, 1.5vw, 1rem);
+  font-weight: 750;
+  line-height: 1.35;
+}
 footer { position: relative; z-index: 1; padding: 0 20px 22px; color: rgba(255,255,255,.65); text-align: center; font-size: .8rem; }
-@keyframes float { 50% { transform: translateY(-14px) rotate(12deg); } }
 
 @media (max-width: 600px), (max-width: 900px) and (orientation: portrait) {
   .page { width: calc(100% - 32px); }
@@ -1525,4 +1555,10 @@ footer { position: relative; z-index: 1; padding: 0 20px 22px; color: rgba(255,2
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
   .pitch-ball { display: none; }
+  .ball-tip {
+    top: 50%;
+    left: 50%;
+    text-align: center;
+    transform: translate(-50%, -50%);
+  }
 }

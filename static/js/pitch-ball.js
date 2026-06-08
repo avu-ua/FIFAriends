@@ -1,5 +1,6 @@
 (() => {
   const ball = document.querySelector(".pitch-ball");
+  const follower = document.querySelector("[data-ball-tip]");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   if (!ball || reduceMotion.matches) {
@@ -16,8 +17,36 @@
   let ballWidth = ball.offsetWidth;
   let ballHeight = ball.offsetHeight;
 
+  const positionFollower = () => {
+    if (!follower) {
+      return;
+    }
+
+    const gap = 14;
+    const padding = 12;
+    const followerWidth = follower.offsetWidth;
+    const followerHeight = follower.offsetHeight;
+    const roomOnRight =
+      x + ballWidth + gap + followerWidth <= window.innerWidth - padding;
+    let followerX = roomOnRight
+      ? x + ballWidth + gap
+      : x - followerWidth - gap;
+    let followerY = y + (ballHeight - followerHeight) / 2;
+
+    followerX = Math.min(
+      Math.max(followerX, padding),
+      Math.max(padding, window.innerWidth - followerWidth - padding),
+    );
+    followerY = Math.min(
+      Math.max(followerY, padding),
+      Math.max(padding, window.innerHeight - followerHeight - padding),
+    );
+    follower.style.transform = `translate3d(${followerX}px, ${followerY}px, 0)`;
+  };
+
   const draw = () => {
     ball.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rotation}deg)`;
+    positionFollower();
   };
 
   const animate = (time) => {

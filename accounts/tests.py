@@ -44,6 +44,27 @@ class AccountFlowTests(TestCase):
             is_staff=True,
         )
 
+    def test_home_uses_ball_following_tips_instead_of_construction_card(self):
+        user = User.objects.create_user(
+            "player@example.com",
+            "Player",
+            self.strong_password,
+            is_active=True,
+        )
+        self.client.force_login(user, backend="accounts.backends.EmailBackend")
+
+        response = self.client.get(reverse("home"))
+
+        self.assertContains(response, 'data-ball-tip')
+        self.assertContains(response, "Tip 1 / 6")
+        self.assertContains(
+            response,
+            "Click on User Profile icon to select a language",
+        )
+        self.assertContains(response, "js/home-tips.js")
+        self.assertNotContains(response, "Under construction")
+        self.assertNotContains(response, "hero-card")
+
     def test_initial_admin_registration_and_resend(self):
         self.accept_terms()
         response = self.client.post(
