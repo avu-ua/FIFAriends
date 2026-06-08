@@ -7,15 +7,14 @@
     return;
   }
 
-  const tips = [
-    "Click on User Profile icon to select a language",
-    'Select "Betting Rules" for answers on how the stuff works',
-    'Tournament Groups and Teams can be viewed in "Standings"',
-    'Games calendar is in "Schedules"',
-    'Select "Make Bet" to play',
-    '"Outcomes" shows current status of bidders\' positions',
-  ];
+  const tips = JSON.parse(
+    document.querySelector("[data-home-tips]")?.textContent || "[]",
+  );
+  if (!tips.length) {
+    return;
+  }
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const tipLabel = tip.dataset.tipLabel;
   const visibleDuration = 7000;
   const fadeDuration = 500;
   const hiddenDuration = 1000;
@@ -23,7 +22,7 @@
 
   const updateTip = () => {
     current = (current + 1) % tips.length;
-    count.textContent = `Tip ${current + 1} / ${tips.length}`;
+    count.textContent = `${tipLabel} ${current + 1} / ${tips.length}`;
     text.textContent = tips[current];
   };
 

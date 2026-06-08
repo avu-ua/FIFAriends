@@ -65,6 +65,116 @@ class AccountFlowTests(TestCase):
         self.assertNotContains(response, "Under construction")
         self.assertNotContains(response, "hero-card")
 
+    def test_language_selection_is_persisted_and_applied(self):
+        user = User.objects.create_user(
+            "language@example.com",
+            "UntranslatedNickname",
+            self.strong_password,
+            is_active=True,
+        )
+        self.client.force_login(user, backend="accounts.backends.EmailBackend")
+
+        response = self.client.post(
+            reverse("accounts:set-language"),
+            {"language": "uk", "next": reverse("home")},
+            follow=True,
+        )
+
+        user.refresh_from_db()
+        self.assertEqual(user.language, "uk")
+        self.assertContains(response, "Правила ставок")
+        self.assertContains(response, "Турнірні таблиці")
+        self.assertContains(response, "UntranslatedNickname")
+        self.assertContains(response, "FIFAriends")
+        self.assertContains(response, 'lang="uk"')
+
+        response = self.client.post(
+            reverse("accounts:set-language"),
+            {"language": "ru", "next": reverse("tournament:rules")},
+            follow=True,
+        )
+        user.refresh_from_db()
+        self.assertEqual(user.language, "ru")
+        self.assertContains(response, "Обязан ли я делать ставки?")
+        self.assertContains(response, "FIFA World Cup 2026")
+
+    def test_language_menu_lists_en_ua_ru_in_order(self):
+        user = User.objects.create_user(
+            "order@example.com",
+            "Player",
+            self.strong_password,
+            is_active=True,
+        )
+        self.client.force_login(user, backend="accounts.backends.EmailBackend")
+
+        content = self.client.get(reverse("home")).content.decode()
+
+        self.assertLess(content.index(">EN</button>"), content.index(">UA</button>"))
+        self.assertLess(content.index(">UA</button>"), content.index(">RU</button>"))
+        self.assertIn('images/translate.png', content)
+
+    def test_requested_russian_wording_is_rendered(self):
+        user = User.objects.create_user(
+            "russian@example.com",
+            "Player",
+            self.strong_password,
+            is_active=True,
+            language="ru",
+        )
+        self.client.force_login(user, backend="accounts.backends.EmailBackend")
+
+        response = self.client.get(reverse("tournament:rules"))
+        self.assertContains(
+            response,
+            "Окончательным результатом для целей ставок считается результат "
+            "после дополнительного времени и серии пенальти",
+        )
+        self.assertContains(
+            response,
+            "Нужно ли мне рассчитываться наличными после каждого матча?",
+        )
+
+        response = self.client.get(reverse("tournament:index"))
+        self.assertContains(response, "Плей-офф")
+        self.assertContains(response, "Матчи от 1/16 финала до финала")
+
+        response = self.client.get(reverse("accounts:settings"))
+        self.assertContains(response, "Смена пароля")
+        self.assertContains(response, ">Обновить</a>", html=False)
+
+    def test_requested_ukrainian_wording_and_tips_are_rendered(self):
+        user = User.objects.create_user(
+            "ukrainian@example.com",
+            "Player",
+            self.strong_password,
+            is_active=True,
+            language="uk",
+        )
+        self.client.force_login(user, backend="accounts.backends.EmailBackend")
+
+        response = self.client.get(reverse("home"))
+        content = response.content.decode()
+        tips_payload = re.search(
+            r'<script type="application/json" data-home-tips>(.*?)</script>',
+            content,
+            re.DOTALL,
+        ).group(1)
+        self.assertNotIn("\\", tips_payload)
+        self.assertIn("«Турнірні таблиці»", tips_payload)
+        self.assertIn("«Результати ставок» показує", tips_payload)
+
+        response = self.client.get(reverse("tournament:rules"))
+        self.assertContains(response, "100 балів")
+        self.assertContains(response, "точний рахунок гри")
+        self.assertContains(
+            response,
+            "зробити або змінити ставку не пізніше ніж за 30 хвилин",
+        )
+
+        response = self.client.get(reverse("tournament:index"))
+        self.assertContains(response, "Плей-офф")
+        self.assertContains(response, "Матчі від 1/16 фіналу до фіналу")
+
     def test_initial_admin_registration_and_resend(self):
         self.accept_terms()
         response = self.client.post(
@@ -383,6 +493,9 @@ class AccountFlowTests(TestCase):
         response = self.client.get(reverse("accounts:terms"))
         self.assertContains(response, "Welcome to FIFAriends")
         self.assertContains(response, "Agree &amp; continue", html=True)
+        self.assertContains(response, "?lang=en")
+        self.assertContains(response, "?lang=uk")
+        self.assertContains(response, "?lang=ru")
 
         response = self.client.post(
             reverse("accounts:terms"),
@@ -395,3 +508,41 @@ class AccountFlowTests(TestCase):
         response = self.client.get(reverse("accounts:signup"))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Create your account")
+
+    def test_terms_language_switches_do_not_translate_signup(self):
+        response = self.client.get(
+            reverse("accounts:terms"),
+            {"lang": "uk"},
+        )
+        self.assertContains(response, "Ласкаво просимо до FIFAriends")
+        self.assertContains(response, "Приватна спільнота лише для друзів")
+        self.assertContains(response, 'href="/accounts/terms/?lang=uk" class="active"')
+
+        response = self.client.get(
+            reverse("accounts:terms"),
+            {"lang": "ru"},
+        )
+        self.assertContains(response, "Добро пожаловать в FIFAriends")
+        self.assertContains(response, "Частное сообщество только для друзей")
+
+        response = self.client.post(
+            reverse("accounts:terms"),
+            {"decision": "agree"},
+        )
+        self.assertRedirects(response, reverse("accounts:signup"))
+        response = self.client.get(reverse("accounts:signup"))
+        self.assertContains(response, "Create your account")
+        self.assertNotContains(response, "Создайте свою учетную запись")
+
+    def test_terms_use_developer_terminology(self):
+        response = self.client.get(reverse("accounts:terms"), {"lang": "uk"})
+        self.assertContains(response, "особисто знають розробника")
+        self.assertContains(response, "зв’язатися з розробником")
+        self.assertContains(response, "Приймаю та погоджуюсь")
+        self.assertNotContains(response, "творц")
+
+        response = self.client.get(reverse("accounts:terms"), {"lang": "ru"})
+        self.assertContains(response, "лично знающих разработчика")
+        self.assertContains(response, "Разработчик приложения не взимает")
+        self.assertContains(response, "Разработчик не выступает")
+        self.assertNotContains(response, "создател")

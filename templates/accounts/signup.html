@@ -1,15 +1,16 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% block title %}Sign up · FIFAriends{% endblock %}
 {% block content %}
 <section class="auth-card signup-card">
-  <div class="eyebrow">Join the squad</div>
-  <h1>Create your account</h1>
-  <p class="intro">Choose the nickname your friends will see. Your email stays private.</p>
+  <div class="eyebrow">{% translate "Join the squad" %}</div>
+  <h1>{% translate "Create your account" %}</h1>
+  <p class="intro">{% translate "Choose the nickname your friends will see. Your email stays private." %}</p>
   <form method="post">
     {% csrf_token %}
     {% include "accounts/form_fields.html" %}
-    <button class="btn btn-primary" type="submit">Continue</button>
+    <button class="btn btn-primary" type="submit">{% translate "Continue" %}</button>
   </form>
-  <p class="card-link">Already approved? <a href="{% url 'accounts:login' %}">Log in</a></p>
+  <p class="card-link">{% translate "Already approved?" %} <a href="{% url 'accounts:login' %}">{% translate "Log in" %}</a></p>
 </section>
 {% endblock %}

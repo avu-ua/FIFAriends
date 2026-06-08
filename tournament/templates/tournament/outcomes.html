@@ -1,23 +1,24 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% block title %}Outcomes · FIFAriends{% endblock %}
 {% block content %}
 <section class="content-card standings-index">
   <div class="eyebrow">FIFA World Cup 2026</div>
-  <h1>Outcomes</h1>
-  <p class="intro">Review bets awaiting results or see points from settled matches.</p>
+  <h1>{% translate "Outcomes" %}</h1>
+  <p class="intro">{% translate "Review bets awaiting results or see points from settled matches." %}</p>
   <div class="standings-choices">
     <a class="standings-choice" href="{% url 'tournament:pending-bids' %}">
       <span class="standings-choice-icon" aria-hidden="true">?</span>
       <span>
-        <strong>Pending bids</strong>
-        <small>Your predictions for matches without a final outcome</small>
+        <strong>{% translate "Pending bids" %}</strong>
+        <small>{% translate "Your predictions for matches without a final outcome" %}</small>
       </span>
     </a>
     <a class="standings-choice" href="{% url 'tournament:played-bids' %}">
       <span class="standings-choice-icon" aria-hidden="true">✓</span>
       <span>
-        <strong>Played bids</strong>
-        <small>Points distributions and balances for settled matches</small>
+        <strong>{% translate "Played bids" %}</strong>
+        <small>{% translate "Points distributions and balances for settled matches" %}</small>
       </span>
     </a>
   </div>

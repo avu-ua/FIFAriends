@@ -1,18 +1,19 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% block title %}Pending bids · FIFAriends{% endblock %}
 {% block content %}
 <section class="standings-page outcomes-page">
   <header class="standings-heading">
     <div>
-      <div class="eyebrow">Outcomes</div>
-      <h1>Pending bids</h1>
-      <p class="schedule-timezone">Kickoff times and deadlines are shown in CET/Zurich time.</p>
+      <div class="eyebrow">{% translate "Outcomes" %}</div>
+      <h1>{% translate "Pending bids" %}</h1>
+      <p class="schedule-timezone">{% translate "Kickoff times and deadlines are shown in CET/Zurich time." %}</p>
     </div>
-    <a class="btn btn-secondary" href="{% url 'tournament:played-bids' %}">See Played Bids</a>
+    <a class="btn btn-secondary" href="{% url 'tournament:played-bids' %}">{% translate "See Played Bids" %}</a>
   </header>
 
   {% if snapshot.fetched_at %}
-    <p class="data-updated">Updated {{ snapshot.fetched_at|date:"j M Y, H:i T" }}</p>
+    <p class="data-updated">{% translate "Updated" %} {{ snapshot.fetched_at|date:"j M Y, H:i T" }}</p>
   {% endif %}
 
   {% if rows %}
@@ -21,11 +22,11 @@
         <table class="outcome-table pending-table">
           <thead>
             <tr>
-              <th scope="col">Kickoff</th>
-              <th scope="col">Team 1 prediction</th>
-              <th scope="col">Team 2 prediction</th>
-              <th scope="col">Jackpot</th>
-              <th scope="col">Status</th>
+              <th scope="col">{% translate "Kickoff" %}</th>
+              <th scope="col">{% translate "Team 1 prediction" %}</th>
+              <th scope="col">{% translate "Team 2 prediction" %}</th>
+              <th scope="col">{% translate "Jackpot" %}</th>
+              <th scope="col">{% translate "Status" %}</th>
             </tr>
           </thead>
           <tbody>
@@ -47,7 +48,7 @@
                   </span>
                 </td>
                 <td class="outcome-points">{{ row.jackpot }}</td>
-                <td>{% if row.is_final %}<strong>Final</strong>{% else %}<a href="{% url 'tournament:open-biddings' %}">Editable until</a><br>{{ row.deadline|date:"d.m.Y @ H:i" }}{% endif %}</td>
+                <td>{% if row.is_final %}<strong>{% translate "Final" %}</strong>{% else %}<a href="{% url 'tournament:open-biddings' %}">{% translate "Editable until" %}</a><br>{{ row.deadline|date:"d.m.Y @ H:i" }}{% endif %}</td>
               </tr>
             {% endfor %}
           </tbody>
@@ -75,14 +76,14 @@
             </span>
           </div>
           <dl>
-            <div><dt>Jackpot</dt><dd>{{ row.jackpot }} points</dd></div>
-            <div><dt>Status</dt><dd>{% if row.is_final %}<strong>Final</strong>{% else %}<a href="{% url 'tournament:open-biddings' %}">Editable until</a> {{ row.deadline|date:"d.m.Y @ H:i" }}{% endif %}</dd></div>
+            <div><dt>{% translate "Jackpot" %}</dt><dd>{{ row.jackpot }} {% translate "points" %}</dd></div>
+            <div><dt>{% translate "Status" %}</dt><dd>{% if row.is_final %}<strong>{% translate "Final" %}</strong>{% else %}<a href="{% url 'tournament:open-biddings' %}">{% translate "Editable until" %}</a> {{ row.deadline|date:"d.m.Y @ H:i" }}{% endif %}</dd></div>
           </dl>
         </article>
       {% endfor %}
     </div>
   {% else %}
-    <div class="data-notice">You have no pending bids.</div>
+    <div class="data-notice">{% translate "You have no pending bids." %}</div>
   {% endif %}
 </section>
 {% endblock %}

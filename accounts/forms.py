@@ -2,6 +2,7 @@ from django import forms
 from django.contrib.auth import authenticate, password_validation
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
+from django.utils.translation import gettext_lazy as _
 
 from .crypto import blind_index
 from .models import User
@@ -15,12 +16,12 @@ class StyledFormMixin:
 
 
 class SignupForm(StyledFormMixin, forms.Form):
-    nickname = forms.CharField(max_length=40)
-    email = forms.EmailField()
-    password1 = forms.CharField(label="Password", widget=forms.PasswordInput)
-    password2 = forms.CharField(label="Confirm password", widget=forms.PasswordInput)
+    nickname = forms.CharField(max_length=40, label=_("Nickname"))
+    email = forms.EmailField(label=_("Email"))
+    password1 = forms.CharField(label=_("Password"), widget=forms.PasswordInput)
+    password2 = forms.CharField(label=_("Confirm password"), widget=forms.PasswordInput)
     account_type = forms.ChoiceField(
-        choices=(("standard", "Standard user"), ("admin", "Administrator")),
+        choices=(("standard", _("Standard user")), ("admin", _("Administrator"))),
         widget=forms.RadioSelect,
         required=False,
     )
@@ -35,7 +36,7 @@ class SignupForm(StyledFormMixin, forms.Form):
         email = User.objects.normalize_email(self.cleaned_data["email"]).strip()
         validate_email(email)
         if User.objects.filter(email_hash=blind_index(email)).exists():
-            raise ValidationError("An account with this email address already exists.")
+            raise ValidationError(_("An account with this email address already exists."))
         return email
 
     def clean(self):
@@ -43,7 +44,7 @@ class SignupForm(StyledFormMixin, forms.Form):
         password1 = cleaned.get("password1")
         password2 = cleaned.get("password2")
         if password1 and password1 != password2:
-            self.add_error("password2", "The passwords do not match.")
+            self.add_error("password2", _("The passwords do not match."))
         if password1:
             try:
                 password_validation.validate_password(password1)
@@ -59,15 +60,15 @@ class CodeForm(StyledFormMixin, forms.Form):
         regex=r"^\d{6}$",
         max_length=6,
         min_length=6,
-        label="Six-digit code",
-        error_messages={"invalid": "Enter a six-digit code."},
+        label=_("Six-digit code"),
+        error_messages={"invalid": _("Enter a six-digit code.")},
         widget=forms.TextInput(attrs={"inputmode": "numeric", "autocomplete": "one-time-code"}),
     )
 
 
 class LoginForm(StyledFormMixin, forms.Form):
-    email = forms.EmailField()
-    password = forms.CharField(widget=forms.PasswordInput)
+    email = forms.EmailField(label=_("Email"))
+    password = forms.CharField(label=_("Password"), widget=forms.PasswordInput)
 
     def __init__(self, request=None, *args, **kwargs):
         self.request = request
@@ -83,7 +84,7 @@ class LoginForm(StyledFormMixin, forms.Form):
                 password=cleaned["password"],
             )
             if self.user_cache is None:
-                raise ValidationError("Invalid email address or password.")
+                raise ValidationError(_("Invalid email address or password."))
         return cleaned
 
     def get_user(self):
@@ -91,14 +92,17 @@ class LoginForm(StyledFormMixin, forms.Form):
 
 
 class EmailForm(StyledFormMixin, forms.Form):
-    email = forms.EmailField()
+    email = forms.EmailField(label=_("Email"))
 
 
 class PasswordChangeForm(StyledFormMixin, forms.Form):
-    email = forms.EmailField()
-    current_password = forms.CharField(widget=forms.PasswordInput)
-    new_password1 = forms.CharField(label="New password", widget=forms.PasswordInput)
-    new_password2 = forms.CharField(label="Confirm new password", widget=forms.PasswordInput)
+    email = forms.EmailField(label=_("Email"))
+    current_password = forms.CharField(
+        label=_("Current password"),
+        widget=forms.PasswordInput,
+    )
+    new_password1 = forms.CharField(label=_("New password"), widget=forms.PasswordInput)
+    new_password2 = forms.CharField(label=_("Confirm new password"), widget=forms.PasswordInput)
 
     def __init__(self, user, *args, **kwargs):
         self.user = user
@@ -107,20 +111,20 @@ class PasswordChangeForm(StyledFormMixin, forms.Form):
     def clean_email(self):
         email = self.cleaned_data["email"]
         if blind_index(email) != self.user.email_hash:
-            raise ValidationError("The email address does not match your account.")
+            raise ValidationError(_("The email address does not match your account."))
         return email
 
     def clean_current_password(self):
         password = self.cleaned_data["current_password"]
         if not self.user.check_password(password):
-            raise ValidationError("Your current password is incorrect.")
+            raise ValidationError(_("Your current password is incorrect."))
         return password
 
     def clean(self):
         cleaned = super().clean()
         password1 = cleaned.get("new_password1")
         if password1 and password1 != cleaned.get("new_password2"):
-            self.add_error("new_password2", "The passwords do not match.")
+            self.add_error("new_password2", _("The passwords do not match."))
         if password1:
             try:
                 password_validation.validate_password(password1, self.user)

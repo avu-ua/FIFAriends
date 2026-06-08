@@ -4,6 +4,7 @@ from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
 from django.contrib.auth.models import PermissionsMixin
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from .crypto import blind_index, code_digest, decrypt, encrypt
 
@@ -36,12 +37,22 @@ class UserManager(BaseUserManager):
 
 
 class User(AbstractBaseUser, PermissionsMixin):
+    class Language(models.TextChoices):
+        ENGLISH = "en", _("English")
+        UKRAINIAN = "uk", _("Ukrainian")
+        RUSSIAN = "ru", _("Russian")
+
     encrypted_email = models.TextField()
     email_hash = models.CharField(max_length=64, unique=True, db_index=True)
     encrypted_nickname = models.TextField()
     is_active = models.BooleanField(default=False)
     is_staff = models.BooleanField(default=False)
     is_admin = models.BooleanField(default=False)
+    language = models.CharField(
+        max_length=2,
+        choices=Language.choices,
+        default=Language.ENGLISH,
+    )
     date_joined = models.DateTimeField(default=timezone.now)
 
     objects = UserManager()

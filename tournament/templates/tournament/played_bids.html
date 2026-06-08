@@ -1,30 +1,31 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% block title %}Played bids · FIFAriends{% endblock %}
 {% block content %}
 <section class="standings-page outcomes-page played-bids-page">
   <header class="standings-heading">
     <div>
-      <div class="eyebrow">Outcomes</div>
-      <h1>Played bids</h1>
+      <div class="eyebrow">{% translate "Outcomes" %}</div>
+      <h1>{% translate "Played bids" %}</h1>
     </div>
-    <a class="btn btn-secondary" href="{% url 'tournament:pending-bids' %}">See Pending Bids</a>
+    <a class="btn btn-secondary" href="{% url 'tournament:pending-bids' %}">{% translate "See Pending Bids" %}</a>
   </header>
 
   {% if snapshot.fetched_at %}
-    <p class="data-updated">Updated {{ snapshot.fetched_at|date:"j M Y, H:i T" }}</p>
+    <p class="data-updated">{% translate "Updated" %} {{ snapshot.fetched_at|date:"j M Y, H:i T" }}</p>
   {% endif %}
 
   {% if settlements %}
     <div class="outcome-sections played-outcome-sections" style="--preferred-table-width: {{ preferred_table_width }}px">
       <details class="outcome-section">
-        <summary><span>Summary</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+        <summary><span>{% translate "Summary" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
         <div class="outcome-section-body">
           {% if users %}
             <div class="outcome-table-wrap played-desktop-view">
               <table class="outcome-table played-summary-table">
                 <thead>
                   <tr>
-                    <th scope="col"><span class="sr-only">Description</span></th>
+                    <th scope="col"><span class="sr-only">{% translate "Description" %}</span></th>
                     {% for user in users %}<th scope="col">{{ user.nickname }}</th>{% endfor %}
                   </tr>
                 </thead>
@@ -43,11 +44,11 @@
               <table class="outcome-table played-summary-mobile">
                 <thead>
                   <tr>
-                    <th scope="col">Player</th>
-                    <th scope="col">Bets</th>
-                    <th scope="col">Wins</th>
-                    <th scope="col">Semi-wins</th>
-                    <th scope="col">Points</th>
+                    <th scope="col">{% translate "Player" %}</th>
+                    <th scope="col">{% translate "Bets" %}</th>
+                    <th scope="col">{% translate "Wins" %}</th>
+                    <th scope="col">{% translate "Semi-wins" %}</th>
+                    <th scope="col">{% translate "Points" %}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -64,21 +65,21 @@
               </table>
             </div>
           {% else %}
-            <p class="outcome-empty-copy">No users have a settled bid yet.</p>
+            <p class="outcome-empty-copy">{% translate "No users have a settled bid yet." %}</p>
           {% endif %}
         </div>
       </details>
 
       <details class="outcome-section" open>
-        <summary><span>Detailed</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+        <summary><span>{% translate "Detailed" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
         <div class="outcome-section-body">
-          <h2 class="outcome-subheading played-desktop-view">Bids</h2>
+          <h2 class="outcome-subheading played-desktop-view">{% translate "Bids" %}</h2>
 
           <div class="outcome-table-wrap played-desktop-view">
             <table class="outcome-table played-bids-table">
               <thead>
                 <tr>
-                  <th scope="col">Matches</th>
+                  <th scope="col">{% translate "Matches" %}</th>
                   {% for user in users %}<th scope="col">{{ user.nickname }}</th>{% endfor %}
                 </tr>
               </thead>
@@ -103,23 +104,23 @@
                     {% for cell in settlement.cells %}<td>{% if cell.did_bet %}{{ cell.balance }}{% else %}–{% endif %}</td>{% endfor %}
                   </tr>
                   <tr class="played-match-detail" data-detail-group="match-{{ settlement.match.id }}" hidden>
-                    <th scope="row">Bet</th>
+                    <th scope="row">{% translate "Bet" %}</th>
                     {% for cell in settlement.cells %}<td>{{ cell.prediction_text }}</td>{% endfor %}
                   </tr>
                   <tr class="played-match-detail" data-detail-group="match-{{ settlement.match.id }}" hidden>
-                    <th scope="row">Bet price</th>
+                    <th scope="row">{% translate "Bet price" %}</th>
                     {% for cell in settlement.cells %}<td>{% if cell.did_bet %}{{ cell.bet_price }}{% else %}–{% endif %}</td>{% endfor %}
                   </tr>
                   <tr class="played-match-detail" data-detail-group="match-{{ settlement.match.id }}" hidden>
-                    <th scope="row">Clean win points</th>
+                    <th scope="row">{% translate "Clean win points" %}</th>
                     {% for cell in settlement.cells %}<td>{% if cell.did_bet %}{{ cell.win_points }}{% else %}–{% endif %}</td>{% endfor %}
                   </tr>
                   <tr class="played-match-detail" data-detail-group="match-{{ settlement.match.id }}" hidden>
-                    <th scope="row">Second prize points</th>
+                    <th scope="row">{% translate "Second prize points" %}</th>
                     {% for cell in settlement.cells %}<td>{% if cell.did_bet %}{{ cell.second_prize_points }}{% else %}–{% endif %}</td>{% endfor %}
                   </tr>
                   <tr class="played-match-detail" data-detail-group="match-{{ settlement.match.id }}" hidden>
-                    <th scope="row">Returned points</th>
+                    <th scope="row">{% translate "Returned points" %}</th>
                     {% for cell in settlement.cells %}<td>{% if cell.did_bet %}{{ cell.returned_points }}{% else %}–{% endif %}</td>{% endfor %}
                   </tr>
                 {% endfor %}
@@ -129,8 +130,8 @@
 
           <div class="played-mobile-view played-mobile-bids">
             <div class="played-mobile-header">
-              <span>Matches</span>
-              <span>Your points</span>
+              <span>{% translate "Matches" %}</span>
+              <span>{% translate "Your points" %}</span>
             </div>
             {% for settlement in settlements %}
               <button type="button" class="played-mobile-match" data-outcome-dialog="outcome-dialog-{{ settlement.match.id }}">
@@ -148,7 +149,7 @@
 
               <dialog class="outcome-dialog" id="outcome-dialog-{{ settlement.match.id }}">
                 <div class="outcome-dialog-card">
-                  <button type="button" class="outcome-dialog-close" data-dialog-close aria-label="Close">×</button>
+                  <button type="button" class="outcome-dialog-close" data-dialog-close aria-label="{% translate 'Close' %}">×</button>
                   <header class="outcome-dialog-title">
                     <time datetime="{{ settlement.match.kickoff|date:'c' }}">{{ settlement.match.kickoff|date:"d.m.Y" }}</time>
                     <div>
@@ -167,12 +168,12 @@
                     <table class="outcome-table outcome-dialog-table">
                       <thead>
                         <tr>
-                          <th scope="col">Player</th>
-                          <th scope="col">Bet</th>
-                          <th scope="col">Bet price</th>
-                          <th scope="col">Clean win</th>
-                          <th scope="col">Semi-win</th>
-                          <th scope="col">Returned</th>
+                          <th scope="col">{% translate "Player" %}</th>
+                          <th scope="col">{% translate "Bet" %}</th>
+                          <th scope="col">{% translate "Bet price" %}</th>
+                          <th scope="col">{% translate "Clean win" %}</th>
+                          <th scope="col">{% translate "Semi-win" %}</th>
+                          <th scope="col">{% translate "Returned" %}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -197,7 +198,7 @@
       </details>
     </div>
   {% else %}
-    <div class="data-notice">No bids have been settled yet.</div>
+    <div class="data-notice">{% translate "No bids have been settled yet." %}</div>
   {% endif %}
 </section>
 {% endblock %}

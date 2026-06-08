@@ -13,6 +13,7 @@ urlpatterns = [
     path("signup/admin/resend/", views.resend_admin_code, name="resend-admin-code"),
     path("login/", views.login_view, name="login"),
     path("logout/", views.logout_view, name="logout"),
+    path("language/", views.set_language, name="set-language"),
     path("forgot-password/", views.forgot_password, name="forgot-password"),
     path("admin/", views.admin_panel, name="admin-panel"),
     path(

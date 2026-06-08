@@ -1,11 +1,12 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% block title %}Check your email · FIFAriends{% endblock %}
 {% block content %}
 <section class="auth-card status-card">
   <div class="status-icon">✉</div>
-  <h1>Check your email</h1>
-  <p>We sent you a six-digit code. Contact the administrator in person within 48 hours and provide only that code.</p>
-  <p>Once your access is approved, return to the login page.</p>
-  <a class="btn btn-primary" href="{% url 'accounts:login' %}">Go to login</a>
+  <h1>{% translate "Check your email" %}</h1>
+  <p>{% translate "We sent you a six-digit code. Contact the administrator in person within 48 hours and provide only that code." %}</p>
+  <p>{% translate "Once your access is approved, return to the login page." %}</p>
+  <a class="btn btn-primary" href="{% url 'accounts:login' %}">{% translate "Go to login" %}</a>
 </section>
 {% endblock %}

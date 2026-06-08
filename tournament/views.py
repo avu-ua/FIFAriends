@@ -7,6 +7,7 @@ from django.db.models import Count
 from django.shortcuts import render
 from django.shortcuts import redirect
 from django.utils import timezone
+from django.utils.translation import gettext as _
 
 from .models import Bet
 from .outcomes import build_played_bids_data
@@ -256,15 +257,17 @@ def open_biddings(request):
         action = request.POST.get("action")
         match = match_by_id(snapshot.payload, request.POST.get("match_id"))
         if match is None:
-            messages.error(request, "This match is no longer available for betting.")
+            messages.error(request, _("This match is no longer available for betting."))
             return redirect("tournament:open-biddings")
 
         now = timezone.now()
         if not betting_is_open(match, now):
             messages.error(
                 request,
-                "This bet can no longer be placed, altered, or cancelled because "
-                "the betting deadline has passed.",
+                _(
+                    "This bet can no longer be placed, altered, or cancelled because "
+                    "the betting deadline has passed."
+                ),
             )
             return redirect("tournament:open-biddings")
 
@@ -276,21 +279,23 @@ def open_biddings(request):
             if not betting_is_open(match, timezone.now()):
                 messages.error(
                     request,
-                    "This bet can no longer be placed, altered, or cancelled because "
-                    "the betting deadline has passed.",
+                    _(
+                        "This bet can no longer be placed, altered, or cancelled because "
+                        "the betting deadline has passed."
+                    ),
                 )
                 return redirect("tournament:open-biddings")
 
             if action == "cancel":
                 if existing:
                     existing.delete()
-                    messages.success(request, "Your bet has been cancelled.")
+                    messages.success(request, _("Your bet has been cancelled."))
                 else:
-                    messages.error(request, "No existing bet was found to cancel.")
+                    messages.error(request, _("No existing bet was found to cancel."))
                 return redirect("tournament:open-biddings")
 
             if action != "confirm":
-                messages.error(request, "Unknown betting action.")
+                messages.error(request, _("Unknown betting action."))
                 return redirect("tournament:open-biddings")
 
             home_score = request.POST.get("home_score", "")
@@ -300,7 +305,7 @@ def open_biddings(request):
             ):
                 messages.error(
                     request,
-                    "Enter a complete score using whole numbers from 0 to 9.",
+                    _("Enter a complete score using whole numbers from 0 to 9."),
                 )
                 return redirect("tournament:open-biddings")
 
@@ -309,7 +314,9 @@ def open_biddings(request):
             bet.save()
             messages.success(
                 request,
-                "Your bet has been updated." if existing else "Your bet has been placed.",
+                _("Your bet has been updated.")
+                if existing
+                else _("Your bet has been placed."),
             )
             return redirect("tournament:open-biddings")
 

@@ -31,7 +31,7 @@
     toggle.addEventListener("click", () => {
       const expanded = table.classList.toggle("team-column-expanded");
       toggle.setAttribute("aria-expanded", String(expanded));
-      label.textContent = expanded ? "Team <<" : "Team >>";
+      label.textContent = expanded ? label.dataset.wide : label.dataset.short;
     });
   });
 })();

@@ -13,6 +13,8 @@ from django.conf import settings
 from django.db import transaction
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
 
 from .models import CompetitionSnapshot
 
@@ -25,23 +27,23 @@ BET_RECENT_WINDOW = timedelta(hours=5)
 BET_DEADLINE_OFFSET = timedelta(minutes=30)
 GROUP_NAMES = [f"GROUP_{letter}" for letter in "ABCDEFGHIJKL"]
 KNOCKOUT_STAGES = (
-    ("LAST_32", "Round of 32"),
-    ("LAST_16", "Round of 16"),
-    ("QUARTER_FINALS", "Quarter-finals"),
-    ("SEMI_FINALS", "Semi-finals"),
-    ("THIRD_PLACE", "Play-off for third place"),
-    ("FINAL", "Final"),
+    ("LAST_32", gettext_lazy("Round of 32")),
+    ("LAST_16", gettext_lazy("Round of 16")),
+    ("QUARTER_FINALS", gettext_lazy("Quarter-finals")),
+    ("SEMI_FINALS", gettext_lazy("Semi-finals")),
+    ("THIRD_PLACE", gettext_lazy("Play-off for third place")),
+    ("FINAL", gettext_lazy("Final")),
 )
 FINISHED_STATUSES = {"FINISHED", "AWARDED"}
 REFUNDED_STATUSES = {"CANCELLED"}
 ZURICH_TIMEZONE = ZoneInfo("Europe/Zurich")
 STAGE_LABELS = {
-    "LAST_32": "Round of 32",
-    "LAST_16": "Round of 16",
-    "QUARTER_FINALS": "Quarter-final",
-    "SEMI_FINALS": "Semi-final",
-    "THIRD_PLACE": "Play-off for third place",
-    "FINAL": "Final",
+    "LAST_32": gettext_lazy("Round of 32"),
+    "LAST_16": gettext_lazy("Round of 16"),
+    "QUARTER_FINALS": gettext_lazy("Quarter-final"),
+    "SEMI_FINALS": gettext_lazy("Semi-final"),
+    "THIRD_PLACE": gettext_lazy("Play-off for third place"),
+    "FINAL": gettext_lazy("Final"),
 }
 VENUE_COUNTRIES = {
     "azteca": "Mexico",
@@ -130,7 +132,7 @@ def _fetch_standings():
 def refresh_snapshot(force=False):
     now = timezone.now()
     with transaction.atomic():
-        snapshot, _ = CompetitionSnapshot.objects.select_for_update().get_or_create(
+        snapshot, created = CompetitionSnapshot.objects.select_for_update().get_or_create(
             key=SNAPSHOT_KEY
         )
         attempted_recently = (
@@ -177,7 +179,7 @@ def refresh_snapshot(force=False):
 
 
 def get_snapshot():
-    snapshot, _ = CompetitionSnapshot.objects.get_or_create(key=SNAPSHOT_KEY)
+    snapshot, created = CompetitionSnapshot.objects.get_or_create(key=SNAPSHOT_KEY)
     return snapshot
 
 
@@ -300,7 +302,7 @@ def _official_group_tables(payload):
         )
         result[group_name] = {
             "code": group_name,
-            "name": f"Group {group_name[-1]}",
+            "name": _("Group %(letter)s") % {"letter": group_name[-1]},
             "teams": rows,
         }
     return result
@@ -333,7 +335,7 @@ def _calculated_group_tables(payload):
                     },
                 )
 
-        home_score, away_score, _ = _score(match)
+        home_score, away_score, winner = _score(match)
         if (
             match.get("status") not in FINISHED_STATUSES
             or home["id"] is None
@@ -382,7 +384,7 @@ def _calculated_group_tables(payload):
         result.append(
             {
                 "code": group_name,
-                "name": f"Group {group_name[-1]}",
+                "name": _("Group %(letter)s") % {"letter": group_name[-1]},
                 "teams": rows,
             }
         )
@@ -391,7 +393,7 @@ def _calculated_group_tables(payload):
 
 def build_knockout_stages(payload):
     matches = payload.get("matches", []) if isinstance(payload, dict) else []
-    grouped = {stage: [] for stage, _ in KNOCKOUT_STAGES}
+    grouped = {stage: [] for stage, label in KNOCKOUT_STAGES}
 
     for match in matches:
         stage = match.get("stage")
@@ -421,10 +423,10 @@ def build_knockout_stages(payload):
 def _stage_label(match):
     group = match.get("group") or ""
     if group.startswith("GROUP_"):
-        return f"Group {group[-1]}"
+        return _("Group %(letter)s") % {"letter": group[-1]}
     return STAGE_LABELS.get(
         match.get("stage"),
-        (match.get("stage") or "Stage to be confirmed").replace("_", " ").title(),
+        (match.get("stage") or _("Stage to be confirmed")).replace("_", " ").title(),
     )
 
 
@@ -436,7 +438,7 @@ def _host_country(match, venue):
     area_name = (match.get("area") or {}).get("name")
     if area_name in {"Canada", "Mexico", "United States", "USA"}:
         return "USA" if area_name in {"United States", "USA"} else area_name
-    return "To be confirmed"
+    return _("To be confirmed")
 
 
 @lru_cache(maxsize=1)
@@ -491,12 +493,12 @@ def build_schedule(payload):
         fallback = _fallback_venue(kickoff, home, away)
         api_venue = (match.get("venue") or "").strip()
         venue = api_venue or (
-            fallback["stadium"] if fallback else "Stadium to be confirmed"
+            fallback["stadium"] if fallback else _("Stadium to be confirmed")
         )
         host_country = (
             _host_country(match, api_venue)
             if api_venue
-            else fallback["country"] if fallback else "To be confirmed"
+            else fallback["country"] if fallback else _("To be confirmed")
         )
         result.append(
             {

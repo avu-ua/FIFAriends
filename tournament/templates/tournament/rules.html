@@ -1,159 +1,160 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% block title %}Betting Rules · FIFAriends{% endblock %}
 {% block content %}
 <section class="standings-page rules-page">
   <header class="standings-heading">
     <div>
       <div class="eyebrow">FIFAriends</div>
-      <h1>FIFAriends Rules Explained</h1>
+      <h1>{% translate "FIFAriends Rules Explained" %}</h1>
     </div>
   </header>
 
   <div class="rules-list">
     <details class="rules-item" data-rule-id="duty">
-      <summary><span>Do I have a duty to place bets?</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+      <summary><span>{% translate "Do I have a duty to place bets?" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
       <div class="rules-answer">
-        <p>No. Participation is completely voluntary. You may place bets on any matches you wish, or not place any bets at all.</p>
+        <p>{% translate "No. Participation is completely voluntary. You may place bets on any matches you wish, or not place any bets at all." %}</p>
       </div>
     </details>
 
     <details class="rules-item" data-rule-id="stake">
-      <summary><span>How much is one bet?</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+      <summary><span>{% translate "How much is one bet?" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
       <div class="rules-answer">
-        <p>Every bet costs 100 points, which are equivalent to CHF 1. All bets have the same value. You cannot bet more or less than 100 points on a match.</p>
+        <p>{% translate "Every bet costs 100 points, which are equivalent to CHF 1. All bets have the same value. You cannot bet more or less than 100 points on a match." %}</p>
       </div>
     </details>
 
     <details class="rules-item" data-rule-id="placing">
-      <summary><span>How do I place a bet?</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+      <summary><span>{% translate "How do I place a bet?" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
       <div class="rules-answer">
-        <p>To place a bet, you must predict the exact final score of a match.</p>
-        <p>Examples:</p>
+        <p>{% translate "To place a bet, you must predict the exact final score of a match." %}</p>
+        <p>{% translate "Examples:" %}</p>
         <ul>
           <li>Team A 2 : 1 Team B</li>
           <li>Team A 0 : 0 Team B</li>
           <li>Team A 3 : 4 Team B</li>
         </ul>
-        <p>You must enter both teams' scores.</p>
+        <p>{% translate "You must enter both teams' scores." %}</p>
       </div>
     </details>
 
     <details class="rules-item" data-rule-id="winner-only">
-      <summary><span>Can I bet only on which team will win?</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+      <summary><span>{% translate "Can I bet only on which team will win?" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
       <div class="rules-answer">
-        <p>No. You must predict the <strong><em>exact score</em></strong>. Bets that only predict the winner or a draw are not accepted.</p>
+        <p>{% translate "No. You must predict the" %} <strong><em>{% translate "exact score" %}</em></strong>. {% translate "Bets that only predict the winner or a draw are not accepted." %}</p>
       </div>
     </details>
 
     <details class="rules-item" data-rule-id="deadline">
-      <summary><span>Until when can I place a bet?</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+      <summary><span>{% translate "Until when can I place a bet?" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
       <div class="rules-answer">
-        <p>You may place or modify a bet up to 30 minutes before the scheduled kick-off time. After that, betting for that match is closed.</p>
+        <p>{% translate "You may place or modify a bet up to 30 minutes before the scheduled kick-off time. After that, betting for that match is closed." %}</p>
       </div>
     </details>
 
     <details class="rules-item" data-rule-id="change-cancel">
-      <summary><span>Can I change or cancel my bet?</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+      <summary><span>{% translate "Can I change or cancel my bet?" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
       <div class="rules-answer">
-        <p>Yes. You may modify or withdraw your bet at any time before the betting deadline, which is 30 minutes before kick-off. Once the deadline has passed, no changes or cancellations are possible.</p>
+        <p>{% translate "Yes. You may modify or withdraw your bet at any time before the betting deadline, which is 30 minutes before kick-off. Once the deadline has passed, no changes or cancellations are possible." %}</p>
       </div>
     </details>
 
     <details class="rules-item" data-rule-id="official-result">
-      <summary><span>What result is used to determine the winners?</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+      <summary><span>{% translate "What result is used to determine the winners?" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
       <div class="rules-answer">
-        <p>The official final result of the match is used.</p>
-        <p>For knockout matches that go to extra time and/or a penalty shootout, the result after the penalty shootout is considered the final result for betting purposes.</p>
-        <p>Example: if a match ends 1:1 after extra time and Team A wins the penalty shootout 5:4, the final result for this game is considered to be Team A 6 : 5 Team B.</p>
+        <p>{% translate "The official final result of the match is used." %}</p>
+        <p>{% translate "For knockout matches that go to extra time and/or a penalty shootout, the result after the penalty shootout is considered the final result for betting purposes." %}</p>
+        <p>{% translate "Example: if a match ends 1:1 after extra time and Team A wins the penalty shootout 5:4, the final result for this game is considered to be Team A 6 : 5 Team B." %}</p>
       </div>
     </details>
 
     <details class="rules-item" data-rule-id="cancelled">
-      <summary><span>What happens if a match is cancelled or not played?</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+      <summary><span>{% translate "What happens if a match is cancelled or not played?" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
       <div class="rules-answer">
-        <p>If a match does not take place for any reason, including cancellation, disqualification, abandonment, force majeure, or any other reason, all bets for that match are cancelled. Each participant receives their original 100 points back.</p>
+        <p>{% translate "If a match does not take place for any reason, including cancellation, disqualification, abandonment, force majeure, or any other reason, all bets for that match are cancelled. Each participant receives their original 100 points back." %}</p>
       </div>
     </details>
 
     <details class="rules-item" data-rule-id="winner">
-      <summary><span>How is the winner determined?</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+      <summary><span>{% translate "How is the winner determined?" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
       <div class="rules-answer">
-        <p>The winner is the player who correctly predicts the exact final score.</p>
-        <p>Example:</p>
+        <p>{% translate "The winner is the player who correctly predicts the exact final score." %}</p>
+        <p>{% translate "Example:" %}</p>
         <ul>
-          <li>Actual result: Team A 3 : 1 Team B</li>
-          <li>Winning prediction: Team A 3 : 1 Team B</li>
+          <li>{% translate "Actual result:" %} Team A 3 : 1 Team B</li>
+          <li>{% translate "Winning prediction:" %} Team A 3 : 1 Team B</li>
         </ul>
-        <p>Any player with this exact prediction wins.</p>
+        <p>{% translate "Any player with this exact prediction wins." %}</p>
       </div>
     </details>
 
     <details class="rules-item" data-rule-id="several-exact">
-      <summary><span>What happens if several players predict the exact score?</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+      <summary><span>{% translate "What happens if several players predict the exact score?" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
       <div class="rules-answer">
-        <p>The entire pot is divided equally among all players who correctly predicted the exact score.</p>
-        <p>Example: if the pot is 1,000 points and 2 players predicted the exact score, each winner receives 500 points.</p>
+        <p>{% translate "The entire pot is divided equally among all players who correctly predicted the exact score." %}</p>
+        <p>{% translate "Example: if the pot is 1,000 points and 2 players predicted the exact score, each winner receives 500 points." %}</p>
       </div>
     </details>
 
     <details class="rules-item" data-rule-id="second-level">
-      <summary><span>What happens if nobody predicts the exact score?</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+      <summary><span>{% translate "What happens if nobody predicts the exact score?" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
       <div class="rules-answer">
-        <p>If nobody predicts the exact score, a second-level prize may be awarded.</p>
-        <p>A player qualifies as a second-level winner if:</p>
+        <p>{% translate "If nobody predicts the exact score, a second-level prize may be awarded." %}</p>
+        <p>{% translate "A player qualifies as a second-level winner if:" %}</p>
         <ol>
-          <li>They correctly predicted the winning team; and</li>
-          <li>They correctly predicted the number of goals scored by the winning team.</li>
+          <li>{% translate "They correctly predicted the winning team; and" %}</li>
+          <li>{% translate "They correctly predicted the number of goals scored by the winning team." %}</li>
         </ol>
-        <p>Example: if the actual result is Team A 4 : 3 Team B, predictions such as Team A 4 : 0 Team B, Team A 4 : 1 Team B, and Team A 4 : 2 Team B qualify.</p>
+        <p>{% translate "Example: if the actual result is Team A 4 : 3 Team B, predictions such as Team A 4 : 0 Team B, Team A 4 : 1 Team B, and Team A 4 : 2 Team B qualify." %}</p>
       </div>
     </details>
 
     <details class="rules-item" data-rule-id="second-level-prize">
-      <summary><span>What do second-level winners receive?</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+      <summary><span>{% translate "What do second-level winners receive?" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
       <div class="rules-answer">
-        <p>If there is at least one second-level winner, 50% of the pot is shared equally among all second-level winners. The remaining 50% is shared equally among everyone who placed a bet on that match.</p>
-        <p>Example: if 10 players placed bets, the pot is 1,000 points, and 2 players qualify as second-level winners, each second-level winner receives 300 points in total: 250 points from the second-level prize plus 50 points from the participant share. Every other participant receives 50 points.</p>
+        <p>{% translate "If there is at least one second-level winner, 50% of the pot is shared equally among all second-level winners. The remaining 50% is shared equally among everyone who placed a bet on that match." %}</p>
+        <p>{% translate "Example: if 10 players placed bets, the pot is 1,000 points, and 2 players qualify as second-level winners, each second-level winner receives 300 points in total: 250 points from the second-level prize plus 50 points from the participant share. Every other participant receives 50 points." %}</p>
       </div>
     </details>
 
     <details class="rules-item" data-rule-id="closer-second-level">
-      <summary><span>What if some second-level predictions are closer than others?</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+      <summary><span>{% translate "What if some second-level predictions are closer than others?" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
       <div class="rules-answer">
-        <p>It does not matter. All qualifying second-level winners are treated equally.</p>
-        <p>Example: if the actual result is Team A 4 : 3 Team B, both Team A 4 : 0 Team B and Team A 4 : 2 Team B qualify and receive the same share of the second-level prize.</p>
+        <p>{% translate "It does not matter. All qualifying second-level winners are treated equally." %}</p>
+        <p>{% translate "Example: if the actual result is Team A 4 : 3 Team B, both Team A 4 : 0 Team B and Team A 4 : 2 Team B qualify and receive the same share of the second-level prize." %}</p>
       </div>
     </details>
 
     <details class="rules-item" data-rule-id="no-winner">
-      <summary><span>What happens if nobody qualifies as an exact winner or a second-level winner?</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+      <summary><span>{% translate "What happens if nobody qualifies as an exact winner or a second-level winner?" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
       <div class="rules-answer">
-        <p>The match is considered a draw for betting purposes. All participants receive their original 100-point stake back. No winner is declared.</p>
+        <p>{% translate "The match is considered a draw for betting purposes. All participants receive their original 100-point stake back. No winner is declared." %}</p>
       </div>
     </details>
 
     <details class="rules-item" data-rule-id="settlement">
-      <summary><span>Do I need to settle bets in cash after every match?</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+      <summary><span>{% translate "Do I need to settle bets in cash after every match?" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
       <div class="rules-answer">
-        <p>No. The app keeps track of each player's points automatically throughout the tournament. There is no need to exchange money after every match or maintain separate records.</p>
-        <p>At the end of the tournament, the final standings will show how many points each player has won or lost overall.</p>
-        <p>The idea is to make following the World Cup more fun, not to create paperwork or turn every match into a financial transaction. Many groups may choose not to settle points for money at all. Instead, final standings can be used for friendly bragging rights, deciding who buys the beers at the post-final party, who pays for the pizza, or any other arrangement the group agrees on.</p>
-        <p>In short: enjoy the football, make your predictions, and let the app keep score.</p>
+        <p>{% translate "No. The app keeps track of each player's points automatically throughout the tournament. There is no need to exchange money after every match or maintain separate records." %}</p>
+        <p>{% translate "At the end of the tournament, the final standings will show how many points each player has won or lost overall." %}</p>
+        <p>{% translate "The idea is to make following the World Cup more fun, not to create paperwork or turn every match into a financial transaction. Many groups may choose not to settle points for money at all. Instead, final standings can be used for friendly bragging rights, deciding who buys the beers at the post-final party, who pays for the pizza, or any other arrangement the group agrees on." %}</p>
+        <p>{% translate "In short: enjoy the football, make your predictions, and let the app keep score." %}</p>
       </div>
     </details>
 
     <details class="rules-item" data-rule-id="final-after-close">
-      <summary><span>Can the betting rules be changed after betting has closed?</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+      <summary><span>{% translate "Can the betting rules be changed after betting has closed?" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
       <div class="rules-answer">
-        <p>No. Once betting closes for a match, all submitted predictions and the applicable rules for that match are final.</p>
+        <p>{% translate "No. Once betting closes for a match, all submitted predictions and the applicable rules for that match are final." %}</p>
       </div>
     </details>
 
     <details class="rules-item" data-rule-id="final-note">
-      <summary><span>Final note</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+      <summary><span>{% translate "Final note" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
       <div class="rules-answer">
-        <p>This game is intended solely for private use among friends.</p>
-        <p>Participants are expected to play fairly, respect fellow users, and honor any commitments they voluntarily make. The purpose of the game is to make following the FIFA World Cup 2026 more enjoyable and engaging for a private group of friends.</p>
+        <p>{% translate "This game is intended solely for private use among friends." %}</p>
+        <p>{% translate "Participants are expected to play fairly, respect fellow users, and honor any commitments they voluntarily make. The purpose of the game is to make following the FIFA World Cup 2026 more enjoyable and engaging for a private group of friends." %}</p>
       </div>
     </details>
   </div>

@@ -1,53 +1,63 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% block title %}Terms and conditions · FIFAriends{% endblock %}
 {% block content %}
 <section class="content-card terms-card">
-  <div class="eyebrow">Before you join</div>
-  <h1>Welcome to FIFAriends</h1>
-  <p class="terms-lead">This application has been created for a private circle of friends to make following the FIFA World Cup 2026 more enjoyable and engaging.</p>
+  <div class="terms-eyebrow-row">
+    <div class="eyebrow">{% translate "Before you join" %}</div>
+    <nav class="terms-language-switcher" aria-label="{% translate 'Terms language' %}">
+      <a href="{% url 'accounts:terms' %}?lang=en"{% if terms_language == "en" %} class="active" aria-current="true"{% endif %}>EN</a>
+      <span aria-hidden="true">|</span>
+      <a href="{% url 'accounts:terms' %}?lang=uk"{% if terms_language == "uk" %} class="active" aria-current="true"{% endif %}>UA</a>
+      <span aria-hidden="true">|</span>
+      <a href="{% url 'accounts:terms' %}?lang=ru"{% if terms_language == "ru" %} class="active" aria-current="true"{% endif %}>RU</a>
+    </nav>
+  </div>
+  <h1>{% translate "Welcome to FIFAriends" %}</h1>
+  <p class="terms-lead">{% translate "This application has been created for a private circle of friends to make following the FIFA World Cup 2026 more enjoyable and engaging." %}</p>
 
   <div class="terms-content">
     <section>
-      <h2>Private Friends-Only Community</h2>
-      <p>This application is intended exclusively for people who personally know the creator of the application and have been individually approved for access.</p>
-      <p>If you do not personally know the creator or have received access by mistake, you must stop using the application and contact the creator for account removal.</p>
+      <h2>{% translate "Private Friends-Only Community" %}</h2>
+      <p>{% translate "This application is intended exclusively for people who personally know the creator of the application and have been individually approved for access." %}</p>
+      <p>{% translate "If you do not personally know the creator or have received access by mistake, you must stop using the application and contact the creator for account removal." %}</p>
     </section>
 
     <section>
-      <h2>No Commercial Purpose</h2>
-      <p>The application is operated on a non-commercial basis.</p>
-      <p>The creator of the application does not charge any participation fees, commissions, service fees, administrative fees, or any other form of compensation related to bets placed through the application.</p>
-      <p>The creator participates on the same basis as any other user and may only receive money from another user by winning a bet in which the creator is personally involved.</p>
+      <h2>{% translate "No Commercial Purpose" %}</h2>
+      <p>{% translate "The application is operated on a non-commercial basis." %}</p>
+      <p>{% translate "The creator of the application does not charge any participation fees, commissions, service fees, administrative fees, or any other form of compensation related to bets placed through the application." %}</p>
+      <p>{% translate "The creator participates on the same basis as any other user and may only receive money from another user by winning a bet in which the creator is personally involved." %}</p>
     </section>
 
     <section>
-      <h2>User Responsibility</h2>
-      <p>All bets, agreements, payments, and settlements are made directly between users at their own discretion and responsibility.</p>
-      <p>The application merely provides a platform for friends to record and track friendly wagers. The creator does not act as a bookmaker, betting operator, financial intermediary, escrow service, payment processor, or guarantor of any transaction.</p>
-      <p>Users remain solely responsible for complying with any laws or regulations that may apply to them.</p>
+      <h2>{% translate "User Responsibility" %}</h2>
+      <p>{% translate "All bets, agreements, payments, and settlements are made directly between users at their own discretion and responsibility." %}</p>
+      <p>{% translate "The application merely provides a platform for friends to record and track friendly wagers. The creator does not act as a bookmaker, betting operator, financial intermediary, escrow service, payment processor, or guarantor of any transaction." %}</p>
+      <p>{% translate "Users remain solely responsible for complying with any laws or regulations that may apply to them." %}</p>
     </section>
 
     <section>
-      <h2>Fair Use</h2>
-      <p>By using this application, users agree to:</p>
+      <h2>{% translate "Fair Use" %}</h2>
+      <p>{% translate "By using this application, users agree to:" %}</p>
       <ul>
-        <li>Participate in good faith and treat other users respectfully.</li>
-        <li>Honor bets and commitments they voluntarily enter into.</li>
-        <li>Refrain from creating accounts for non-friends or sharing access with third parties.</li>
-        <li>Use the application only for its intended purpose as a private social activity among friends.</li>
+        <li>{% translate "Participate in good faith and treat other users respectfully." %}</li>
+        <li>{% translate "Honor bets and commitments they voluntarily enter into." %}</li>
+        <li>{% translate "Refrain from creating accounts for non-friends or sharing access with third parties." %}</li>
+        <li>{% translate "Use the application only for its intended purpose as a private social activity among friends." %}</li>
       </ul>
     </section>
 
     <section>
-      <h2>Acceptance</h2>
-      <p>By creating an account and continuing to use the application, you acknowledge that you have read and understood this notice and agree to abide by these principles.</p>
+      <h2>{% translate "Acceptance" %}</h2>
+      <p>{% translate "By creating an account and continuing to use the application, you acknowledge that you have read and understood this notice and agree to abide by these principles." %}</p>
     </section>
   </div>
 
   <form method="post" class="terms-actions">
     {% csrf_token %}
-    <button class="btn btn-cancel" type="submit" name="decision" value="cancel">Cancel</button>
-    <button class="btn btn-primary" type="submit" name="decision" value="agree">Agree &amp; continue</button>
+    <button class="btn btn-cancel" type="submit" name="decision" value="cancel">{% translate "Cancel" %}</button>
+    <button class="btn btn-primary" type="submit" name="decision" value="agree">{% translate "Agree & continue" %}</button>
   </form>
 </section>
 {% endblock %}

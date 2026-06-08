@@ -1,0 +1,1518 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-08 12:28+0200\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FIFAriends\n"
+"Language-Team: uk\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n % 1 == 0 && n % 10 == 1 && n % 100 != 11 ? 0 : n % 1 == 0 && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : n % 1 == 0 && (n % 10 ==0 || (n % 10 >=5 && n % 10 <=9) || (n % 100 >=11 && n % 100 <=14 )) ? 2: 3);\n"
+
+#: .\accounts\forms.py:19
+msgid "Nickname"
+msgstr "Псевдонім"
+
+#: .\accounts\forms.py:20 .\accounts\forms.py:70 .\accounts\forms.py:95
+#: .\accounts\forms.py:99
+msgid "Email"
+msgstr "Електронна пошта"
+
+#: .\accounts\forms.py:21 .\accounts\forms.py:71
+msgid "Password"
+msgstr "Пароль"
+
+#: .\accounts\forms.py:22
+msgid "Confirm password"
+msgstr "Підтвердьте пароль"
+
+#: .\accounts\forms.py:24
+msgid "Standard user"
+msgstr "Стандартний користувач"
+
+#: .\accounts\forms.py:24
+msgid "Administrator"
+msgstr "Адміністратор"
+
+#: .\accounts\forms.py:39
+msgid "An account with this email address already exists."
+msgstr "Обліковий запис із цією електронною адресою вже існує."
+
+#: .\accounts\forms.py:47 .\accounts\forms.py:127
+msgid "The passwords do not match."
+msgstr "Паролі не збігаються."
+
+#: .\accounts\forms.py:63
+msgid "Six-digit code"
+msgstr "Шестизначний код"
+
+#: .\accounts\forms.py:64
+msgid "Enter a six-digit code."
+msgstr "Введіть шестизначний код."
+
+#: .\accounts\forms.py:87
+msgid "Invalid email address or password."
+msgstr "Недійсна адреса електронної пошти або пароль."
+
+#: .\accounts\forms.py:101
+msgid "Current password"
+msgstr "Поточний пароль"
+
+#: .\accounts\forms.py:104
+msgid "New password"
+msgstr "Новий пароль"
+
+#: .\accounts\forms.py:105
+msgid "Confirm new password"
+msgstr "Підтвердьте новий пароль"
+
+#: .\accounts\forms.py:114
+msgid "The email address does not match your account."
+msgstr "Адреса електронної пошти не відповідає вашому обліковому запису."
+
+#: .\accounts\forms.py:120
+msgid "Your current password is incorrect."
+msgstr "Ваш поточний пароль неправильний."
+
+#: .\accounts\models.py:41
+msgid "English"
+msgstr "Англійська"
+
+#: .\accounts\models.py:42
+msgid "Ukrainian"
+msgstr "Українська"
+
+#: .\accounts\models.py:43
+msgid "Russian"
+msgstr "Російська"
+
+#: .\accounts\validators.py:10
+msgid "an uppercase letter"
+msgstr "велика літера"
+
+#: .\accounts\validators.py:11
+msgid "a lowercase letter"
+msgstr "мала літера"
+
+#: .\accounts\validators.py:12
+msgid "a number"
+msgstr "число"
+
+#: .\accounts\validators.py:13
+msgid "a special character"
+msgstr "особливий символ"
+
+#: .\accounts\validators.py:18
+#, python-format
+msgid "Password must contain %(requirements)s."
+msgstr "Пароль має містити %(requirements)s."
+
+#: .\accounts\validators.py:26
+msgid ""
+"Your password must include an uppercase letter, a lowercase letter, a "
+"number, and a special character."
+msgstr ""
+"Ваш пароль має містити велику літеру, малу літеру, цифру та спеціальний "
+"символ."
+
+#: .\accounts\views.py:56 .\accounts\views.py:96
+msgid "An administrator has already been registered."
+msgstr "Адміністратор вже зареєстрований."
+
+#: .\accounts\views.py:106
+msgid "Administrator account created."
+msgstr "Обліковий запис адміністратора створено."
+
+#: .\accounts\views.py:108
+msgid "The code is incorrect or has expired."
+msgstr "Код неправильний або термін дії минув."
+
+#: .\accounts\views.py:119
+msgid "A fresh code has been sent. The previous code is no longer valid."
+msgstr "Новий код надіслано. Попередній код більше не діє."
+
+#: .\accounts\views.py:234
+msgid "A new user has been allowed to use the app."
+msgstr "Новому користувачеві дозволено використовувати програму."
+
+#: .\accounts\views.py:238
+msgid "Incorrect code has been entered. No new user has been admitted."
+msgstr "Введено неправильний код. Нових користувачів не допущено."
+
+#: .\accounts\views.py:255
+msgid "Your password has been changed."
+msgstr "Ваш пароль змінено."
+
+#: .\templates\accounts\admin_panel.html:6
+msgid "Administration"
+msgstr "Адміністрація"
+
+#: .\templates\accounts\admin_panel.html:7
+#: .\templates\accounts\approve_user.html:6
+msgid "Admin panel"
+msgstr "Панель адміністратора"
+
+#: .\templates\accounts\admin_panel.html:8
+msgid "Manage access and application settings."
+msgstr "Керуйте налаштуваннями доступу та програми."
+
+#: .\templates\accounts\admin_panel.html:13
+msgid "Approve user"
+msgstr "Схвалити користувача"
+
+#: .\templates\accounts\admin_panel.html:14
+msgid "Enter a friend's six-digit registration code."
+msgstr "Введіть шестизначний реєстраційний код друга."
+
+#: .\templates\accounts\admin_panel.html:20
+msgid "Export Summary table"
+msgstr "Експорт підсумкової таблиці"
+
+#: .\templates\accounts\admin_panel.html:21
+msgid "Download settled user totals as an Excel spreadsheet."
+msgstr ""
+"Завантажте розрахункові підсумки користувачів як електронну таблицю Excel."
+
+#: .\templates\accounts\admin_panel.html:27
+msgid "Export Detailed table"
+msgstr "Експорт докладної таблиці"
+
+#: .\templates\accounts\admin_panel.html:28
+msgid "Download match balances with grouped, expandable detail rows."
+msgstr ""
+"Завантажте баланси збігів із згрупованими рядками деталей, що розгортаються."
+
+#: .\templates\accounts\approve_user.html:7
+msgid "Approve a friend"
+msgstr "Схвалити друга"
+
+#: .\templates\accounts\approve_user.html:8
+msgid ""
+"Enter the six-digit code given to you by the new user. No identity "
+"information will be displayed."
+msgstr ""
+"Введіть шестизначний код, наданий вам новим користувачем. Інформація про "
+"особу не відображатиметься."
+
+#: .\templates\accounts\approve_user.html:12
+msgid "Approve access"
+msgstr "Схвалити доступ"
+
+#: .\templates\accounts\change_password.html:6
+msgid "Account security"
+msgstr "Безпека облікового запису"
+
+#: .\templates\accounts\change_password.html:7
+msgid "Change password"
+msgstr "Змінити пароль"
+
+#: .\templates\accounts\change_password.html:8
+msgid "Confirm your account details before choosing a new password."
+msgstr ""
+"Перш ніж вибрати новий пароль, підтвердьте дані свого облікового запису."
+
+#: .\templates\accounts\change_password.html:12
+msgid "Update password"
+msgstr "Оновити пароль"
+
+#: .\templates\accounts\forgot_password.html:6
+msgid "Account recovery"
+msgstr "Відновлення облікового запису"
+
+#: .\templates\accounts\forgot_password.html:7
+msgid "Forgot your password?"
+msgstr "Забули пароль?"
+
+#: .\templates\accounts\forgot_password.html:8
+msgid "Enter your email address and we will help restore your access."
+msgstr "Введіть адресу електронної пошти, і ми допоможемо відновити доступ."
+
+#: .\templates\accounts\forgot_password.html:12
+msgid "Send new password"
+msgstr "Надіслати новий пароль"
+
+#: .\templates\accounts\forgot_password.html:14
+msgid "Back to login"
+msgstr "Назад до входу"
+
+#: .\templates\accounts\forgot_password_done.html:7
+msgid "Request received"
+msgstr "Запит отримано"
+
+#: .\templates\accounts\forgot_password_done.html:8
+msgid ""
+"Thank you. If your email address is registered with us, a new auto-generated"
+" password will shortly be emailed to you."
+msgstr ""
+"дякую Якщо ваша адреса електронної пошти зареєстрована у нас, незабаром вам "
+"буде надіслано новий автоматично згенерований пароль."
+
+#: .\templates\accounts\forgot_password_done.html:9
+msgid ""
+"Check your spam folder if it does not arrive within 10 minutes. Change the "
+"temporary password after you regain access."
+msgstr ""
+"Перевірте папку зі спамом, якщо він не надійде протягом 10 хвилин. Змініть "
+"тимчасовий пароль після відновлення доступу."
+
+#: .\templates\accounts\forgot_password_done.html:10
+msgid "Return to login"
+msgstr "Повернутися до входу"
+
+#: .\templates\accounts\form_fields.html:10
+msgid "Password requirements"
+msgstr "Вимоги до пароля"
+
+#: .\templates\accounts\login.html:6
+msgid "Welcome back"
+msgstr "Ласкаво просимо назад"
+
+#: .\templates\accounts\login.html:7 .\templates\accounts\login.html:12
+#: .\templates\accounts\signup.html:14
+msgid "Log in"
+msgstr "авторизуватися"
+
+#: .\templates\accounts\login.html:8
+msgid "Your World Cup predictions are waiting."
+msgstr "Ваші прогнози на чемпіонат світу чекають."
+
+#: .\templates\accounts\login.html:15
+msgid "Forgot password?"
+msgstr "Забули пароль?"
+
+#: .\templates\accounts\login.html:16
+msgid "Create account"
+msgstr "Створити акаунт"
+
+#: .\templates\accounts\settings.html:6
+msgid "Your account"
+msgstr "Ваш рахунок"
+
+#: .\templates\accounts\settings.html:7 .\templates\base.html:78
+msgid "Settings"
+msgstr "Налаштування"
+
+#: .\templates\accounts\settings.html:10
+msgctxt "settings heading"
+msgid "Password"
+msgstr "Зміна пароля"
+
+#: .\templates\accounts\settings.html:11
+msgid "Update the password used to access your account."
+msgstr ""
+"Оновіть пароль, який використовується для доступу до вашого облікового "
+"запису."
+
+#: .\templates\accounts\settings.html:13
+msgctxt "settings button"
+msgid "Change password"
+msgstr "Оновити"
+
+#: .\templates\accounts\signup.html:6
+msgid "Join the squad"
+msgstr "Приєднуйтесь до загону"
+
+#: .\templates\accounts\signup.html:7
+msgid "Create your account"
+msgstr "Створіть свій акаунт"
+
+#: .\templates\accounts\signup.html:8
+msgid "Choose the nickname your friends will see. Your email stays private."
+msgstr ""
+"Виберіть псевдонім, який бачитимуть ваші друзі. Ваша електронна пошта "
+"залишається приватною."
+
+#: .\templates\accounts\signup.html:12
+msgid "Continue"
+msgstr "Продовжити"
+
+#: .\templates\accounts\signup.html:14
+msgid "Already approved?"
+msgstr "Вже затверджено?"
+
+#: .\templates\accounts\signup_pending.html:7
+msgid "Check your email"
+msgstr "Перевір свою електронну пошту"
+
+#: .\templates\accounts\signup_pending.html:8
+msgid ""
+"We sent you a six-digit code. Contact the administrator in person within 48 "
+"hours and provide only that code."
+msgstr ""
+"Ми надіслали вам шестизначний код. Зв’яжіться з адміністратором особисто "
+"протягом 48 годин і надайте лише цей код."
+
+#: .\templates\accounts\signup_pending.html:9
+msgid "Once your access is approved, return to the login page."
+msgstr "Після схвалення доступу поверніться на сторінку входу."
+
+#: .\templates\accounts\signup_pending.html:10
+msgid "Go to login"
+msgstr "Перейти до входу"
+
+#: .\templates\accounts\terms.html:7
+msgid "Before you join"
+msgstr "Перш ніж приєднатися"
+
+#: .\templates\accounts\terms.html:8
+msgid "Terms language"
+msgstr "Мова умов"
+
+#: .\templates\accounts\terms.html:16
+msgid "Welcome to FIFAriends"
+msgstr "Ласкаво просимо до FIFAriends"
+
+#: .\templates\accounts\terms.html:17
+msgid ""
+"This application has been created for a private circle of friends to make "
+"following the FIFA World Cup 2026 more enjoyable and engaging."
+msgstr ""
+"Цю програму було створено для приватного кола друзів, щоб зробити стеження "
+"за FIFA World Cup 2026 більш приємним і цікавим."
+
+#: .\templates\accounts\terms.html:21
+msgid "Private Friends-Only Community"
+msgstr "Приватна спільнота лише для друзів"
+
+#: .\templates\accounts\terms.html:22
+msgid ""
+"This application is intended exclusively for people who personally know the "
+"creator of the application and have been individually approved for access."
+msgstr ""
+"Ця програма призначена виключно для людей, які особисто знають розробника та"
+" отримали індивідуальний дозвіл на доступ."
+
+#: .\templates\accounts\terms.html:23
+msgid ""
+"If you do not personally know the creator or have received access by "
+"mistake, you must stop using the application and contact the creator for "
+"account removal."
+msgstr ""
+"Якщо ви особисто не знаєте розробника або отримали доступ помилково, ви "
+"повинні припинити використання програми та зв’язатися з розробником для "
+"видалення облікового запису."
+
+#: .\templates\accounts\terms.html:27
+msgid "No Commercial Purpose"
+msgstr "Без комерційного призначення"
+
+#: .\templates\accounts\terms.html:28
+msgid "The application is operated on a non-commercial basis."
+msgstr "Додаток працює на некомерційній основі."
+
+#: .\templates\accounts\terms.html:29
+msgid ""
+"The creator of the application does not charge any participation fees, "
+"commissions, service fees, administrative fees, or any other form of "
+"compensation related to bets placed through the application."
+msgstr ""
+"Творець програми не стягує жодних зборів за участь, комісійних, послуг, "
+"адміністративних зборів або будь-якої іншої форми компенсації, пов’язаної зі"
+" ставками, зробленими через програму."
+
+#: .\templates\accounts\terms.html:30
+msgid ""
+"The creator participates on the same basis as any other user and may only "
+"receive money from another user by winning a bet in which the creator is "
+"personally involved."
+msgstr ""
+"Творець бере участь на тих самих засадах, що й будь-який інший користувач, і"
+" може отримати гроші від іншого користувача, лише вигравши ставку, в якій "
+"бере особисту участь творець."
+
+#: .\templates\accounts\terms.html:34
+msgid "User Responsibility"
+msgstr "Відповідальність користувача"
+
+#: .\templates\accounts\terms.html:35
+msgid ""
+"All bets, agreements, payments, and settlements are made directly between "
+"users at their own discretion and responsibility."
+msgstr ""
+"Усі ставки, угоди, платежі та розрахунки здійснюються безпосередньо між "
+"користувачами на їх власний розсуд та відповідальність."
+
+#: .\templates\accounts\terms.html:36
+msgid ""
+"The application merely provides a platform for friends to record and track "
+"friendly wagers. The creator does not act as a bookmaker, betting operator, "
+"financial intermediary, escrow service, payment processor, or guarantor of "
+"any transaction."
+msgstr ""
+"Програма лише надає друзям платформу для запису та відстеження дружніх "
+"ставок. Творець не виступає в якості букмекерської контори, оператора "
+"ставок, фінансового посередника, служби депонування, процесора платежів або "
+"гаранта будь-якої транзакції."
+
+#: .\templates\accounts\terms.html:37
+msgid ""
+"Users remain solely responsible for complying with any laws or regulations "
+"that may apply to them."
+msgstr ""
+"Користувачі несуть виключну відповідальність за дотримання будь-яких законів"
+" і правил, які можуть їх стосуватися."
+
+#: .\templates\accounts\terms.html:41
+msgid "Fair Use"
+msgstr "Справедливе використання"
+
+#: .\templates\accounts\terms.html:42
+msgid "By using this application, users agree to:"
+msgstr "Використовуючи цю програму, користувачі погоджуються:"
+
+#: .\templates\accounts\terms.html:44
+msgid "Participate in good faith and treat other users respectfully."
+msgstr ""
+"Беріть участь добросовісно та шанобливо ставтеся до інших користувачів."
+
+#: .\templates\accounts\terms.html:45
+msgid "Honor bets and commitments they voluntarily enter into."
+msgstr ""
+"Виконуйте ставки та зобов'язання, які вони беруть на себе добровільно."
+
+#: .\templates\accounts\terms.html:46
+msgid ""
+"Refrain from creating accounts for non-friends or sharing access with third "
+"parties."
+msgstr ""
+"Утримайтеся від створення облікових записів для тих, хто не є друзями, або "
+"надання доступу третім особам."
+
+#: .\templates\accounts\terms.html:47
+msgid ""
+"Use the application only for its intended purpose as a private social "
+"activity among friends."
+msgstr ""
+"Використовуйте програму лише за прямим призначенням як приватну соціальну "
+"діяльність серед друзів."
+
+#: .\templates\accounts\terms.html:52
+msgid "Acceptance"
+msgstr "Прийняття"
+
+#: .\templates\accounts\terms.html:53
+msgid ""
+"By creating an account and continuing to use the application, you "
+"acknowledge that you have read and understood this notice and agree to abide"
+" by these principles."
+msgstr ""
+"Створюючи обліковий запис і продовжуючи використовувати програму, ви "
+"підтверджуєте, що прочитали та зрозуміли це повідомлення, і погоджуєтеся "
+"дотримуватися цих принципів."
+
+#: .\templates\accounts\terms.html:59
+msgid "Cancel"
+msgstr "Скасувати"
+
+#: .\templates\accounts\terms.html:60
+msgid "Agree & continue"
+msgstr "Приймаю та погоджуюсь"
+
+#: .\templates\accounts\verify_admin.html:6
+msgid "Administrator setup"
+msgstr "Налаштування адміністратора"
+
+#: .\templates\accounts\verify_admin.html:7
+msgid "Enter verification code"
+msgstr "Введіть код підтвердження"
+
+#: .\templates\accounts\verify_admin.html:8
+msgid ""
+"A six-digit code was sent to the FIFAriends service mailbox. It expires in "
+"15 minutes."
+msgstr ""
+"На скриньку служби FIFAriends надійшов шестизначний код. Термін дії "
+"закінчується через 15 хвилин."
+
+#: .\templates\accounts\verify_admin.html:12
+msgid "Verify account"
+msgstr "Підтвердити обліковий запис"
+
+#: .\templates\accounts\verify_admin.html:16
+msgid "Send a fresh code"
+msgstr "Надішліть новий код"
+
+#: .\templates\base.html:39
+msgid "Open navigation menu"
+msgstr "Відкрити навігаційне меню"
+
+#: .\templates\base.html:44
+msgid "Mobile navigation"
+msgstr "Мобільна навігація"
+
+#: .\templates\base.html:45 .\templates\base.html:62
+msgid "Betting Rules"
+msgstr "Правила ставок"
+
+#: .\templates\base.html:46 .\templates\base.html:63
+#: .\tournament\templates\tournament\index.html:7
+msgid "Standings"
+msgstr "Турнірні таблиці"
+
+#: .\templates\base.html:47 .\templates\base.html:64
+#: .\tournament\templates\tournament\schedules.html:9
+msgid "Schedules"
+msgstr "Розклад"
+
+#: .\templates\base.html:48 .\templates\base.html:65
+msgid "Make Bet"
+msgstr "Зробити ставку"
+
+#: .\templates\base.html:49 .\templates\base.html:66
+#: .\tournament\templates\tournament\outcomes.html:7
+#: .\tournament\templates\tournament\pending_bids.html:8
+#: .\tournament\templates\tournament\played_bids.html:8
+msgid "Outcomes"
+msgstr "Результати ставок"
+
+#: .\templates\base.html:51 .\templates\base.html:68
+msgid "Admin"
+msgstr "Адміністрування"
+
+#: .\templates\base.html:61
+msgid "Main navigation"
+msgstr "Основна навігація"
+
+#: .\templates\base.html:74
+msgid "Open account menu"
+msgstr "Відкрити меню облікового запису"
+
+#: .\templates\base.html:82
+msgid "Language"
+msgstr "Мова"
+
+#: .\templates\base.html:98
+msgid "Log out"
+msgstr "Вийти"
+
+#: .\templates\base.html:116
+msgid "Private predictions for friends"
+msgstr "Приватні передбачення для друзів"
+
+#: .\templates\home.html:4
+msgid "Tip"
+msgstr "Порада"
+
+#: .\templates\home.html:5 .\templates\home.html:13
+msgid "Click on User Profile icon to select a language"
+msgstr "Натисніть значок профілю користувача, щоб вибрати мову"
+
+#: .\templates\home.html:6
+msgid "Select \"Betting Rules\" for answers on how the stuff works"
+msgstr "Оберіть «Правила ставок», щоб дізнатися, як усе працює"
+
+#: .\templates\home.html:7
+msgid "Tournament Groups and Teams can be viewed in \"Standings\""
+msgstr "Групи та команди турніру можна переглянути в «Турнірні таблиці»"
+
+#: .\templates\home.html:8
+msgid "Games calendar is in \"Schedules\""
+msgstr "Календар ігор знаходиться в «Розклад»"
+
+#: .\templates\home.html:9
+msgid "Select \"Make Bet\" to play"
+msgstr "Оберіть «Зробити ставку», щоб грати"
+
+#: .\templates\home.html:10
+msgid "\"Outcomes\" shows current status of bidders’ positions"
+msgstr "«Результати ставок» показує поточні позиції учасників"
+
+#: .\tournament\outcomes.py:95
+msgid "Number of bets"
+msgstr "Кількість ставок"
+
+#: .\tournament\outcomes.py:99
+msgid "Number of wins"
+msgstr "Кількість перемог"
+
+#: .\tournament\outcomes.py:103
+msgid "Number of second-prize wins"
+msgstr "Кількість виграшів другого місця"
+
+#: .\tournament\outcomes.py:109
+msgid "Points balance"
+msgstr "Баланс балів"
+
+#: .\tournament\services.py:30 .\tournament\services.py:41
+msgid "Round of 32"
+msgstr "1/16 фіналу"
+
+#: .\tournament\services.py:31 .\tournament\services.py:42
+msgid "Round of 16"
+msgstr "1/8 фіналу"
+
+#: .\tournament\services.py:32
+msgid "Quarter-finals"
+msgstr "Чвертьфінал"
+
+#: .\tournament\services.py:33
+msgid "Semi-finals"
+msgstr "Півфінал"
+
+#: .\tournament\services.py:34 .\tournament\services.py:45
+msgid "Play-off for third place"
+msgstr "Плей-оф за третє місце"
+
+#: .\tournament\services.py:35 .\tournament\services.py:46
+#: .\tournament\templates\tournament\pending_bids.html:51
+#: .\tournament\templates\tournament\pending_bids.html:80
+msgid "Final"
+msgstr "Фінал"
+
+#: .\tournament\services.py:43
+msgid "Quarter-final"
+msgstr "Чвертьфінал"
+
+#: .\tournament\services.py:44
+msgid "Semi-final"
+msgstr "Півфінал"
+
+#: .\tournament\services.py:305 .\tournament\services.py:387
+#: .\tournament\services.py:426
+#, python-format
+msgid "Group %(letter)s"
+msgstr "Група %(letter)s"
+
+#: .\tournament\services.py:429
+msgid "Stage to be confirmed"
+msgstr "Етап підлягає підтвердження"
+
+#: .\tournament\services.py:441 .\tournament\services.py:501
+msgid "To be confirmed"
+msgstr "Буде підтверджено"
+
+#: .\tournament\services.py:496
+msgid "Stadium to be confirmed"
+msgstr "Стадіон уточнюється"
+
+#: .\tournament\templates\tournament\groups.html:9
+msgid "Group standings"
+msgstr "Групове становище"
+
+#: .\tournament\templates\tournament\groups.html:11
+msgid "See Knockouts"
+msgstr "Переглянути плей-офф"
+
+#: .\tournament\templates\tournament\groups.html:15
+#: .\tournament\templates\tournament\knockouts.html:15
+#: .\tournament\templates\tournament\schedules.html:15
+msgid ""
+"Live tournament data is not available yet. Configure the API token or try "
+"again later."
+msgstr ""
+"Дані про живі турніри поки що недоступні. Налаштуйте маркер API або "
+"повторіть спробу пізніше."
+
+#: .\tournament\templates\tournament\groups.html:17
+#: .\tournament\templates\tournament\knockouts.html:17
+#: .\tournament\templates\tournament\pending_bids.html:16
+#: .\tournament\templates\tournament\played_bids.html:15
+#: .\tournament\templates\tournament\schedules.html:17
+msgid "Updated"
+msgstr "Оновлено"
+
+#: .\tournament\templates\tournament\groups.html:28
+msgid "Position"
+msgstr "Позиція"
+
+#: .\tournament\templates\tournament\groups.html:31
+msgid "Team"
+msgstr "Команда"
+
+#: .\tournament\templates\tournament\groups.html:32
+msgid "Team >>"
+msgstr "Команда >>"
+
+#: .\tournament\templates\tournament\groups.html:32
+msgid "Team <<"
+msgstr "Команда <<"
+
+#: .\tournament\templates\tournament\groups.html:35
+msgid "Games played"
+msgstr "Зіграні ігри"
+
+#: .\tournament\templates\tournament\groups.html:35
+msgid "P"
+msgstr "P"
+
+#: .\tournament\templates\tournament\groups.html:36
+msgid "Games won"
+msgstr "Ігри виграли"
+
+#: .\tournament\templates\tournament\groups.html:36
+msgid "W"
+msgstr "W"
+
+#: .\tournament\templates\tournament\groups.html:37
+msgid "Games drawn"
+msgstr "Ігри внічию"
+
+#: .\tournament\templates\tournament\groups.html:37
+msgid "D"
+msgstr "D"
+
+#: .\tournament\templates\tournament\groups.html:38
+msgid "Games lost"
+msgstr "Ігри програні"
+
+#: .\tournament\templates\tournament\groups.html:38
+msgid "L"
+msgstr "L"
+
+#: .\tournament\templates\tournament\groups.html:39
+#: .\tournament\templates\tournament\played_bids.html:51
+msgid "Points"
+msgstr "Очки"
+
+#: .\tournament\templates\tournament\groups.html:39
+msgid "Pts"
+msgstr "Pts"
+
+#: .\tournament\templates\tournament\groups.html:67
+msgid "Teams will appear when supplied by the competition data provider."
+msgstr "Команди з’являться, коли їх надасть постачальник даних про змагання."
+
+#: .\tournament\templates\tournament\index.html:8
+msgid "Choose a tournament stage to view the latest cached information."
+msgstr "Виберіть етап турніру, щоб переглянути останню кешовану інформацію."
+
+#: .\tournament\templates\tournament\index.html:13
+msgid "Groups"
+msgstr "Групи"
+
+#: .\tournament\templates\tournament\index.html:14
+msgid "Tables for Groups A to L"
+msgstr "Таблиці для груп від A до L"
+
+#: .\tournament\templates\tournament\index.html:20
+#: .\tournament\templates\tournament\knockouts.html:9
+msgid "Knockouts"
+msgstr "Плей-офф"
+
+#: .\tournament\templates\tournament\index.html:21
+msgid "Fixtures from the Round of 32 to the Final"
+msgstr "Матчі від 1/16 фіналу до фіналу"
+
+#: .\tournament\templates\tournament\knockouts.html:11
+msgid "See Groups"
+msgstr "Див. Групи"
+
+#: .\tournament\templates\tournament\knockouts.html:35
+msgid "Fixtures will appear when participants are determined."
+msgstr "Розклад з’явиться після визначення учасників."
+
+#: .\tournament\templates\tournament\open_biddings.html:9
+msgid "Open biddings"
+msgstr "Відкриті ставки"
+
+#: .\tournament\templates\tournament\open_biddings.html:45
+msgid "You made a bet"
+msgstr "Ви зробили ставку"
+
+#: .\tournament\templates\tournament\open_biddings.html:47
+msgid "You and 1 friend made bets"
+msgstr "Ви та 1 друг робили ставки"
+
+#: .\tournament\templates\tournament\open_biddings.html:49
+#, python-format
+msgid "You and %(counter)s friend made bets"
+msgid_plural "You and %(counter)s friends made bets"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\tournament\templates\tournament\open_biddings.html:52
+msgid "No bids yet for this match"
+msgstr "На цей матч ще немає ставок"
+
+#: .\tournament\templates\tournament\open_biddings.html:54
+msgid "1 friend made a bet"
+msgstr "1 друг зробив парі"
+
+#: .\tournament\templates\tournament\open_biddings.html:56
+#, python-format
+msgid "%(counter)s friend made a bet"
+msgid_plural "%(counter)s friends made bets"
+msgstr[0] ""
+msgstr[1] ""
+
+#: .\tournament\templates\tournament\open_biddings.html:68
+#: .\tournament\templates\tournament\pending_bids.html:25
+#: .\tournament\templates\tournament\schedules.html:27
+#: .\tournament\templates\tournament\schedules.html:78
+msgid "Kickoff"
+msgstr "Початок"
+
+#: .\tournament\templates\tournament\open_biddings.html:72
+msgid "Betting closes"
+msgstr "Ставки закрито"
+
+#: .\tournament\templates\tournament\open_biddings.html:78
+#: .\tournament\templates\tournament\open_biddings.html:102
+#: .\tournament\templates\tournament\open_biddings.html:129
+#: .\tournament\templates\tournament\open_biddings.html:132
+msgid ""
+"Placing or altering the bet is no longer possible as the deadline has "
+"passed."
+msgstr ""
+"Зробити чи змінити ставку більше неможливо, оскільки кінцевий термін минув."
+
+#: .\tournament\templates\tournament\open_biddings.html:130
+msgid "Update bet"
+msgstr "Оновити ставку"
+
+#: .\tournament\templates\tournament\open_biddings.html:130
+msgid "Place bet"
+msgstr "Зробіть ставку"
+
+#: .\tournament\templates\tournament\open_biddings.html:133
+msgid "Cancel bet"
+msgstr "Скасувати ставку"
+
+#: .\tournament\templates\tournament\open_biddings.html:143
+msgid ""
+"No bids can be placed at the moment as no match starts within the next 144 "
+"hours. Please come back here later. The nearest match is"
+msgstr ""
+"Наразі не можна робити ставки, оскільки протягом наступних 144 годин жоден "
+"матч не розпочнеться. Будь ласка, поверніться сюди пізніше. Найближчий матч"
+
+#: .\tournament\templates\tournament\open_biddings.html:143
+msgid "on"
+msgstr "на"
+
+#: .\tournament\templates\tournament\open_biddings.html:143
+msgid "at"
+msgstr "в"
+
+#: .\tournament\templates\tournament\open_biddings.html:143
+msgid "and you can"
+msgstr "і ти можеш"
+
+#: .\tournament\templates\tournament\open_biddings.html:143
+msgid "bet from"
+msgstr "ставка від"
+
+#: .\tournament\templates\tournament\open_biddings.html:145
+msgid ""
+"No bids can be placed at the moment. There are no future matches in the "
+"current schedule."
+msgstr ""
+"На даний момент не можна робити ставки. У поточному розкладі немає майбутніх"
+" матчів."
+
+#: .\tournament\templates\tournament\open_biddings.html:153
+msgid "Confirm action"
+msgstr "Підтвердити дію"
+
+#: .\tournament\templates\tournament\open_biddings.html:154
+msgid "Are you sure you want to continue?"
+msgstr "Ви впевнені, що бажаєте продовжити?"
+
+#: .\tournament\templates\tournament\open_biddings.html:156
+msgid "No, cancel"
+msgstr "Ні, скасувати"
+
+#: .\tournament\templates\tournament\open_biddings.html:157
+msgid "Yes, proceed"
+msgstr "Так, продовжуйте"
+
+#: .\tournament\templates\tournament\open_biddings.html:164
+msgid "Use whole numbers from 0 to 9 for both teams."
+msgstr "Використовуйте цілі числа від 0 до 9 для обох команд."
+
+#: .\tournament\templates\tournament\open_biddings.html:165
+msgid ""
+"This action is no longer possible because the betting deadline has passed."
+msgstr "Ця дія більше неможлива, оскільки минув кінцевий термін для ставок."
+
+#: .\tournament\templates\tournament\open_biddings.html:166
+msgid "Are you sure you want to cancel this bet?"
+msgstr "Ви впевнені, що хочете скасувати цю ставку?"
+
+#: .\tournament\templates\tournament\open_biddings.html:167
+msgid "Are you sure you want to update this bet?"
+msgstr "Ви впевнені, що бажаєте оновити цю ставку?"
+
+#: .\tournament\templates\tournament\open_biddings.html:168
+msgid "Are you sure you want to place this bet?"
+msgstr "Ви впевнені, що хочете зробити цю ставку?"
+
+#: .\tournament\templates\tournament\outcomes.html:8
+msgid "Review bets awaiting results or see points from settled matches."
+msgstr ""
+"Переглядайте ставки в очікуванні результатів або дивіться очки в "
+"розрахованих матчах."
+
+#: .\tournament\templates\tournament\outcomes.html:13
+#: .\tournament\templates\tournament\pending_bids.html:9
+msgid "Pending bids"
+msgstr "Ставки в очікуванні"
+
+#: .\tournament\templates\tournament\outcomes.html:14
+msgid "Your predictions for matches without a final outcome"
+msgstr "Ваші прогнози на матчі без остаточного результату"
+
+#: .\tournament\templates\tournament\outcomes.html:20
+#: .\tournament\templates\tournament\played_bids.html:9
+msgid "Played bids"
+msgstr "Зіграні ставки"
+
+#: .\tournament\templates\tournament\outcomes.html:21
+msgid "Points distributions and balances for settled matches"
+msgstr "Розподіл очок і баланси для розрахованих матчів"
+
+#: .\tournament\templates\tournament\pending_bids.html:10
+msgid "Kickoff times and deadlines are shown in CET/Zurich time."
+msgstr "Початковий час і кінцеві терміни відображаються в CET/Zurich."
+
+#: .\tournament\templates\tournament\pending_bids.html:12
+msgid "See Played Bids"
+msgstr "Перегляньте зіграні ставки"
+
+#: .\tournament\templates\tournament\pending_bids.html:26
+msgid "Team 1 prediction"
+msgstr "Прогноз на команду 1"
+
+#: .\tournament\templates\tournament\pending_bids.html:27
+msgid "Team 2 prediction"
+msgstr "Прогноз на 2 команду"
+
+#: .\tournament\templates\tournament\pending_bids.html:28
+#: .\tournament\templates\tournament\pending_bids.html:79
+msgid "Jackpot"
+msgstr "Джекпот"
+
+#: .\tournament\templates\tournament\pending_bids.html:29
+#: .\tournament\templates\tournament\pending_bids.html:80
+msgid "Status"
+msgstr "Статус"
+
+#: .\tournament\templates\tournament\pending_bids.html:51
+#: .\tournament\templates\tournament\pending_bids.html:80
+msgid "Editable until"
+msgstr "Можна редагувати до"
+
+#: .\tournament\templates\tournament\pending_bids.html:79
+msgid "points"
+msgstr "балів"
+
+#: .\tournament\templates\tournament\pending_bids.html:86
+msgid "You have no pending bids."
+msgstr "У вас немає заявок, що очікують на розгляд."
+
+#: .\tournament\templates\tournament\played_bids.html:11
+msgid "See Pending Bids"
+msgstr "Перегляньте ставки, що очікують на розгляд"
+
+#: .\tournament\templates\tournament\played_bids.html:21
+msgid "Summary"
+msgstr "Резюме"
+
+#: .\tournament\templates\tournament\played_bids.html:28
+msgid "Description"
+msgstr "опис"
+
+#: .\tournament\templates\tournament\played_bids.html:47
+#: .\tournament\templates\tournament\played_bids.html:171
+msgid "Player"
+msgstr "гравець"
+
+#: .\tournament\templates\tournament\played_bids.html:48
+msgid "Bets"
+msgstr "Ставки"
+
+#: .\tournament\templates\tournament\played_bids.html:49
+msgid "Wins"
+msgstr "Перемоги"
+
+#: .\tournament\templates\tournament\played_bids.html:50
+msgid "Semi-wins"
+msgstr "Другі призи"
+
+#: .\tournament\templates\tournament\played_bids.html:68
+msgid "No users have a settled bid yet."
+msgstr "Жоден користувач ще не встановив ставку."
+
+#: .\tournament\templates\tournament\played_bids.html:74
+msgid "Detailed"
+msgstr "Детальний"
+
+#: .\tournament\templates\tournament\played_bids.html:76
+msgid "Bids"
+msgstr "Ставки"
+
+#: .\tournament\templates\tournament\played_bids.html:82
+#: .\tournament\templates\tournament\played_bids.html:133
+msgid "Matches"
+msgstr "Сірники"
+
+#: .\tournament\templates\tournament\played_bids.html:107
+#: .\tournament\templates\tournament\played_bids.html:172
+msgid "Bet"
+msgstr "Ставка"
+
+#: .\tournament\templates\tournament\played_bids.html:111
+#: .\tournament\templates\tournament\played_bids.html:173
+msgid "Bet price"
+msgstr "Ціна ставки"
+
+#: .\tournament\templates\tournament\played_bids.html:115
+msgid "Clean win points"
+msgstr "Чисті виграшні бали"
+
+#: .\tournament\templates\tournament\played_bids.html:119
+msgid "Second prize points"
+msgstr "Другі призові бали"
+
+#: .\tournament\templates\tournament\played_bids.html:123
+msgid "Returned points"
+msgstr "Повернені бали"
+
+#: .\tournament\templates\tournament\played_bids.html:134
+msgid "Your points"
+msgstr "Ваші бали"
+
+#: .\tournament\templates\tournament\played_bids.html:152
+msgid "Close"
+msgstr "Закрити"
+
+#: .\tournament\templates\tournament\played_bids.html:174
+msgid "Clean win"
+msgstr "Чиста перемога"
+
+#: .\tournament\templates\tournament\played_bids.html:175
+msgid "Semi-win"
+msgstr "Другий приз"
+
+#: .\tournament\templates\tournament\played_bids.html:176
+msgid "Returned"
+msgstr "Повернувся"
+
+#: .\tournament\templates\tournament\played_bids.html:201
+msgid "No bids have been settled yet."
+msgstr "Пропозиції ще не прийняті."
+
+#: .\tournament\templates\tournament\rules.html:9
+msgid "FIFAriends Rules Explained"
+msgstr "Пояснення правил FIFAriends"
+
+#: .\tournament\templates\tournament\rules.html:15
+msgid "Do I have a duty to place bets?"
+msgstr "Чи маю я обов'язок робити ставки?"
+
+#: .\tournament\templates\tournament\rules.html:17
+msgid ""
+"No. Participation is completely voluntary. You may place bets on any matches"
+" you wish, or not place any bets at all."
+msgstr ""
+"Ні. Участь абсолютно добровільна. Ви можете робити ставки на будь-які матчі,"
+" які забажаєте, або не робити ставок взагалі."
+
+#: .\tournament\templates\tournament\rules.html:22
+msgid "How much is one bet?"
+msgstr "Скільки коштує одна ставка?"
+
+#: .\tournament\templates\tournament\rules.html:24
+msgid ""
+"Every bet costs 100 points, which are equivalent to CHF 1. All bets have the"
+" same value. You cannot bet more or less than 100 points on a match."
+msgstr ""
+"Кожна ставка коштує 100 балів, що еквівалентно CHF 1. Усі ставки мають "
+"однакову вартість. Не можна поставити на матч більше або менше 100 балів."
+
+#: .\tournament\templates\tournament\rules.html:29
+msgid "How do I place a bet?"
+msgstr "Як зробити ставку?"
+
+#: .\tournament\templates\tournament\rules.html:31
+msgid "To place a bet, you must predict the exact final score of a match."
+msgstr ""
+"Щоб зробити ставку, необхідно передбачити точний підсумковий рахунок матчу."
+
+#: .\tournament\templates\tournament\rules.html:32
+msgid "Examples:"
+msgstr "приклади:"
+
+#: .\tournament\templates\tournament\rules.html:38
+msgid "You must enter both teams' scores."
+msgstr "Ви повинні ввести результати обох команд."
+
+#: .\tournament\templates\tournament\rules.html:43
+msgid "Can I bet only on which team will win?"
+msgstr "Чи можна робити ставки тільки на те, яка команда переможе?"
+
+#: .\tournament\templates\tournament\rules.html:45
+msgid "No. You must predict the"
+msgstr "Ні. Ви повинні передбачити"
+
+#: .\tournament\templates\tournament\rules.html:45
+msgid "exact score"
+msgstr "точний рахунок гри"
+
+#: .\tournament\templates\tournament\rules.html:45
+msgid "Bets that only predict the winner or a draw are not accepted."
+msgstr "Ставки, які передбачають лише переможця або нічию, не приймаються."
+
+#: .\tournament\templates\tournament\rules.html:50
+msgid "Until when can I place a bet?"
+msgstr "До якого часу я можу робити ставки?"
+
+#: .\tournament\templates\tournament\rules.html:52
+msgid ""
+"You may place or modify a bet up to 30 minutes before the scheduled kick-off"
+" time. After that, betting for that match is closed."
+msgstr ""
+"Ви можете зробити або змінити ставку не пізніше ніж за 30 хвилин до "
+"запланованого початку матчу. Після цього ставки на цей матч закриті."
+
+#: .\tournament\templates\tournament\rules.html:57
+msgid "Can I change or cancel my bet?"
+msgstr "Чи можу я змінити або скасувати свою ставку?"
+
+#: .\tournament\templates\tournament\rules.html:59
+msgid ""
+"Yes. You may modify or withdraw your bet at any time before the betting "
+"deadline, which is 30 minutes before kick-off. Once the deadline has passed,"
+" no changes or cancellations are possible."
+msgstr ""
+"Так, Ви можете змінити або скасувати свою ставку будь-коли до кінцевого "
+"терміну, тобто не пізніше ніж за 30 хвилин до початку матчу. Після "
+"завершення цього терміну зміни або скасування неможливі."
+
+#: .\tournament\templates\tournament\rules.html:64
+msgid "What result is used to determine the winners?"
+msgstr "За яким результатом визначаються переможці?"
+
+#: .\tournament\templates\tournament\rules.html:66
+msgid "The official final result of the match is used."
+msgstr "Використовується офіційний підсумковий результат матчу."
+
+#: .\tournament\templates\tournament\rules.html:67
+msgid ""
+"For knockout matches that go to extra time and/or a penalty shootout, the "
+"result after the penalty shootout is considered the final result for betting"
+" purposes."
+msgstr ""
+"Для матчів на вибування, які закінчуються додатковим часом і/або серією "
+"пенальті, результат після серії пенальті вважається остаточним результатом "
+"для цілей ставок."
+
+#: .\tournament\templates\tournament\rules.html:68
+msgid ""
+"Example: if a match ends 1:1 after extra time and Team A wins the penalty "
+"shootout 5:4, the final result for this game is considered to be Team A 6 : "
+"5 Team B."
+msgstr ""
+"Приклад: якщо матч закінчується з рахунком 1:1 після додаткового часу, а "
+"Team A виграє в серії пенальті 5:4, остаточний результат у цій грі "
+"вважається Team A 6 : 5 Team B."
+
+#: .\tournament\templates\tournament\rules.html:73
+msgid "What happens if a match is cancelled or not played?"
+msgstr "Що станеться, якщо матч скасовано або не зіграно?"
+
+#: .\tournament\templates\tournament\rules.html:75
+msgid ""
+"If a match does not take place for any reason, including cancellation, "
+"disqualification, abandonment, force majeure, or any other reason, all bets "
+"for that match are cancelled. Each participant receives their original 100 "
+"points back."
+msgstr ""
+"Якщо матч не відбувся з будь-якої причини, включаючи скасування, "
+"дискваліфікацію, припинення, форс-мажор або будь-яку іншу причину, усі "
+"ставки на цей матч скасовуються. Кожен учасник отримує свої початкові 100 "
+"балів назад."
+
+#: .\tournament\templates\tournament\rules.html:80
+msgid "How is the winner determined?"
+msgstr "Як визначається переможець?"
+
+#: .\tournament\templates\tournament\rules.html:82
+msgid "The winner is the player who correctly predicts the exact final score."
+msgstr ""
+"Переможцем вважається гравець, який правильно передбачить точний підсумковий"
+" рахунок."
+
+#: .\tournament\templates\tournament\rules.html:83
+msgid "Example:"
+msgstr "приклад:"
+
+#: .\tournament\templates\tournament\rules.html:85
+msgid "Actual result:"
+msgstr "Фактичний результат:"
+
+#: .\tournament\templates\tournament\rules.html:86
+msgid "Winning prediction:"
+msgstr "Переможний прогноз:"
+
+#: .\tournament\templates\tournament\rules.html:88
+msgid "Any player with this exact prediction wins."
+msgstr "Перемагає будь-який гравець із таким точним прогнозом."
+
+#: .\tournament\templates\tournament\rules.html:93
+msgid "What happens if several players predict the exact score?"
+msgstr "Що станеться, якщо кілька гравців вкажуть точний рахунок?"
+
+#: .\tournament\templates\tournament\rules.html:95
+msgid ""
+"The entire pot is divided equally among all players who correctly predicted "
+"the exact score."
+msgstr ""
+"Весь банк ділиться порівну між усіма гравцями, які правильно передбачили "
+"точний рахунок."
+
+#: .\tournament\templates\tournament\rules.html:96
+msgid ""
+"Example: if the pot is 1,000 points and 2 players predicted the exact score,"
+" each winner receives 500 points."
+msgstr ""
+"Приклад: якщо банк становить 1000 очок і 2 гравці передбачили точний "
+"рахунок, кожен переможець отримує 500 очок."
+
+#: .\tournament\templates\tournament\rules.html:101
+msgid "What happens if nobody predicts the exact score?"
+msgstr "Що станеться, якщо ніхто не передбачить точний рахунок?"
+
+#: .\tournament\templates\tournament\rules.html:103
+msgid ""
+"If nobody predicts the exact score, a second-level prize may be awarded."
+msgstr ""
+"Якщо ніхто не передбачить точну оцінку, може бути присуджено приз другого "
+"рівня."
+
+#: .\tournament\templates\tournament\rules.html:104
+msgid "A player qualifies as a second-level winner if:"
+msgstr "Гравець кваліфікується як переможець другого рівня, якщо:"
+
+#: .\tournament\templates\tournament\rules.html:106
+msgid "They correctly predicted the winning team; and"
+msgstr "Вони правильно передбачили команду-переможця; і"
+
+#: .\tournament\templates\tournament\rules.html:107
+msgid ""
+"They correctly predicted the number of goals scored by the winning team."
+msgstr ""
+"Вони правильно передбачили кількість голів, забитих командою-переможцем."
+
+#: .\tournament\templates\tournament\rules.html:109
+msgid ""
+"Example: if the actual result is Team A 4 : 3 Team B, predictions such as "
+"Team A 4 : 0 Team B, Team A 4 : 1 Team B, and Team A 4 : 2 Team B qualify."
+msgstr ""
+"Приклад: якщо фактичний результат дорівнює Team A 4 : 3 Team B, такі "
+"передбачення, як Team A 4 : 0 Team B, Team A 4 : 1 Team B і Team A 4 : 2 "
+"Team B, кваліфікуються."
+
+#: .\tournament\templates\tournament\rules.html:114
+msgid "What do second-level winners receive?"
+msgstr "Що отримують переможці другого рівня?"
+
+#: .\tournament\templates\tournament\rules.html:116
+#, python-format
+msgid ""
+"If there is at least one second-level winner, 50%% of the pot is shared "
+"equally among all second-level winners. The remaining 50%% is shared equally"
+" among everyone who placed a bet on that match."
+msgstr ""
+"Якщо є хоча б один переможець другого рівня, 50%% банку розподіляється "
+"порівну між усіма переможцями другого рівня. Решта 50%% розподіляються "
+"порівну між усіма, хто зробив ставку на цей матч."
+
+#: .\tournament\templates\tournament\rules.html:117
+msgid ""
+"Example: if 10 players placed bets, the pot is 1,000 points, and 2 players "
+"qualify as second-level winners, each second-level winner receives 300 "
+"points in total: 250 points from the second-level prize plus 50 points from "
+"the participant share. Every other participant receives 50 points."
+msgstr ""
+"Приклад: якщо 10 гравців зробили ставки, банк становить 1 000 балів, а 2 "
+"гравці стали переможцями другого рівня, кожен із них отримує загалом 300 "
+"балів: 250 балів із призу другого рівня та 50 повернених балів. Кожному з "
+"інших учасників повертається по 50 балів."
+
+#: .\tournament\templates\tournament\rules.html:122
+msgid "What if some second-level predictions are closer than others?"
+msgstr "Що робити, якщо деякі прогнози другого рівня ближчі, ніж інші?"
+
+#: .\tournament\templates\tournament\rules.html:124
+msgid ""
+"It does not matter. All qualifying second-level winners are treated equally."
+msgstr "Це не має значення. Усі переможці другого рівня мають однакові права."
+
+#: .\tournament\templates\tournament\rules.html:125
+msgid ""
+"Example: if the actual result is Team A 4 : 3 Team B, both Team A 4 : 0 Team"
+" B and Team A 4 : 2 Team B qualify and receive the same share of the second-"
+"level prize."
+msgstr ""
+"Приклад: якщо фактичний результат Team A 4 : 3 Team B, обидва Team A 4 : 0 "
+"Team B і Team A 4 : 2 Team B кваліфікуються й отримують однакову частку "
+"призу другого рівня."
+
+#: .\tournament\templates\tournament\rules.html:130
+msgid ""
+"What happens if nobody qualifies as an exact winner or a second-level "
+"winner?"
+msgstr ""
+"Що станеться, якщо ніхто не стане точним переможцем або переможцем другого "
+"рівня?"
+
+#: .\tournament\templates\tournament\rules.html:132
+msgid ""
+"The match is considered a draw for betting purposes. All participants "
+"receive their original 100-point stake back. No winner is declared."
+msgstr ""
+"Для цілей ставок матч вважається нічиєю. Усі учасники отримують свою "
+"початкову ставку в 100 балів. Переможець не оголошується."
+
+#: .\tournament\templates\tournament\rules.html:137
+msgid "Do I need to settle bets in cash after every match?"
+msgstr "Чи потрібно розраховувати ставки готівкою після кожного матчу?"
+
+#: .\tournament\templates\tournament\rules.html:139
+msgid ""
+"No. The app keeps track of each player's points automatically throughout the"
+" tournament. There is no need to exchange money after every match or "
+"maintain separate records."
+msgstr ""
+"Ні. Додаток автоматично відстежує бали кожного гравця протягом усього "
+"турніру. Немає необхідності обмінювати гроші після кожного матчу або вести "
+"окремий облік."
+
+#: .\tournament\templates\tournament\rules.html:140
+msgid ""
+"At the end of the tournament, the final standings will show how many points "
+"each player has won or lost overall."
+msgstr ""
+"Наприкінці турніру підсумкова турнірна таблиця покаже, скільки очок виграв "
+"або програв кожен гравець."
+
+#: .\tournament\templates\tournament\rules.html:141
+msgid ""
+"The idea is to make following the World Cup more fun, not to create "
+"paperwork or turn every match into a financial transaction. Many groups may "
+"choose not to settle points for money at all. Instead, final standings can "
+"be used for friendly bragging rights, deciding who buys the beers at the "
+"post-final party, who pays for the pizza, or any other arrangement the group"
+" agrees on."
+msgstr ""
+"Ідея полягає в тому, щоб зробити спостереження за Чемпіонатом світу "
+"веселішим, а не створювати документи чи перетворювати кожен матч на "
+"фінансову операцію. Багато груп можуть взагалі не розраховуватися за гроші. "
+"Натомість підсумкову таблицю можна використати для дружніх хвастощів, "
+"вирішуючи, хто купує пиво на вечірці після фіналу, хто платить за піцу чи "
+"будь-яку іншу домовленість, про яку домовиться група."
+
+#: .\tournament\templates\tournament\rules.html:142
+msgid ""
+"In short: enjoy the football, make your predictions, and let the app keep "
+"score."
+msgstr ""
+"Коротше кажучи: насолоджуйтесь футболом, робіть прогнози та дозвольте "
+"програмі вести рахунок."
+
+#: .\tournament\templates\tournament\rules.html:147
+msgid "Can the betting rules be changed after betting has closed?"
+msgstr "Чи можна змінити правила ставок після закриття ставок?"
+
+#: .\tournament\templates\tournament\rules.html:149
+msgid ""
+"No. Once betting closes for a match, all submitted predictions and the "
+"applicable rules for that match are final."
+msgstr ""
+"Ні. Після завершення ставок на матч усі надіслані прогнози та відповідні "
+"правила для цього матчу є остаточними."
+
+#: .\tournament\templates\tournament\rules.html:154
+msgid "Final note"
+msgstr "Заключна нота"
+
+#: .\tournament\templates\tournament\rules.html:156
+msgid "This game is intended solely for private use among friends."
+msgstr "Ця гра призначена виключно для приватного використання серед друзів."
+
+#: .\tournament\templates\tournament\rules.html:157
+msgid ""
+"Participants are expected to play fairly, respect fellow users, and honor "
+"any commitments they voluntarily make. The purpose of the game is to make "
+"following the FIFA World Cup 2026 more enjoyable and engaging for a private "
+"group of friends."
+msgstr ""
+"Очікується, що учасники будуть грати чесно, поважати інших користувачів і "
+"виконувати будь-які добровільно взяті на себе зобов’язання. Мета гри — "
+"зробити стеження за FIFA World Cup 2026 більш приємним і цікавим для "
+"приватної групи друзів."
+
+#: .\tournament\templates\tournament\schedules.html:10
+msgid "Kickoff times are shown in Zurich time."
+msgstr "Час початку матчу вказується за цюріхським часом."
+
+#: .\tournament\templates\tournament\schedules.html:26
+#: .\tournament\templates\tournament\schedules.html:77
+msgid "Stage"
+msgstr "етап"
+
+#: .\tournament\templates\tournament\schedules.html:28
+msgid "Host & stadium"
+msgstr "Господар і стадіон"
+
+#: .\tournament\templates\tournament\schedules.html:29
+msgid "Match"
+msgstr "Матч"
+
+#: .\tournament\templates\tournament\schedules.html:79
+msgid "Venue"
+msgstr "Місце проведення"
+
+#: .\tournament\templates\tournament\schedules.html:105
+msgid "Fixtures will appear when supplied by the competition data provider."
+msgstr ""
+"Розкладки відображатимуться, якщо їх надасть постачальник даних про "
+"змагання."
+
+#: .\tournament\views.py:260
+msgid "This match is no longer available for betting."
+msgstr "Цей матч більше не доступний для ставок."
+
+#: .\tournament\views.py:268 .\tournament\views.py:283
+msgid ""
+"This bet can no longer be placed, altered, or cancelled because the betting "
+"deadline has passed."
+msgstr ""
+"Цю ставку більше не можна зробити, змінити чи скасувати, оскільки минув "
+"кінцевий термін для ставок."
+
+#: .\tournament\views.py:292
+msgid "Your bet has been cancelled."
+msgstr "Вашу ставку скасовано."
+
+#: .\tournament\views.py:294
+msgid "No existing bet was found to cancel."
+msgstr "Не знайдено існуючої ставки для скасування."
+
+#: .\tournament\views.py:298
+msgid "Unknown betting action."
+msgstr "Невідома дія ставок."
+
+#: .\tournament\views.py:308
+msgid "Enter a complete score using whole numbers from 0 to 9."
+msgstr "Введіть повний бал, використовуючи цілі числа від 0 до 9."
+
+#: .\tournament\views.py:317
+msgid "Your bet has been updated."
+msgstr "Вашу ставку оновлено."
+
+#: .\tournament\views.py:319
+msgid "Your bet has been placed."
+msgstr "Ваша ставка зроблена."
+
+#~ msgid "Tip 1 / 6"
+#~ msgstr "Порада 1 / 6"

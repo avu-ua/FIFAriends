@@ -1,18 +1,19 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% block title %}Verify administrator · FIFAriends{% endblock %}
 {% block content %}
 <section class="auth-card">
-  <div class="eyebrow">Administrator setup</div>
-  <h1>Enter verification code</h1>
-  <p class="intro">A six-digit code was sent to the FIFAriends service mailbox. It expires in 15 minutes.</p>
+  <div class="eyebrow">{% translate "Administrator setup" %}</div>
+  <h1>{% translate "Enter verification code" %}</h1>
+  <p class="intro">{% translate "A six-digit code was sent to the FIFAriends service mailbox. It expires in 15 minutes." %}</p>
   <form method="post">
     {% csrf_token %}
     {% include "accounts/form_fields.html" %}
-    <button class="btn btn-primary" type="submit">Verify account</button>
+    <button class="btn btn-primary" type="submit">{% translate "Verify account" %}</button>
   </form>
   <form method="post" action="{% url 'accounts:resend-admin-code' %}" class="secondary-form">
     {% csrf_token %}
-    <button class="link-button" type="submit">Send a fresh code</button>
+    <button class="link-button" type="submit">{% translate "Send a fresh code" %}</button>
   </form>
 </section>
 {% endblock %}

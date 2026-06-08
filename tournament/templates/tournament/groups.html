@@ -1,19 +1,20 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% block title %}Group standings · FIFAriends{% endblock %}
 {% block content %}
 <section class="standings-page">
   <header class="standings-heading">
     <div>
       <div class="eyebrow">FIFA World Cup 2026</div>
-      <h1>Group standings</h1>
+      <h1>{% translate "Group standings" %}</h1>
     </div>
-    <a class="btn btn-secondary" href="{% url 'tournament:knockouts' %}">See Knockouts</a>
+    <a class="btn btn-secondary" href="{% url 'tournament:knockouts' %}">{% translate "See Knockouts" %}</a>
   </header>
 
   {% if snapshot.last_error and not snapshot.fetched_at %}
-    <div class="data-notice">Live tournament data is not available yet. Configure the API token or try again later.</div>
+    <div class="data-notice">{% translate "Live tournament data is not available yet. Configure the API token or try again later." %}</div>
   {% elif snapshot.fetched_at %}
-    <p class="data-updated">Updated {{ snapshot.fetched_at|date:"j M Y, H:i T" }}</p>
+    <p class="data-updated">{% translate "Updated" %} {{ snapshot.fetched_at|date:"j M Y, H:i T" }}</p>
   {% endif %}
 
   <div class="group-grid">
@@ -24,18 +25,18 @@
           <table class="standings-table compact-team-table">
             <thead>
               <tr>
-                <th scope="col"><span class="sr-only">Position</span>#</th>
+                <th scope="col"><span class="sr-only">{% translate "Position" %}</span>#</th>
                 <th scope="col">
                   <button class="team-column-toggle" type="button" aria-expanded="false">
-                    <span class="team-toggle-wide">Team</span>
-                    <span class="team-toggle-label">Team &gt;&gt;</span>
+                    <span class="team-toggle-wide">{% translate "Team" %}</span>
+                    <span class="team-toggle-label" data-short="{% translate 'Team >>' %}" data-wide="{% translate 'Team <<' %}">{% translate "Team >>" %}</span>
                   </button>
                 </th>
-                <th scope="col"><abbr title="Games played">P</abbr></th>
-                <th scope="col"><abbr title="Games won">W</abbr></th>
-                <th scope="col"><abbr title="Games drawn">D</abbr></th>
-                <th scope="col"><abbr title="Games lost">L</abbr></th>
-                <th scope="col"><abbr title="Points">Pts</abbr></th>
+                <th scope="col"><abbr title="{% translate 'Games played' %}">{% translate "P" %}</abbr></th>
+                <th scope="col"><abbr title="{% translate 'Games won' %}">{% translate "W" %}</abbr></th>
+                <th scope="col"><abbr title="{% translate 'Games drawn' %}">{% translate "D" %}</abbr></th>
+                <th scope="col"><abbr title="{% translate 'Games lost' %}">{% translate "L" %}</abbr></th>
+                <th scope="col"><abbr title="{% translate 'Points' %}">{% translate "Pts" %}</abbr></th>
               </tr>
             </thead>
             <tbody>
@@ -63,7 +64,7 @@
                 </tr>
               {% empty %}
                 <tr>
-                  <td class="empty-table" colspan="7">Teams will appear when supplied by the competition data provider.</td>
+                  <td class="empty-table" colspan="7">{% translate "Teams will appear when supplied by the competition data provider." %}</td>
                 </tr>
               {% endfor %}
             </tbody>

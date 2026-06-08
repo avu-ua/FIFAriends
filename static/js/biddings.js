@@ -1,6 +1,7 @@
 (() => {
   const dialog = document.querySelector("[data-bet-dialog]");
   const dialogMessage = dialog?.querySelector("[data-dialog-message]");
+  const translations = document.querySelector("[data-bet-translations]")?.dataset;
   let pendingForm;
   let pendingAction;
 
@@ -37,7 +38,7 @@
         (home.value !== "" && !homeValid) ||
         (away.value !== "" && !awayValid);
       error.textContent = hasInvalidValue
-        ? "Use whole numbers from 0 to 9 for both teams."
+        ? translations.invalidScore
         : "";
     };
 
@@ -65,17 +66,17 @@
           confirmButton.disabled = true;
           cancelButton.disabled = true;
           error.textContent =
-            "This action is no longer possible because the betting deadline has passed.";
+            translations.deadlinePassed;
           return;
         }
         pendingForm = form;
         pendingAction = button.dataset.betAction;
         dialogMessage.textContent =
           pendingAction === "cancel"
-            ? "Are you sure you want to cancel this bet?"
+            ? translations.confirmCancel
             : hasBet
-              ? "Are you sure you want to update this bet?"
-              : "Are you sure you want to place this bet?";
+              ? translations.confirmUpdate
+              : translations.confirmPlace;
         if (typeof dialog.showModal === "function") {
           dialog.returnValue = "";
           dialog.showModal();

@@ -8,6 +8,8 @@ from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils import translation
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_http_methods, require_POST
 
 from tournament.exports import detailed_workbook, summary_workbook, workbook_bytes
@@ -25,7 +27,20 @@ def terms(request):
             request.session["terms_accepted"] = True
             return redirect("accounts:signup")
         return redirect("accounts:login")
-    return render(request, "accounts/terms.html")
+
+    requested_language = request.GET.get("lang")
+    if requested_language in User.Language.values:
+        request.session["terms_language"] = requested_language
+    language = request.session.get("terms_language", User.Language.ENGLISH)
+    if language not in User.Language.values:
+        language = User.Language.ENGLISH
+
+    with translation.override(language):
+        return render(
+            request,
+            "accounts/terms.html",
+            {"terms_language": language},
+        )
 
 
 def signup(request):
@@ -38,7 +53,7 @@ def signup(request):
         with transaction.atomic():
             wants_admin = form.cleaned_data["account_type"] == "admin" and allow_admin
             if wants_admin and User.objects.select_for_update().filter(is_admin=True).exists():
-                form.add_error(None, "An administrator has already been registered.")
+                form.add_error(None, _("An administrator has already been registered."))
             else:
                 user = User.objects.create_user(
                     email=form.cleaned_data["email"],
@@ -78,7 +93,7 @@ def verify_admin(request):
     if request.method == "POST" and form.is_valid():
         with transaction.atomic():
             if User.objects.select_for_update().filter(is_admin=True).exclude(pk=user.pk).exists():
-                messages.error(request, "An administrator has already been registered.")
+                messages.error(request, _("An administrator has already been registered."))
                 return redirect("accounts:signup")
             if code_record.is_valid(form.cleaned_data["code"]):
                 code_record.consume()
@@ -88,9 +103,9 @@ def verify_admin(request):
                 user.save(update_fields=["is_active", "is_admin", "is_staff"])
                 request.session.pop("pending_registration_id", None)
                 login(request, user, backend="accounts.backends.EmailBackend")
-                messages.success(request, "Administrator account created.")
+                messages.success(request, _("Administrator account created."))
                 return redirect("home")
-            form.add_error("code", "The code is incorrect or has expired.")
+            form.add_error("code", _("The code is incorrect or has expired."))
     return render(request, "accounts/verify_admin.html", {"form": form})
 
 
@@ -99,7 +114,10 @@ def resend_admin_code(request):
     user_id = request.session.get("pending_registration_id")
     user = get_object_or_404(User, pk=user_id, is_active=False)
     issue_registration_code(user, RegistrationCode.Purpose.ADMIN)
-    messages.success(request, "A fresh code has been sent. The previous code is no longer valid.")
+    messages.success(
+        request,
+        _("A fresh code has been sent. The previous code is no longer valid."),
+    )
     return redirect("accounts:verify-admin")
 
 
@@ -124,6 +142,23 @@ def login_view(request):
 def logout_view(request):
     logout(request)
     return redirect("accounts:login")
+
+
+@login_required
+@require_POST
+def set_language(request):
+    language = request.POST.get("language")
+    if language in User.Language.values:
+        request.user.language = language
+        request.user.save(update_fields=["language"])
+    next_url = request.POST.get("next")
+    if next_url and url_has_allowed_host_and_scheme(
+        next_url,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure(),
+    ):
+        return redirect(next_url)
+    return redirect("home")
 
 
 def forgot_password(request):
@@ -196,9 +231,12 @@ def approve_user(request):
                 matched.consume()
                 matched.user.is_active = True
                 matched.user.save(update_fields=["is_active"])
-            messages.success(request, "A new user has been allowed to use the app.")
+            messages.success(request, _("A new user has been allowed to use the app."))
             return redirect("accounts:approve-user")
-        messages.error(request, "Incorrect code has been entered. No new user has been admitted.")
+        messages.error(
+            request,
+            _("Incorrect code has been entered. No new user has been admitted."),
+        )
     return render(request, "accounts/approve_user.html", {"form": form})
 
 
@@ -214,7 +252,7 @@ def change_password(request):
         request.user.set_password(form.cleaned_data["new_password1"])
         request.user.save(update_fields=["password"])
         update_session_auth_hash(request, request.user)
-        messages.success(request, "Your password has been changed.")
+        messages.success(request, _("Your password has been changed."))
         return redirect("accounts:settings")
     return render(request, "accounts/change_password.html", {"form": form})
 

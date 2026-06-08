@@ -1,30 +1,31 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% block title %}Admin panel · FIFAriends{% endblock %}
 {% block content %}
 <section class="content-card admin-panel">
-  <div class="eyebrow">Administration</div>
-  <h1>Admin panel</h1>
-  <p class="intro">Manage access and application settings.</p>
+  <div class="eyebrow">{% translate "Administration" %}</div>
+  <h1>{% translate "Admin panel" %}</h1>
+  <p class="intro">{% translate "Manage access and application settings." %}</p>
   <div class="admin-card-grid">
     <a class="admin-option-card" href="{% url 'accounts:approve-user' %}">
       <span class="admin-option-icon" aria-hidden="true">+</span>
       <span>
-        <strong>Approve user</strong>
-        <small>Enter a friend's six-digit registration code.</small>
+        <strong>{% translate "Approve user" %}</strong>
+        <small>{% translate "Enter a friend's six-digit registration code." %}</small>
       </span>
     </a>
     <a class="admin-option-card" href="{% url 'accounts:export-outcomes-summary' %}">
       <span class="admin-option-icon" aria-hidden="true">Σ</span>
       <span>
-        <strong>Export Summary table</strong>
-        <small>Download settled user totals as an Excel spreadsheet.</small>
+        <strong>{% translate "Export Summary table" %}</strong>
+        <small>{% translate "Download settled user totals as an Excel spreadsheet." %}</small>
       </span>
     </a>
     <a class="admin-option-card" href="{% url 'accounts:export-outcomes-detailed' %}">
       <span class="admin-option-icon" aria-hidden="true">⇩</span>
       <span>
-        <strong>Export Detailed table</strong>
-        <small>Download match balances with grouped, expandable detail rows.</small>
+        <strong>{% translate "Export Detailed table" %}</strong>
+        <small>{% translate "Download match balances with grouped, expandable detail rows." %}</small>
       </span>
     </a>
   </div>

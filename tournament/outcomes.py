@@ -1,3 +1,5 @@
+from django.utils.translation import gettext as _
+
 from .models import Bet
 from .services import calculate_settlements, get_snapshot
 
@@ -90,21 +92,21 @@ def build_played_bids_data(current_user=None, snapshot=None):
     summaries = list(summary_by_user.values())
     summary_lines = [
         {
-            "label": "Number of bets",
+            "label": _("Number of bets"),
             "values": [summary["number_of_bets"] for summary in summaries],
         },
         {
-            "label": "Number of wins",
+            "label": _("Number of wins"),
             "values": [summary["number_of_wins"] for summary in summaries],
         },
         {
-            "label": "Number of second-prize wins",
+            "label": _("Number of second-prize wins"),
             "values": [
                 summary["number_of_second_prize_wins"] for summary in summaries
             ],
         },
         {
-            "label": "Points balance",
+            "label": _("Points balance"),
             "values": [summary["points_balance"] for summary in summaries],
             "is_balance": True,
         },
