@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Played bids · FIFAriends{% endblock %}
 {% block content %}
-<section class="standings-page outcomes-page">
+<section class="standings-page outcomes-page played-bids-page">
   <header class="standings-heading">
     <div>
       <div class="eyebrow">Outcomes</div>
@@ -15,27 +15,54 @@
   {% endif %}
 
   {% if settlements %}
-    <div class="outcome-sections">
+    <div class="outcome-sections played-outcome-sections" style="--preferred-table-width: {{ preferred_table_width }}px">
       <details class="outcome-section">
         <summary><span>Summary</span><span class="stage-chevron" aria-hidden="true"></span></summary>
-        <div class="outcome-section-body outcome-table-wrap">
+        <div class="outcome-section-body">
           {% if users %}
-            <table class="outcome-table played-summary-table">
-              <thead>
-                <tr>
-                  <th scope="col"><span class="sr-only">Description</span></th>
-                  {% for user in users %}<th scope="col">{{ user.nickname }}</th>{% endfor %}
-                </tr>
-              </thead>
-              <tbody>
-                {% for line in summary_lines %}
-                  <tr{% if line.is_balance %} class="points-balance-row"{% endif %}>
-                    <th scope="row">{{ line.label }}</th>
-                    {% for value in line.values %}<td>{{ value }}</td>{% endfor %}
+            <div class="outcome-table-wrap played-desktop-view">
+              <table class="outcome-table played-summary-table">
+                <thead>
+                  <tr>
+                    <th scope="col"><span class="sr-only">Description</span></th>
+                    {% for user in users %}<th scope="col">{{ user.nickname }}</th>{% endfor %}
                   </tr>
-                {% endfor %}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {% for line in summary_lines %}
+                    <tr{% if line.is_balance %} class="points-balance-row"{% endif %}>
+                      <th scope="row">{{ line.label }}</th>
+                      {% for value in line.values %}<td>{{ value }}</td>{% endfor %}
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="outcome-table-wrap played-mobile-view">
+              <table class="outcome-table played-summary-mobile">
+                <thead>
+                  <tr>
+                    <th scope="col">Player</th>
+                    <th scope="col">Bets</th>
+                    <th scope="col">Wins</th>
+                    <th scope="col">Semi-wins</th>
+                    <th scope="col">Points</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for summary in summaries %}
+                    <tr>
+                      <th scope="row" title="{{ summary.user.nickname }}">{{ summary.display_nickname }}</th>
+                      <td>{{ summary.number_of_bets }}</td>
+                      <td>{{ summary.number_of_wins }}</td>
+                      <td>{{ summary.number_of_second_prize_wins }}</td>
+                      <td class="mobile-points-balance">{{ summary.points_balance }}</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
           {% else %}
             <p class="outcome-empty-copy">No users have a settled bid yet.</p>
           {% endif %}
@@ -45,8 +72,9 @@
       <details class="outcome-section" open>
         <summary><span>Detailed</span><span class="stage-chevron" aria-hidden="true"></span></summary>
         <div class="outcome-section-body">
-          <h2 class="outcome-subheading">Bids</h2>
-          <div class="outcome-table-wrap">
+          <h2 class="outcome-subheading played-desktop-view">Bids</h2>
+
+          <div class="outcome-table-wrap played-desktop-view">
             <table class="outcome-table played-bids-table">
               <thead>
                 <tr>
@@ -61,47 +89,109 @@
                       <button type="button" class="played-match-toggle" data-outcome-toggle="match-{{ settlement.match.id }}" aria-expanded="false">
                         <time datetime="{{ settlement.match.kickoff|date:'c' }}">{{ settlement.match.kickoff|date:"d.m.y" }}</time>
                         <span class="played-match-teams">
-                          {% if settlement.match.home.crest %}<img src="{{ settlement.match.home.crest }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
-                          {{ settlement.match.home.tla|default:"TBD" }}
-                          <span>v</span>
-                          {{ settlement.match.away.tla|default:"TBD" }}
-                          {% if settlement.match.away.crest %}<img src="{{ settlement.match.away.crest }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+                          {% if settlement.match.home.crest %}<img src="{{ settlement.match.home.crest }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% else %}<span class="played-flag-placeholder"></span>{% endif %}
+                          <span class="played-team-code{% if settlement.match.home_winner %} match-winner{% endif %}">{{ settlement.match.home.tla|default:"TBD" }}</span>
+                          <span class="played-team-score{% if settlement.match.home_winner %} match-winner{% endif %}">{{ settlement.match.home_score|default_if_none:"?" }}</span>
+                          <span class="played-score-separator">:</span>
+                          <span class="played-team-score{% if settlement.match.away_winner %} match-winner{% endif %}">{{ settlement.match.away_score|default_if_none:"?" }}</span>
+                          <span class="played-team-code{% if settlement.match.away_winner %} match-winner{% endif %}">{{ settlement.match.away.tla|default:"TBD" }}</span>
+                          {% if settlement.match.away.crest %}<img src="{{ settlement.match.away.crest }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% else %}<span class="played-flag-placeholder"></span>{% endif %}
                         </span>
                         <span class="stage-chevron" aria-hidden="true"></span>
                       </button>
                     </th>
                     {% for cell in settlement.cells %}<td>{% if cell.did_bet %}{{ cell.balance }}{% else %}–{% endif %}</td>{% endfor %}
                   </tr>
-                  <tr id="match-{{ settlement.match.id }}" class="played-match-detail" hidden>
-                    <td colspan="{{ users|length|add:'1' }}">
-                      {% if settlement.cells %}
-                        <div class="played-detail-grid">
-                          {% for cell in settlement.cells %}
-                            <section>
-                              <h3>{{ cell.user.nickname }}</h3>
-                              {% if cell.did_bet %}
-                                <dl>
-                                  <div><dt>Bet price</dt><dd>{{ cell.bet_price }}</dd></div>
-                                  <div><dt>Clean win points</dt><dd>{{ cell.win_points }}</dd></div>
-                                  <div><dt>Second prize points</dt><dd>{{ cell.second_prize_points }}</dd></div>
-                                  <div><dt>Returned points</dt><dd>{{ cell.returned_points }}</dd></div>
-                                </dl>
-                              {% else %}
-                                <p>No bet for this match.</p>
-                              {% endif %}
-                            </section>
-                          {% endfor %}
-                        </div>
-                      {% else %}
-                        <p class="outcome-empty-copy">No bids were placed for this match.</p>
-                      {% endif %}
-                    </td>
+                  <tr class="played-match-detail" data-detail-group="match-{{ settlement.match.id }}" hidden>
+                    <th scope="row">Bet</th>
+                    {% for cell in settlement.cells %}<td>{{ cell.prediction_text }}</td>{% endfor %}
                   </tr>
-                {% empty %}
-                  <tr><td colspan="{{ users|length|add:'1' }}">No settled bids yet.</td></tr>
+                  <tr class="played-match-detail" data-detail-group="match-{{ settlement.match.id }}" hidden>
+                    <th scope="row">Bet price</th>
+                    {% for cell in settlement.cells %}<td>{% if cell.did_bet %}{{ cell.bet_price }}{% else %}–{% endif %}</td>{% endfor %}
+                  </tr>
+                  <tr class="played-match-detail" data-detail-group="match-{{ settlement.match.id }}" hidden>
+                    <th scope="row">Clean win points</th>
+                    {% for cell in settlement.cells %}<td>{% if cell.did_bet %}{{ cell.win_points }}{% else %}–{% endif %}</td>{% endfor %}
+                  </tr>
+                  <tr class="played-match-detail" data-detail-group="match-{{ settlement.match.id }}" hidden>
+                    <th scope="row">Second prize points</th>
+                    {% for cell in settlement.cells %}<td>{% if cell.did_bet %}{{ cell.second_prize_points }}{% else %}–{% endif %}</td>{% endfor %}
+                  </tr>
+                  <tr class="played-match-detail" data-detail-group="match-{{ settlement.match.id }}" hidden>
+                    <th scope="row">Returned points</th>
+                    {% for cell in settlement.cells %}<td>{% if cell.did_bet %}{{ cell.returned_points }}{% else %}–{% endif %}</td>{% endfor %}
+                  </tr>
                 {% endfor %}
               </tbody>
             </table>
+          </div>
+
+          <div class="played-mobile-view played-mobile-bids">
+            <div class="played-mobile-header">
+              <span>Matches</span>
+              <span>Your points</span>
+            </div>
+            {% for settlement in settlements %}
+              <button type="button" class="played-mobile-match" data-outcome-dialog="outcome-dialog-{{ settlement.match.id }}">
+                <time class="played-mobile-date" datetime="{{ settlement.match.kickoff|date:'c' }}">{{ settlement.match.kickoff|date:"d.m.y" }}</time>
+                <span class="played-mobile-fixture">
+                  {% if settlement.match.home.crest %}<img src="{{ settlement.match.home.crest }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+                  <span class="played-mobile-score">{{ settlement.match.home_score|default_if_none:"?" }} : {{ settlement.match.away_score|default_if_none:"?" }}</span>
+                  {% if settlement.match.away.crest %}<img src="{{ settlement.match.away.crest }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+                </span>
+                <span class="played-eye-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Zm10 3.2A3.2 3.2 0 1 0 12 8.8a3.2 3.2 0 0 0 0 6.4Z"/></svg>
+                </span>
+                <strong>{% if settlement.current_user_did_bet %}{{ settlement.current_user_balance }}{% else %}–{% endif %}</strong>
+              </button>
+
+              <dialog class="outcome-dialog" id="outcome-dialog-{{ settlement.match.id }}">
+                <div class="outcome-dialog-card">
+                  <button type="button" class="outcome-dialog-close" data-dialog-close aria-label="Close">×</button>
+                  <header class="outcome-dialog-title">
+                    <time datetime="{{ settlement.match.kickoff|date:'c' }}">{{ settlement.match.kickoff|date:"d.m.Y" }}</time>
+                    <div>
+                      <span class="{% if settlement.match.home_winner %}match-winner{% endif %}">
+                        {% if settlement.match.home.crest %}<img src="{{ settlement.match.home.crest }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+                        {{ settlement.match.home.name }} {{ settlement.match.home_score|default_if_none:"?" }}
+                      </span>
+                      <span>:</span>
+                      <span class="{% if settlement.match.away_winner %}match-winner{% endif %}">
+                        {{ settlement.match.away_score|default_if_none:"?" }} {{ settlement.match.away.name }}
+                        {% if settlement.match.away.crest %}<img src="{{ settlement.match.away.crest }}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}
+                      </span>
+                    </div>
+                  </header>
+                  <div class="outcome-dialog-table-wrap">
+                    <table class="outcome-table outcome-dialog-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Player</th>
+                          <th scope="col">Bet</th>
+                          <th scope="col">Bet price</th>
+                          <th scope="col">Clean win</th>
+                          <th scope="col">Semi-win</th>
+                          <th scope="col">Returned</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {% for cell in settlement.cells %}
+                          <tr>
+                            <th scope="row">{{ cell.user.nickname }}</th>
+                            <td>{{ cell.prediction_text }}</td>
+                            <td>{% if cell.did_bet %}{{ cell.bet_price }}{% else %}–{% endif %}</td>
+                            <td>{% if cell.did_bet %}{{ cell.win_points }}{% else %}–{% endif %}</td>
+                            <td>{% if cell.did_bet %}{{ cell.second_prize_points }}{% else %}–{% endif %}</td>
+                            <td>{% if cell.did_bet %}{{ cell.returned_points }}{% else %}–{% endif %}</td>
+                          </tr>
+                        {% endfor %}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </dialog>
+            {% endfor %}
           </div>
         </div>
       </details>

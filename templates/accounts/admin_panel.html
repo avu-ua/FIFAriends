@@ -13,6 +13,20 @@
         <small>Enter a friend's six-digit registration code.</small>
       </span>
     </a>
+    <a class="admin-option-card" href="{% url 'accounts:export-outcomes-summary' %}">
+      <span class="admin-option-icon" aria-hidden="true">Σ</span>
+      <span>
+        <strong>Export Summary table</strong>
+        <small>Download settled user totals as an Excel spreadsheet.</small>
+      </span>
+    </a>
+    <a class="admin-option-card" href="{% url 'accounts:export-outcomes-detailed' %}">
+      <span class="admin-option-icon" aria-hidden="true">⇩</span>
+      <span>
+        <strong>Export Detailed table</strong>
+        <small>Download match balances with grouped, expandable detail rows.</small>
+      </span>
+    </a>
   </div>
 </section>
 {% endblock %}

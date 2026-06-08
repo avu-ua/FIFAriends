@@ -15,6 +15,16 @@ urlpatterns = [
     path("logout/", views.logout_view, name="logout"),
     path("forgot-password/", views.forgot_password, name="forgot-password"),
     path("admin/", views.admin_panel, name="admin-panel"),
+    path(
+        "admin/export/summary.xlsx",
+        views.export_outcomes_summary,
+        name="export-outcomes-summary",
+    ),
+    path(
+        "admin/export/detailed.xlsx",
+        views.export_outcomes_detailed,
+        name="export-outcomes-detailed",
+    ),
     path("admin/approve-user/", views.approve_user, name="approve-user"),
     path("settings/", views.settings_view, name="settings"),
     path("settings/change-password/", views.change_password, name="change-password"),

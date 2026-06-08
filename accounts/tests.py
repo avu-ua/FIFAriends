@@ -1,11 +1,14 @@
 import re
 from datetime import timedelta
+from io import BytesIO
 
 from django.core import mail
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
+from openpyxl import load_workbook
 
+from tournament.models import Bet, CompetitionSnapshot
 from .models import RegistrationCode, User
 from .services import issue_registration_code
 
@@ -147,6 +150,10 @@ class AccountFlowTests(TestCase):
         response = self.client.get(reverse("accounts:admin-panel"))
         self.assertContains(response, "Approve user")
         self.assertContains(response, reverse("accounts:approve-user"))
+        self.assertContains(response, "Export Summary table")
+        self.assertContains(response, "Export Detailed table")
+        self.assertContains(response, reverse("accounts:export-outcomes-summary"))
+        self.assertContains(response, reverse("accounts:export-outcomes-detailed"))
         self.assertContains(
             response,
             f'href="{reverse("accounts:admin-panel")}"',
@@ -170,6 +177,110 @@ class AccountFlowTests(TestCase):
             response.url,
             f"{reverse('accounts:login')}?next={reverse('accounts:admin-panel')}",
         )
+
+    def _create_settled_export_data(self, admin):
+        friend = User.objects.create_user(
+            "export@example.com",
+            "Export Friend",
+            self.strong_password,
+            is_active=True,
+        )
+        CompetitionSnapshot.objects.create(
+            key="world-cup-2026",
+            payload={
+                "matches": [
+                    {
+                        "id": 7001,
+                        "utcDate": "2026-05-20T18:00:00Z",
+                        "status": "FINISHED",
+                        "stage": "GROUP_STAGE",
+                        "group": "GROUP_A",
+                        "homeTeam": {
+                            "id": 10,
+                            "name": "Mexico",
+                            "shortName": "Mexico",
+                            "tla": "MEX",
+                        },
+                        "awayTeam": {
+                            "id": 20,
+                            "name": "USA",
+                            "shortName": "USA",
+                            "tla": "USA",
+                        },
+                        "score": {
+                            "winner": "HOME_TEAM",
+                            "fullTime": {"home": 2, "away": 1},
+                        },
+                    }
+                ]
+            },
+            fetched_at=timezone.now(),
+        )
+        for user, prediction in ((admin, (2, 1)), (friend, (0, 0))):
+            bet = Bet(user=user, match_id=7001)
+            bet.prediction = prediction
+            bet.save()
+
+    def test_admin_can_export_styled_summary_and_detailed_workbooks(self):
+        admin = self.create_admin()
+        self._create_settled_export_data(admin)
+        self.client.force_login(admin, backend="accounts.backends.EmailBackend")
+
+        summary_response = self.client.get(
+            reverse("accounts:export-outcomes-summary")
+        )
+        self.assertEqual(summary_response.status_code, 200)
+        self.assertIn(
+            "fifariends-summary.xlsx",
+            summary_response["Content-Disposition"],
+        )
+        summary = load_workbook(BytesIO(summary_response.content))
+        summary_sheet = summary["FIFAriends Summary"]
+        self.assertEqual(summary_sheet["A1"].value, "FIFAriends Summary")
+        self.assertEqual(summary_sheet["A4"].value, "Description")
+        self.assertEqual(summary_sheet["A8"].value, "Points balance")
+        self.assertTrue(summary_sheet["A8"].font.bold)
+        self.assertEqual(
+            sum(cell.value for cell in summary_sheet[8][1:]),
+            0,
+        )
+
+        detailed_response = self.client.get(
+            reverse("accounts:export-outcomes-detailed")
+        )
+        self.assertEqual(detailed_response.status_code, 200)
+        self.assertIn(
+            "fifariends-detailed.xlsx",
+            detailed_response["Content-Disposition"],
+        )
+        detailed = load_workbook(BytesIO(detailed_response.content))
+        detailed_sheet = detailed["FIFAriends Detailed"]
+        self.assertEqual(detailed_sheet["A4"].value, "Matches")
+        self.assertIn("MEX 2 : 1 USA", detailed_sheet["A5"].value)
+        self.assertTrue(detailed_sheet["A5"].font.bold)
+        self.assertEqual(detailed_sheet["A6"].value, "Bet")
+        self.assertFalse(detailed_sheet["B6"].font.bold)
+        self.assertTrue(detailed_sheet.row_dimensions[6].hidden)
+        self.assertEqual(detailed_sheet.row_dimensions[6].outlineLevel, 1)
+
+    def test_standard_user_cannot_export_outcomes(self):
+        standard_user = User.objects.create_user(
+            "standard-export@example.com",
+            "Standard",
+            self.strong_password,
+            is_active=True,
+        )
+        self.client.force_login(
+            standard_user,
+            backend="accounts.backends.EmailBackend",
+        )
+        for route in (
+            "accounts:export-outcomes-summary",
+            "accounts:export-outcomes-detailed",
+        ):
+            response = self.client.get(reverse(route))
+            self.assertEqual(response.status_code, 302)
+            self.assertIn(reverse("accounts:login"), response.url)
 
     def test_login_recovery_and_password_change(self):
         user = User.objects.create_user(

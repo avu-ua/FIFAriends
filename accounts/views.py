@@ -4,10 +4,13 @@ from django.contrib.auth import login, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.core.mail import send_mail
 from django.db import transaction
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_http_methods, require_POST
+
+from tournament.exports import detailed_workbook, summary_workbook, workbook_bytes
 
 from .crypto import blind_index
 from .forms import CodeForm, EmailForm, LoginForm, PasswordChangeForm, SignupForm
@@ -152,6 +155,27 @@ def _is_admin(user):
 @user_passes_test(_is_admin)
 def admin_panel(request):
     return render(request, "accounts/admin_panel.html")
+
+
+def _excel_response(workbook, filename):
+    response = HttpResponse(
+        workbook_bytes(workbook),
+        content_type=(
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        ),
+    )
+    response["Content-Disposition"] = f'attachment; filename="{filename}"'
+    return response
+
+
+@user_passes_test(_is_admin)
+def export_outcomes_summary(request):
+    return _excel_response(summary_workbook(), "fifariends-summary.xlsx")
+
+
+@user_passes_test(_is_admin)
+def export_outcomes_detailed(request):
+    return _excel_response(detailed_workbook(), "fifariends-detailed.xlsx")
 
 
 @user_passes_test(_is_admin)

@@ -9,6 +9,7 @@ from django.shortcuts import redirect
 from django.utils import timezone
 
 from .models import Bet
+from .outcomes import build_played_bids_data
 from .services import (
     BET_OPEN_WINDOW,
     betting_deadline,
@@ -121,7 +122,7 @@ def pending_bids(request):
 
 
 @login_required
-def played_bids(request):
+def _legacy_played_bids(request):
     snapshot = get_snapshot()
     bets = list(Bet.objects.select_related("user").order_by("created_at", "pk"))
     settlements = calculate_settlements(snapshot.payload, bets)
@@ -135,6 +136,9 @@ def played_bids(request):
     summary_by_user = {
         user.pk: {
             "user": user,
+            "display_nickname": (
+                f"{user.nickname[:7]}..." if len(user.nickname) > 10 else user.nickname
+            ),
             "number_of_bets": 0,
             "number_of_wins": 0,
             "number_of_second_prize_wins": 0,
@@ -159,7 +163,16 @@ def played_bids(request):
                     participant["is_second_prize_winner"]
                 )
                 summary["points_balance"] += participant["balance"]
-                cells.append({**participant, "did_bet": True})
+                cells.append(
+                    {
+                        **participant,
+                        "did_bet": True,
+                        "prediction_text": (
+                            f"{participant['prediction'][0]} : "
+                            f"{participant['prediction'][1]}"
+                        ),
+                    }
+                )
             else:
                 cells.append(
                     {
@@ -170,9 +183,25 @@ def played_bids(request):
                         "second_prize_points": 0,
                         "returned_points": 0,
                         "balance": 0,
+                        "prediction_text": "–",
                     }
                 )
-        detailed_rows.append({**settlement, "cells": cells})
+        current_user_cell = next(
+            (cell for cell in cells if cell["user"].pk == request.user.pk),
+            None,
+        )
+        detailed_rows.append(
+            {
+                **settlement,
+                "cells": cells,
+                "current_user_did_bet": bool(
+                    current_user_cell and current_user_cell["did_bet"]
+                ),
+                "current_user_balance": (
+                    current_user_cell["balance"] if current_user_cell else 0
+                ),
+            }
+        )
 
     summaries = list(summary_by_user.values())
     summary_lines = [
@@ -201,10 +230,21 @@ def played_bids(request):
         "tournament/played_bids.html",
         {
             "users": users,
+            "summaries": summaries,
             "summary_lines": summary_lines,
             "settlements": detailed_rows,
             "snapshot": snapshot,
+            "preferred_table_width": 320 + len(users) * 105,
         },
+    )
+
+
+@login_required
+def played_bids(request):
+    return render(
+        request,
+        "tournament/played_bids.html",
+        build_played_bids_data(request.user, snapshot=get_snapshot()),
     )
 
 
