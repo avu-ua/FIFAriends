@@ -9,8 +9,6 @@
       <a href="{% url 'accounts:terms' %}?lang=en"{% if terms_language == "en" %} class="active" aria-current="true"{% endif %}>EN</a>
       <span aria-hidden="true">|</span>
       <a href="{% url 'accounts:terms' %}?lang=uk"{% if terms_language == "uk" %} class="active" aria-current="true"{% endif %}>UA</a>
-      <span aria-hidden="true">|</span>
-      <a href="{% url 'accounts:terms' %}?lang=ru"{% if terms_language == "ru" %} class="active" aria-current="true"{% endif %}>RU</a>
     </nav>
   </div>
   <h1>{% translate "Welcome to FIFAriends" %}</h1>
