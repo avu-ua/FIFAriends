@@ -4,12 +4,13 @@
 {% translate "Tip" as tip_label %}
 {% translate "Click on User Profile icon to select a language" as tip_1 %}
 {% translate 'Select "Betting Rules" for answers on how the stuff works' as tip_2 %}
-{% translate 'Tournament Groups and Teams can be viewed in "Standings"' as tip_3 %}
-{% translate 'Games calendar is in "Schedules"' as tip_4 %}
+{% translate 'Tournament Groups and Teams can be viewed in "Info -> Standings"' as tip_3 %}
+{% translate 'Games calendar is in "Info -> Schedules"' as tip_4 %}
 {% translate 'Select "Make Bet" to play' as tip_5 %}
 {% translate '"Outcomes" shows current status of bidders’ positions' as tip_6 %}
+{% translate 'Menu item "Info -> Rankings" may help you with your decision as to what team to place your bet on.' as tip_7 %}
 <section class="ball-tip" data-ball-tip data-tip-label="{{ tip_label }}" aria-live="polite">
-  <span class="ball-tip-count" data-ball-tip-count>{{ tip_label }} 1 / 6</span>
+  <span class="ball-tip-count" data-ball-tip-count>{{ tip_label }} 1 / 7</span>
   <span class="ball-tip-text" data-ball-tip-text>{% translate "Click on User Profile icon to select a language" %}</span>
   <script type="application/json" data-home-tips>
     [
@@ -18,7 +19,8 @@
       "{{ tip_3|escapejs }}",
       "{{ tip_4|escapejs }}",
       "{{ tip_5|escapejs }}",
-      "{{ tip_6|escapejs }}"
+      "{{ tip_6|escapejs }}",
+      "{{ tip_7|escapejs }}"
     ]
   </script>
 </section>

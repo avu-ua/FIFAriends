@@ -16,12 +16,14 @@ from django.utils.dateparse import parse_datetime
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
-from .models import CompetitionSnapshot
+from .models import CompetitionRefreshAttempt, CompetitionSnapshot
 
 
 SNAPSHOT_KEY = "world-cup-2026"
 CACHE_LIFETIME = timedelta(hours=1)
 REFRESH_TIMEOUT = timedelta(minutes=5)
+REFRESH_LIMIT = 10
+REFRESH_LIMIT_WINDOW = timedelta(hours=1)
 BET_OPEN_WINDOW = timedelta(hours=144)
 BET_RECENT_WINDOW = timedelta(hours=5)
 BET_DEADLINE_OFFSET = timedelta(minutes=30)
@@ -91,6 +93,34 @@ class FootballDataError(Exception):
     pass
 
 
+class RefreshRateLimitError(Exception):
+    pass
+
+
+class RefreshInProgressError(Exception):
+    pass
+
+
+def refresh_limit_status(now=None):
+    now = now or timezone.now()
+    window_start = now - REFRESH_LIMIT_WINDOW
+    attempts = CompetitionRefreshAttempt.objects.filter(
+        started_at__gt=window_start
+    ).order_by("started_at")
+    count = attempts.count()
+    oldest = attempts.first()
+    return {
+        "count": count,
+        "limit": REFRESH_LIMIT,
+        "allowed": count < REFRESH_LIMIT,
+        "available_at": (
+            oldest.started_at + REFRESH_LIMIT_WINDOW
+            if count >= REFRESH_LIMIT and oldest
+            else None
+        ),
+    }
+
+
 def _fetch_competition_resource(resource):
     if not settings.FOOTBALL_DATA_API_TOKEN:
         raise FootballDataError("FOOTBALL_DATA_API_TOKEN is not configured.")
@@ -129,7 +159,7 @@ def _fetch_standings():
     return _fetch_competition_resource("standings")
 
 
-def refresh_snapshot(force=False):
+def refresh_snapshot(force=False, source="scheduled"):
     now = timezone.now()
     with transaction.atomic():
         snapshot, created = CompetitionSnapshot.objects.select_for_update().get_or_create(
@@ -143,8 +173,18 @@ def refresh_snapshot(force=False):
             snapshot.refresh_started_at
             and now - snapshot.refresh_started_at < REFRESH_TIMEOUT
         )
-        if refresh_running or (attempted_recently and not force):
+        if refresh_running:
+            if force:
+                raise RefreshInProgressError("A data update is already in progress.")
             return snapshot
+        if attempted_recently and not force:
+            return snapshot
+        limit_status = refresh_limit_status(now)
+        if not limit_status["allowed"]:
+            raise RefreshRateLimitError(
+                "The maximum of 10 data updates within one hour has been reached."
+            )
+        CompetitionRefreshAttempt.objects.create(source=source)
         snapshot.last_attempt_at = now
         snapshot.refresh_started_at = now
         snapshot.save(update_fields=["last_attempt_at", "refresh_started_at"])
@@ -224,6 +264,13 @@ def _team_flags():
 def _flag_url(team_name):
     data = _team_flags().get(_normalize_team_name(team_name))
     return data["small"] if data else ""
+
+
+@lru_cache(maxsize=1)
+def build_rankings():
+    source = files("tournament.data").joinpath("world_cup_2026_rankings.json")
+    rows = json.loads(source.read_text(encoding="utf-8"))
+    return [{**row, "crest": _flag_url(row["team"])} for row in rows]
 
 
 def _team(team):

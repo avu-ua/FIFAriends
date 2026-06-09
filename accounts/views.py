@@ -13,6 +13,13 @@ from django.utils.translation import gettext as _
 from django.views.decorators.http import require_http_methods, require_POST
 
 from tournament.exports import detailed_workbook, summary_workbook, workbook_bytes
+from tournament.services import (
+    RefreshInProgressError,
+    RefreshRateLimitError,
+    get_snapshot,
+    refresh_limit_status,
+    refresh_snapshot,
+)
 
 from .crypto import blind_index
 from .forms import CodeForm, EmailForm, LoginForm, PasswordChangeForm, SignupForm
@@ -189,7 +196,44 @@ def _is_admin(user):
 
 @user_passes_test(_is_admin)
 def admin_panel(request):
-    return render(request, "accounts/admin_panel.html")
+    return render(
+        request,
+        "accounts/admin_panel.html",
+        {
+            "snapshot": get_snapshot(),
+            "refresh_status": refresh_limit_status(),
+        },
+    )
+
+
+@user_passes_test(_is_admin)
+@require_POST
+def update_data(request):
+    try:
+        snapshot = refresh_snapshot(force=True, source="admin")
+    except RefreshRateLimitError:
+        messages.error(
+            request,
+            _("The maximum of 10 data updates within one hour has been reached."),
+        )
+    except RefreshInProgressError:
+        messages.error(request, _("A data update is already in progress."))
+    else:
+        if snapshot.last_error:
+            messages.error(
+                request,
+                _("The data update failed: %(error)s")
+                % {"error": snapshot.last_error},
+            )
+        else:
+            messages.success(
+                request,
+                _(
+                    "Tournament data has been updated. Related tables and bid "
+                    "calculations now use the latest available results."
+                ),
+            )
+    return redirect("accounts:admin-panel")
 
 
 def _excel_response(workbook, filename):

@@ -15,6 +15,7 @@
   <script src="{% static 'js/navigation.js' %}" defer></script>
   <script src="{% static 'js/standings.js' %}" defer></script>
   <script src="{% static 'js/schedules.js' %}" defer></script>
+  <script src="{% static 'js/rankings.js' %}" defer></script>
   <script src="{% static 'js/rules.js' %}" defer></script>
   <script src="{% static 'js/biddings.js' %}" defer></script>
   <script src="{% static 'js/outcomes.js' %}" defer></script>
@@ -43,10 +44,20 @@
         </summary>
         <nav class="mobile-menu-panel" aria-label="{% translate 'Mobile navigation' %}">
           <a class="nav-link{% if request.resolver_match.url_name == 'rules' %} active{% endif %}" data-nav-key="betting-rules" href="{% url 'tournament:rules' %}"{% if request.resolver_match.url_name == 'rules' %} aria-current="page"{% endif %}>{% translate "Betting Rules" %}</a>
-          <a class="nav-link{% if request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'knockouts' %} active{% endif %}" data-nav-key="standings" href="{% url 'tournament:index' %}"{% if request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'knockouts' %} aria-current="page"{% endif %}>{% translate "Standings" %}</a>
-          <a class="nav-link{% if request.resolver_match.url_name == 'schedules' %} active{% endif %}" data-nav-key="schedules" href="{% url 'tournament:schedules' %}"{% if request.resolver_match.url_name == 'schedules' %} aria-current="page"{% endif %}>{% translate "Schedules" %}</a>
           <a class="nav-link{% if request.resolver_match.url_name == 'open-biddings' %} active{% endif %}" data-nav-key="make-bet" href="{% url 'tournament:open-biddings' %}"{% if request.resolver_match.url_name == 'open-biddings' %} aria-current="page"{% endif %}>{% translate "Make Bet" %}</a>
           <a class="nav-link{% if request.resolver_match.url_name == 'outcomes' or request.resolver_match.url_name == 'pending-bids' or request.resolver_match.url_name == 'played-bids' %} active{% endif %}" data-nav-key="outcomes" href="{% url 'tournament:outcomes' %}"{% if request.resolver_match.url_name == 'outcomes' or request.resolver_match.url_name == 'pending-bids' or request.resolver_match.url_name == 'played-bids' %} aria-current="page"{% endif %}>{% translate "Outcomes" %}</a>
+          <details class="mobile-info-menu"{% if request.resolver_match.url_name == 'info' or request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'knockouts' or request.resolver_match.url_name == 'schedules' or request.resolver_match.url_name == 'rankings' %} open{% endif %}>
+            <summary class="nav-link{% if request.resolver_match.url_name == 'info' or request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'knockouts' or request.resolver_match.url_name == 'schedules' or request.resolver_match.url_name == 'rankings' %} active{% endif %}">
+              <span>{% translate "Info" %}</span>
+              <span class="mobile-info-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="mobile-info-submenu">
+              <a href="{% url 'tournament:info' %}"{% if request.resolver_match.url_name == 'info' %} aria-current="page"{% endif %}>{% translate "Info overview" %}</a>
+              <a href="{% url 'tournament:index' %}"{% if request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'knockouts' %} aria-current="page"{% endif %}>{% translate "Standings" %}</a>
+              <a href="{% url 'tournament:schedules' %}"{% if request.resolver_match.url_name == 'schedules' %} aria-current="page"{% endif %}>{% translate "Schedules" %}</a>
+              <a href="{% url 'tournament:rankings' %}"{% if request.resolver_match.url_name == 'rankings' %} aria-current="page"{% endif %}>{% translate "Rankings" %}</a>
+            </div>
+          </details>
           {% if user.is_admin %}
             <a class="nav-link{% if request.resolver_match.url_name == 'admin-panel' or request.resolver_match.url_name == 'approve-user' %} active{% endif %}" href="{% url 'accounts:admin-panel' %}"{% if request.resolver_match.url_name == 'admin-panel' or request.resolver_match.url_name == 'approve-user' %} aria-current="page"{% endif %}>{% translate "Admin" %}</a>
           {% endif %}
@@ -60,10 +71,16 @@
     {% if user.is_authenticated %}
       <nav class="primary-nav" aria-label="{% translate 'Main navigation' %}">
         <a class="nav-link{% if request.resolver_match.url_name == 'rules' %} active{% endif %}" data-nav-key="betting-rules" href="{% url 'tournament:rules' %}"{% if request.resolver_match.url_name == 'rules' %} aria-current="page"{% endif %}>{% translate "Betting Rules" %}</a>
-        <a class="nav-link{% if request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'knockouts' %} active{% endif %}" data-nav-key="standings" href="{% url 'tournament:index' %}"{% if request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'knockouts' %} aria-current="page"{% endif %}>{% translate "Standings" %}</a>
-        <a class="nav-link{% if request.resolver_match.url_name == 'schedules' %} active{% endif %}" data-nav-key="schedules" href="{% url 'tournament:schedules' %}"{% if request.resolver_match.url_name == 'schedules' %} aria-current="page"{% endif %}>{% translate "Schedules" %}</a>
         <a class="nav-link{% if request.resolver_match.url_name == 'open-biddings' %} active{% endif %}" data-nav-key="make-bet" href="{% url 'tournament:open-biddings' %}"{% if request.resolver_match.url_name == 'open-biddings' %} aria-current="page"{% endif %}>{% translate "Make Bet" %}</a>
         <a class="nav-link{% if request.resolver_match.url_name == 'outcomes' or request.resolver_match.url_name == 'pending-bids' or request.resolver_match.url_name == 'played-bids' %} active{% endif %}" data-nav-key="outcomes" href="{% url 'tournament:outcomes' %}"{% if request.resolver_match.url_name == 'outcomes' or request.resolver_match.url_name == 'pending-bids' or request.resolver_match.url_name == 'played-bids' %} aria-current="page"{% endif %}>{% translate "Outcomes" %}</a>
+        <div class="desktop-info-menu">
+          <a class="nav-link{% if request.resolver_match.url_name == 'info' or request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'knockouts' or request.resolver_match.url_name == 'schedules' or request.resolver_match.url_name == 'rankings' %} active{% endif %}" data-nav-key="info" href="{% url 'tournament:info' %}"{% if request.resolver_match.url_name == 'info' or request.resolver_match.url_name == 'index' or request.resolver_match.url_name == 'groups' or request.resolver_match.url_name == 'knockouts' or request.resolver_match.url_name == 'schedules' or request.resolver_match.url_name == 'rankings' %} aria-current="page"{% endif %}>{% translate "Info" %}</a>
+          <div class="desktop-info-submenu">
+            <a href="{% url 'tournament:index' %}">{% translate "Standings" %}</a>
+            <a href="{% url 'tournament:schedules' %}">{% translate "Schedules" %}</a>
+            <a href="{% url 'tournament:rankings' %}">{% translate "Rankings" %}</a>
+          </div>
+        </div>
         {% if user.is_admin %}
           <a class="nav-link{% if request.resolver_match.url_name == 'admin-panel' or request.resolver_match.url_name == 'approve-user' %} active{% endif %}" href="{% url 'accounts:admin-panel' %}"{% if request.resolver_match.url_name == 'admin-panel' or request.resolver_match.url_name == 'approve-user' %} aria-current="page"{% endif %}>{% translate "Admin" %}</a>
         {% endif %}

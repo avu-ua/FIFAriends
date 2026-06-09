@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand, CommandError
 
-from tournament.services import refresh_snapshot
+from tournament.services import RefreshRateLimitError, refresh_snapshot
 
 
 class Command(BaseCommand):
@@ -14,7 +14,10 @@ class Command(BaseCommand):
         )
 
     def handle(self, *args, **options):
-        snapshot = refresh_snapshot(force=options["force"])
+        try:
+            snapshot = refresh_snapshot(force=options["force"], source="scheduled")
+        except RefreshRateLimitError as exc:
+            raise CommandError(str(exc)) from exc
         if snapshot.last_error:
             raise CommandError(snapshot.last_error)
         self.stdout.write(

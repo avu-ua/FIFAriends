@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Rankings" %} · FIFAriends{% endblock %}
+{% block content %}
+<section class="standings-page rankings-page">
+  <header class="standings-heading">
+    <div>
+      <div class="eyebrow">FIFA World Cup 2026</div>
+      <h1>{% translate "Rankings" %}<sup>*</sup></h1>
+      <p>{% translate "Compare the finalists using their FIFA Men's World Ranking." %}</p>
+      <p class="rankings-note"><sup>*</sup> {% translate "FIFA official world rankings (out of 211 teams) as at 01/04/2026. Any updated rankings can be checked at" %} <a href="https://inside.fifa.com/fifa-world-ranking/men" target="_blank" rel="noopener noreferrer">inside.fifa.com/fifa-world-ranking/men</a>.</p>
+    </div>
+  </header>
+
+  <article class="rankings-card">
+    <div class="rankings-table-wrap">
+      <table class="rankings-table" data-rankings-table>
+        <thead>
+          <tr>
+            <th scope="col" aria-sort="none">
+              <button type="button" data-sort-key="team" data-sort-type="text" title="{% translate 'Sort by Team names' %}">
+                {% translate "Team" %}<span class="sort-indicator" aria-hidden="true"></span>
+              </button>
+            </th>
+            <th scope="col" aria-sort="none">
+              <button type="button" data-sort-key="group" data-sort-type="text" title="{% translate 'Sort by Group' %}">
+                {% translate "Group" %}<span class="sort-indicator" aria-hidden="true"></span>
+              </button>
+            </th>
+            <th scope="col" aria-sort="none">
+              <button type="button" data-sort-key="rank" data-sort-type="number" title="{% translate 'Sort by Ranks' %}">
+                {% translate "Rank" %}<span class="sort-indicator" aria-hidden="true"></span>
+              </button>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rankings %}
+            <tr data-group="{{ row.group }}" data-team="{{ row.team }}" data-rank="{{ row.rank }}">
+              <th scope="row">
+                <span class="ranking-team">
+                  {% if row.crest %}
+                    <img src="{{ row.crest }}" alt="" loading="lazy" referrerpolicy="no-referrer">
+                  {% endif %}
+                  <span>{{ row.team }}</span>
+                </span>
+              </th>
+              <td>{{ row.group }}</td>
+              <td class="ranking-position">{{ row.rank }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>
+{% endblock %}

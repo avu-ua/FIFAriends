@@ -18,6 +18,7 @@ from .services import (
     betting_matches,
     build_group_tables,
     build_knockout_stages,
+    build_rankings,
     build_schedule,
     calculate_settlements,
     get_snapshot,
@@ -29,6 +30,11 @@ from .services import (
 @login_required
 def index(request):
     return render(request, "tournament/index.html")
+
+
+@login_required
+def info(request):
+    return render(request, "tournament/info.html")
 
 
 @login_required
@@ -67,6 +73,15 @@ def schedules(request):
             "matches": build_schedule(snapshot.payload),
             "snapshot": snapshot,
         },
+    )
+
+
+@login_required
+def rankings(request):
+    return render(
+        request,
+        "tournament/rankings.html",
+        {"rankings": build_rankings()},
     )
 
 

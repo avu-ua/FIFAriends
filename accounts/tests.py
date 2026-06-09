@@ -1,6 +1,8 @@
+import json
 import re
 from datetime import timedelta
 from io import BytesIO, StringIO
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from django.core import mail
@@ -10,7 +12,7 @@ from django.urls import reverse
 from django.utils import timezone
 from openpyxl import load_workbook
 
-from tournament.models import Bet, CompetitionSnapshot
+from tournament.models import Bet, CompetitionRefreshAttempt, CompetitionSnapshot
 from .models import RegistrationCode, User
 from .services import issue_registration_code
 
@@ -86,11 +88,18 @@ class AccountFlowTests(TestCase):
         response = self.client.get(reverse("home"))
 
         self.assertContains(response, 'data-ball-tip')
-        self.assertContains(response, "Tip 1 / 6")
+        self.assertContains(response, "Tip 1 / 7")
         self.assertContains(
             response,
             "Click on User Profile icon to select a language",
         )
+        self.assertContains(
+            response,
+            r"Menu item \u0022Info \u002D\u003E Rankings\u0022 may help you "
+            "with your decision as to what team to place your bet on.",
+        )
+        self.assertContains(response, r"Info \u002D\u003E Standings")
+        self.assertContains(response, r"Info \u002D\u003E Schedules")
         self.assertContains(response, "js/home-tips.js")
         self.assertNotContains(response, "Under construction")
         self.assertNotContains(response, "hero-card")
@@ -189,9 +198,10 @@ class AccountFlowTests(TestCase):
             content,
             re.DOTALL,
         ).group(1)
-        self.assertNotIn("\\", tips_payload)
-        self.assertIn("«Турнірні таблиці»", tips_payload)
-        self.assertIn("«Результати ставок» показує", tips_payload)
+        visible_tips = "\n".join(json.loads(tips_payload))
+        self.assertNotIn("\\", visible_tips)
+        self.assertIn("«Інфо -> Турнірні таблиці»", visible_tips)
+        self.assertIn("«Результати ставок» показує", visible_tips)
 
         response = self.client.get(reverse("tournament:rules"))
         self.assertContains(response, "100 балів")
@@ -313,6 +323,9 @@ class AccountFlowTests(TestCase):
         self.assertContains(response, reverse("accounts:approve-user"))
         self.assertContains(response, "Export Summary table")
         self.assertContains(response, "Export Detailed table")
+        self.assertContains(response, "Update data")
+        self.assertContains(response, reverse("accounts:update-data"))
+        self.assertContains(response, "No successful update has been completed yet.")
         self.assertContains(response, reverse("accounts:export-outcomes-summary"))
         self.assertContains(response, reverse("accounts:export-outcomes-detailed"))
         self.assertContains(
@@ -338,6 +351,37 @@ class AccountFlowTests(TestCase):
             response.url,
             f"{reverse('accounts:login')}?next={reverse('accounts:admin-panel')}",
         )
+
+    @patch("accounts.views.refresh_snapshot")
+    def test_admin_can_force_data_update(self, refresh_snapshot):
+        admin = self.create_admin()
+        self.client.force_login(admin, backend="accounts.backends.EmailBackend")
+        fetched_at = timezone.now()
+        refresh_snapshot.return_value = SimpleNamespace(
+            fetched_at=fetched_at,
+            last_error="",
+        )
+
+        response = self.client.post(
+            reverse("accounts:update-data"),
+            follow=True,
+        )
+
+        refresh_snapshot.assert_called_once_with(force=True, source="admin")
+        self.assertContains(response, "Tournament data has been updated.")
+
+    def test_admin_update_card_is_disabled_at_hourly_limit(self):
+        admin = self.create_admin()
+        self.client.force_login(admin, backend="accounts.backends.EmailBackend")
+        CompetitionRefreshAttempt.objects.bulk_create(
+            [CompetitionRefreshAttempt(source="admin") for _ in range(10)]
+        )
+
+        response = self.client.get(reverse("accounts:admin-panel"))
+
+        self.assertContains(response, "Updates during the last hour: 10 / 10.")
+        self.assertContains(response, "Update limit reached.")
+        self.assertContains(response, "disabled")
 
     def _create_settled_export_data(self, admin):
         friend = User.objects.create_user(

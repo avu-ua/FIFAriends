@@ -8,13 +8,17 @@ from django.utils import timezone
 
 from accounts.models import User
 
-from .models import Bet, CompetitionSnapshot
+from .models import Bet, CompetitionRefreshAttempt, CompetitionSnapshot
 from .services import (
+    RefreshInProgressError,
+    RefreshRateLimitError,
     build_group_tables,
     build_knockout_stages,
+    build_rankings,
     build_schedule,
     calculate_settlements,
     get_snapshot,
+    refresh_limit_status,
     refresh_snapshot,
 )
 
@@ -360,6 +364,33 @@ class TournamentTests(TestCase):
         self.assertEqual(fetch_matches.call_count, 1)
         self.assertEqual(second.payload, SAMPLE_PAYLOAD)
 
+    @patch("tournament.services._fetch_standings", return_value={})
+    @patch("tournament.services._fetch_matches", return_value=SAMPLE_PAYLOAD)
+    def test_refresh_attempts_are_recorded_with_their_source(
+        self,
+        fetch_matches,
+        fetch_standings,
+    ):
+        refresh_snapshot(force=True, source="admin")
+
+        attempt = CompetitionRefreshAttempt.objects.get()
+        self.assertEqual(attempt.source, "admin")
+        self.assertEqual(refresh_limit_status()["count"], 1)
+
+    @patch(
+        "tournament.services._fetch_matches",
+        side_effect=AssertionError("The API limit must be enforced first."),
+    )
+    def test_eleventh_refresh_within_one_hour_is_rejected(self, fetch_matches):
+        CompetitionRefreshAttempt.objects.bulk_create(
+            [CompetitionRefreshAttempt(source="admin") for _ in range(10)]
+        )
+
+        with self.assertRaises(RefreshRateLimitError):
+            refresh_snapshot(force=True, source="admin")
+
+        fetch_matches.assert_not_called()
+
     @patch(
         "tournament.services._fetch_matches",
         side_effect=AssertionError("An active refresh must not be duplicated."),
@@ -371,7 +402,8 @@ class TournamentTests(TestCase):
             refresh_started_at=timezone.now(),
         )
 
-        refresh_snapshot(force=True)
+        with self.assertRaises(RefreshInProgressError):
+            refresh_snapshot(force=True)
 
         fetch_matches.assert_not_called()
 
@@ -420,16 +452,103 @@ class TournamentTests(TestCase):
     def test_navigation_is_available_to_standard_users(self):
         response = self.client.get(reverse("home"))
         for label in (
-            "Standings",
-            "Schedules",
             "Betting Rules",
             "Make Bet",
             "Outcomes",
+            "Info",
         ):
             self.assertContains(response, label)
         self.assertContains(response, reverse("tournament:outcomes"))
-        self.assertContains(response, reverse("tournament:schedules"))
+        self.assertContains(response, reverse("tournament:info"))
         self.assertContains(response, reverse("tournament:rules"))
+        self.assertContains(response, 'class="desktop-info-menu"')
+        self.assertContains(response, 'class="desktop-info-submenu"')
+        self.assertContains(response, 'class="mobile-info-menu"')
+        self.assertContains(response, 'class="mobile-info-submenu"')
+        self.assertContains(response, "Info overview")
+        self.assertNotContains(
+            response,
+            f'data-nav-key="standings" href="{reverse("tournament:index")}"',
+        )
+        self.assertNotContains(
+            response,
+            f'data-nav-key="schedules" href="{reverse("tournament:schedules")}"',
+        )
+        self.assertNotContains(
+            response,
+            f'data-nav-key="rankings" href="{reverse("tournament:rankings")}"',
+        )
+        content = response.content.decode()
+        self.assertLess(
+            content.index('data-nav-key="outcomes"'),
+            content.index('data-nav-key="info"'),
+        )
+
+    def test_info_page_links_to_tournament_information_pages(self):
+        response = self.client.get(reverse("tournament:info"))
+
+        self.assertContains(response, "Info")
+        self.assertContains(response, reverse("tournament:index"))
+        self.assertContains(response, reverse("tournament:schedules"))
+        self.assertContains(response, reverse("tournament:rankings"))
+        self.assertContains(response, "Group tables and knockout fixtures")
+        self.assertContains(response, 'data-nav-key="info"')
+        self.assertContains(response, 'aria-current="page"')
+
+    def test_info_page_is_translated(self):
+        self.user.language = "ru"
+        self.user.save(update_fields=["language"])
+
+        response = self.client.get(reverse("tournament:info"))
+
+        self.assertContains(response, "Инфо")
+        self.assertContains(response, "Турнирные таблицы")
+        self.assertContains(response, "Расписание")
+        self.assertContains(response, "Рейтинги")
+
+    def test_rankings_page_uses_spreadsheet_data_and_sortable_headers(self):
+        rows = build_rankings()
+
+        self.assertEqual(len(rows), 48)
+        self.assertEqual(rows[0]["team"], "Algeria")
+        self.assertEqual(rows[0]["rank"], 28)
+        self.assertTrue(all(row["crest"] for row in rows))
+
+        response = self.client.get(reverse("tournament:rankings"))
+
+        self.assertContains(response, "FIFA Men's World Ranking")
+        self.assertContains(response, "out of 211 teams")
+        self.assertContains(
+            response,
+            "https://inside.fifa.com/fifa-world-ranking/men",
+        )
+        self.assertContains(response, "Bosnia and Herzegovina")
+        self.assertContains(response, "Curaçao")
+        self.assertContains(response, 'data-sort-key="group"')
+        self.assertContains(response, 'data-sort-key="team"')
+        self.assertContains(response, 'data-sort-key="rank"')
+        self.assertContains(response, 'title="Sort by Group"')
+        self.assertContains(response, 'title="Sort by Team names"')
+        self.assertContains(response, 'title="Sort by Ranks"')
+        self.assertContains(response, "js/rankings.js")
+        self.assertContains(
+            response,
+            f'data-nav-key="info" href="{reverse("tournament:info")}"',
+        )
+        self.assertContains(response, 'aria-current="page"')
+
+    def test_rankings_page_translates_labels_but_not_team_or_group_names(self):
+        self.user.language = "uk"
+        self.user.save(update_fields=["language"])
+
+        response = self.client.get(reverse("tournament:rankings"))
+
+        self.assertContains(response, "Рейтинги")
+        self.assertContains(response, "Група")
+        self.assertContains(response, "Команда")
+        self.assertContains(response, 'title="Сортувати за групою"')
+        self.assertContains(response, "Korea Republic")
+        self.assertContains(response, 'data-group="A"')
 
     def test_rules_page_is_collapsible_and_active_in_navigation(self):
         response = self.client.get(reverse("tournament:rules"))

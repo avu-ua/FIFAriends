@@ -16,6 +16,14 @@ class CompetitionSnapshot(models.Model):
         return self.key
 
 
+class CompetitionRefreshAttempt(models.Model):
+    started_at = models.DateTimeField(auto_now_add=True, db_index=True)
+    source = models.CharField(max_length=20, default="scheduled")
+
+    class Meta:
+        ordering = ["-started_at"]
+
+
 class Bet(models.Model):
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
