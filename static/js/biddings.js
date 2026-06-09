@@ -1,4 +1,33 @@
 (() => {
+  const filters = document.querySelector("[data-bet-filters]");
+  const filterEmpty = document.querySelector("[data-bet-filter-empty]");
+
+  if (filters) {
+    const filterInputs = filters.querySelectorAll("[data-bet-filter]");
+    const cards = document.querySelectorAll("[data-bet-card-status]");
+
+    const applyFilters = () => {
+      const selected = filters.querySelector("[data-bet-filter]:checked")?.value;
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const isVisible =
+          selected === "all" || selected === card.dataset.betCardStatus;
+        card.hidden = !isVisible;
+        visibleCount += Number(isVisible);
+      });
+
+      if (filterEmpty) {
+        filterEmpty.hidden = visibleCount !== 0;
+      }
+    };
+
+    filterInputs.forEach((input) => {
+      input.addEventListener("change", applyFilters);
+    });
+    applyFilters();
+  }
+
   const dialog = document.querySelector("[data-bet-dialog]");
   const dialogMessage = dialog?.querySelector("[data-dialog-message]");
   const translations = document.querySelector("[data-bet-translations]")?.dataset;

@@ -380,5 +380,6 @@ def open_biddings(request):
             "cards": cards,
             "nearest": nearest,
             "snapshot": snapshot,
+            "show_placed_bets": request.GET.get("bets") == "placed",
         },
     )

@@ -904,6 +904,26 @@ msgstr "Светильники появятся, когда определятс
 msgid "Open biddings"
 msgstr "Открытые ставки"
 
+#: .\tournament\templates\tournament\open_biddings.html
+msgid "Filter matches by your betting status"
+msgstr "Фильтровать матчи по статусу Вашей ставки"
+
+#: .\tournament\templates\tournament\open_biddings.html
+msgid "All open biddings"
+msgstr "Все открытые ставки"
+
+#: .\tournament\templates\tournament\open_biddings.html
+msgid "Your made bidding"
+msgstr "Вы сделали ставку"
+
+#: .\tournament\templates\tournament\open_biddings.html
+msgid "You did not place bets yet"
+msgstr "Вы еще не сделали ставку"
+
+#: .\tournament\templates\tournament\open_biddings.html
+msgid "No matches match the selected filters."
+msgstr "Нет матчей, соответствующих выбранным фильтрам."
+
 #: .\tournament\templates\tournament\open_biddings.html:45
 msgid "You made a bet"
 msgstr "Вы сделали ставку"

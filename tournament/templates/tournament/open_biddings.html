@@ -7,13 +7,30 @@
     <div>
       <div class="eyebrow">FIFA World Cup 2026</div>
       <h1>{% translate "Open biddings" %}</h1>
+      {% if cards %}
+        <fieldset class="bet-filters" data-bet-filters>
+          <legend class="sr-only">{% translate "Filter matches by your betting status" %}</legend>
+          <label>
+            <input type="radio" name="bet_filter" value="all" data-bet-filter>
+            <span>{% translate "All open biddings" %}</span>
+          </label>
+          <label>
+            <input type="radio" name="bet_filter" value="placed" data-bet-filter{% if show_placed_bets %} checked{% endif %}>
+            <span>{% translate "Your made bidding" %}</span>
+          </label>
+          <label>
+            <input type="radio" name="bet_filter" value="unplaced" data-bet-filter{% if not show_placed_bets %} checked{% endif %}>
+            <span>{% translate "You did not place bets yet" %}</span>
+          </label>
+        </fieldset>
+      {% endif %}
     </div>
   </header>
 
   {% if cards %}
     <div class="bet-card-grid">
       {% for match in cards %}
-        <article class="bet-card{% if not match.is_open %} bet-card-locked{% endif %}">
+        <article class="bet-card{% if not match.is_open %} bet-card-locked{% endif %}" data-bet-card-status="{% if match.has_bet %}placed{% else %}unplaced{% endif %}">
           <header class="bet-card-header">
             <span class="bet-stage">{{ match.stage }}</span>
             <div class="bet-matchup">
@@ -136,6 +153,9 @@
           </form>
         </article>
       {% endfor %}
+    </div>
+    <div class="data-notice bet-filter-empty" data-bet-filter-empty hidden>
+      {% translate "No matches match the selected filters." %}
     </div>
   {% else %}
     <section class="content-card no-bets-card">
