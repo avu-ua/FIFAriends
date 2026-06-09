@@ -1258,11 +1258,11 @@ msgstr "Скільки коштує одна ставка?"
 
 #: .\tournament\templates\tournament\rules.html:24
 msgid ""
-"Every bet costs 100 points, which are equivalent to CHF 1. All bets have the "
-"same value. You cannot bet more or less than 100 points on a match."
+"Every bet costs 100 points. All bets have the same value. You cannot bet more "
+"or less than 100 points on a match."
 msgstr ""
-"Кожна ставка коштує 100 балів, що еквівалентно CHF 1. Усі ставки мають "
-"однакову вартість. Не можна поставити на матч більше або менше 100 балів."
+"Кожна ставка коштує 100 балів. Усі ставки мають однакову вартість. Не можна "
+"поставити на матч більше або менше 100 балів."
 
 #: .\tournament\templates\tournament\rules.html:29
 msgid "How do I place a bet?"
