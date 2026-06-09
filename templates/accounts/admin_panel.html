@@ -14,6 +14,30 @@
         <small>{% translate "Enter a friend's six-digit registration code." %}</small>
       </span>
     </a>
+    <form method="post" action="{% url 'accounts:update-data' %}" class="admin-option-form">
+      {% csrf_token %}
+      <button class="admin-option-card admin-update-card" type="submit"{% if not refresh_status.allowed %} disabled{% endif %}>
+        <span class="admin-option-icon" aria-hidden="true">↻</span>
+        <span>
+          <strong>{% translate "Update data" %}</strong>
+          <small>
+            {% if snapshot.fetched_at %}
+              {% translate "Last successful update" %}: {{ snapshot.fetched_at|date:"j M Y, H:i T" }}.
+            {% else %}
+              {% translate "No successful update has been completed yet." %}
+            {% endif %}
+          </small>
+          <small>
+            {% blocktranslate with count=refresh_status.count limit=refresh_status.limit %}Updates during the last hour: {{ count }} / {{ limit }}.{% endblocktranslate %}
+          </small>
+          {% if not refresh_status.allowed %}
+            <small class="admin-update-limit">
+              {% translate "Update limit reached. Try again after" %} {{ refresh_status.available_at|date:"H:i T" }}.
+            </small>
+          {% endif %}
+        </span>
+      </button>
+    </form>
     <a class="admin-option-card" href="{% url 'accounts:export-outcomes-summary' %}">
       <span class="admin-option-icon" aria-hidden="true">Σ</span>
       <span>

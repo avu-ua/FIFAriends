@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Info" %} · FIFAriends{% endblock %}
+{% block content %}
+<section class="content-card standings-index">
+  <div class="eyebrow">FIFA World Cup 2026</div>
+  <h1>{% translate "Info" %}</h1>
+  <p class="intro">{% translate "Explore tournament tables, fixtures, and team rankings." %}</p>
+  <div class="standings-choices">
+    <a class="standings-choice" href="{% url 'tournament:index' %}">
+      <span class="standings-choice-icon" aria-hidden="true">A–L</span>
+      <span>
+        <strong>{% translate "Standings" %}</strong>
+        <small>{% translate "Group tables and knockout fixtures" %}</small>
+      </span>
+    </a>
+    <a class="standings-choice" href="{% url 'tournament:schedules' %}">
+      <span class="standings-choice-icon" aria-hidden="true">◷</span>
+      <span>
+        <strong>{% translate "Schedules" %}</strong>
+        <small>{% translate "Match dates, kickoff times, and venues" %}</small>
+      </span>
+    </a>
+    <a class="standings-choice" href="{% url 'tournament:rankings' %}">
+      <span class="standings-choice-icon" aria-hidden="true">#</span>
+      <span>
+        <strong>{% translate "Rankings" %}</strong>
+        <small>{% translate "FIFA world rankings for the finalists" %}</small>
+      </span>
+    </a>
+  </div>
+</section>
+{% endblock %}

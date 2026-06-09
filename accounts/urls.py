@@ -16,6 +16,7 @@ urlpatterns = [
     path("language/", views.set_language, name="set-language"),
     path("forgot-password/", views.forgot_password, name="forgot-password"),
     path("admin/", views.admin_panel, name="admin-panel"),
+    path("admin/update-data/", views.update_data, name="update-data"),
     path(
         "admin/export/summary.xlsx",
         views.export_outcomes_summary,
