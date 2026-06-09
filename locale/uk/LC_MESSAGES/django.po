@@ -93,10 +93,6 @@ msgstr "Англійська"
 msgid "Ukrainian"
 msgstr "Українська"
 
-#: .\accounts\models.py:43
-msgid "Russian"
-msgstr "Російська"
-
 #: .\accounts\validators.py:10
 msgid "an uppercase letter"
 msgstr "велика літера"

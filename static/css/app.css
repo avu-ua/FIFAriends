@@ -203,15 +203,12 @@ button, input { font: inherit; }
 }
 .desktop-info-menu:hover .desktop-info-submenu,
 .desktop-info-menu:focus-within .desktop-info-submenu { display: block; }
-html[lang="uk"] .authenticated-header,
-html[lang="ru"] .authenticated-header {
+html[lang="uk"] .authenticated-header {
   gap: clamp(12px, 1.5vw, 24px);
   padding-inline: clamp(18px, 3vw, 48px);
 }
-html[lang="uk"] .primary-nav,
-html[lang="ru"] .primary-nav { gap: clamp(5px, .8vw, 12px); }
-html[lang="uk"] .primary-nav a,
-html[lang="ru"] .primary-nav a {
+html[lang="uk"] .primary-nav { gap: clamp(5px, .8vw, 12px); }
+html[lang="uk"] .primary-nav a {
   padding-inline: clamp(6px, .7vw, 9px);
   font-size: clamp(.7rem, .82vw, .86rem);
 }

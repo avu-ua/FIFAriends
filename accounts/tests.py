@@ -18,6 +18,8 @@ from .services import issue_registration_code
 
 @override_settings(
     EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
+    DEFAULT_FROM_EMAIL="webmaster@localhost",
+    SERVICE_EMAIL="admin@example.com",
     FIELD_ENCRYPTION_KEY="L0d6_PkNlxxXRI2vS0FgfJKNRxQ4jKJss5cwaffVl_Q=",
     BLIND_INDEX_KEY="test-only-blind-index-key",
     STORAGES={
@@ -104,11 +106,11 @@ class AccountFlowTests(TestCase):
             follow=True,
         )
         user.refresh_from_db()
-        self.assertEqual(user.language, "ru")
-        self.assertContains(response, "Обязан ли я делать ставки?")
+        self.assertEqual(user.language, "uk")
+        self.assertContains(response, 'lang="uk"')
         self.assertContains(response, "FIFA World Cup 2026")
 
-    def test_language_menu_lists_en_ua_ru_in_order(self):
+    def test_language_menu_lists_only_en_and_ua_in_order(self):
         user = User.objects.create_user(
             "order@example.com",
             "Player",
@@ -120,37 +122,8 @@ class AccountFlowTests(TestCase):
         content = self.client.get(reverse("home")).content.decode()
 
         self.assertLess(content.index(">EN</button>"), content.index(">UA</button>"))
-        self.assertLess(content.index(">UA</button>"), content.index(">RU</button>"))
+        self.assertNotIn(">RU</button>", content)
         self.assertIn('images/translate.png', content)
-
-    def test_requested_russian_wording_is_rendered(self):
-        user = User.objects.create_user(
-            "russian@example.com",
-            "Player",
-            self.strong_password,
-            is_active=True,
-            language="ru",
-        )
-        self.client.force_login(user, backend="accounts.backends.EmailBackend")
-
-        response = self.client.get(reverse("tournament:rules"))
-        self.assertContains(
-            response,
-            "Окончательным результатом для целей ставок считается результат "
-            "после дополнительного времени и серии пенальти",
-        )
-        self.assertContains(
-            response,
-            "Нужно ли мне рассчитываться наличными после каждого матча?",
-        )
-
-        response = self.client.get(reverse("tournament:index"))
-        self.assertContains(response, "Плей-офф")
-        self.assertContains(response, "Матчи от 1/16 финала до финала")
-
-        response = self.client.get(reverse("accounts:settings"))
-        self.assertContains(response, "Смена пароля")
-        self.assertContains(response, ">Обновить</a>", html=False)
 
     def test_requested_ukrainian_wording_and_tips_are_rendered(self):
         user = User.objects.create_user(
@@ -202,7 +175,7 @@ class AccountFlowTests(TestCase):
         user = User.objects.get()
         self.assertFalse(user.is_active)
         old_digest = user.registration_code.digest
-        self.assertEqual(mail.outbox[0].to, ["fifariend@gmail.com"])
+        self.assertEqual(mail.outbox[0].to, ["admin@example.com"])
 
         self.client.post(reverse("accounts:resend-admin-code"))
         new_record = RegistrationCode.objects.get(user=user)
@@ -540,7 +513,7 @@ class AccountFlowTests(TestCase):
         self.assertContains(response, "Agree &amp; continue", html=True)
         self.assertContains(response, "?lang=en")
         self.assertContains(response, "?lang=uk")
-        self.assertContains(response, "?lang=ru")
+        self.assertNotContains(response, "?lang=ru")
 
         response = self.client.post(
             reverse("accounts:terms"),
@@ -563,12 +536,9 @@ class AccountFlowTests(TestCase):
         self.assertContains(response, "Приватна спільнота лише для друзів")
         self.assertContains(response, 'href="/accounts/terms/?lang=uk" class="active"')
 
-        response = self.client.get(
-            reverse("accounts:terms"),
-            {"lang": "ru"},
-        )
-        self.assertContains(response, "Добро пожаловать в FIFAriends")
-        self.assertContains(response, "Частное сообщество только для друзей")
+        response = self.client.get(reverse("accounts:terms"), {"lang": "ru"})
+        self.assertContains(response, "Ласкаво просимо до FIFAriends")
+        self.assertNotContains(response, 'href="/accounts/terms/?lang=ru"')
 
         response = self.client.post(
             reverse("accounts:terms"),
@@ -577,7 +547,22 @@ class AccountFlowTests(TestCase):
         self.assertRedirects(response, reverse("accounts:signup"))
         response = self.client.get(reverse("accounts:signup"))
         self.assertContains(response, "Create your account")
-        self.assertNotContains(response, "Создайте свою учетную запись")
+
+    def test_stale_russian_user_preference_falls_back_to_english(self):
+        user = User.objects.create_user(
+            "legacy-language@example.com",
+            "Legacy Language",
+            self.strong_password,
+            is_active=True,
+            language="ru",
+        )
+        self.client.force_login(user, backend="accounts.backends.EmailBackend")
+
+        response = self.client.get(reverse("home"))
+
+        self.assertContains(response, 'lang="en-gb"')
+        self.assertContains(response, "Betting Rules")
+        self.assertNotContains(response, ">RU</button>")
 
     def test_terms_use_developer_terminology(self):
         response = self.client.get(reverse("accounts:terms"), {"lang": "uk"})
@@ -585,9 +570,3 @@ class AccountFlowTests(TestCase):
         self.assertContains(response, "зв’язатися з розробником")
         self.assertContains(response, "Приймаю та погоджуюсь")
         self.assertNotContains(response, "творц")
-
-        response = self.client.get(reverse("accounts:terms"), {"lang": "ru"})
-        self.assertContains(response, "лично знающих разработчика")
-        self.assertContains(response, "Разработчик приложения не взимает")
-        self.assertContains(response, "Разработчик не выступает")
-        self.assertNotContains(response, "создател")

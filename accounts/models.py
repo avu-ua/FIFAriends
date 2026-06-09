@@ -40,7 +40,6 @@ class User(AbstractBaseUser, PermissionsMixin):
     class Language(models.TextChoices):
         ENGLISH = "en", _("English")
         UKRAINIAN = "uk", _("Ukrainian")
-        RUSSIAN = "ru", _("Russian")
 
     encrypted_email = models.TextField()
     email_hash = models.CharField(max_length=64, unique=True, db_index=True)

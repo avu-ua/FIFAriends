@@ -479,14 +479,14 @@ class TournamentTests(TestCase):
         self.assertContains(response, 'aria-current="page"')
 
     def test_info_page_is_translated(self):
-        self.user.language = "ru"
+        self.user.language = "uk"
         self.user.save(update_fields=["language"])
 
         response = self.client.get(reverse("tournament:info"))
 
-        self.assertContains(response, "Инфо")
-        self.assertContains(response, "Турнирные таблицы")
-        self.assertContains(response, "Расписание")
+        self.assertContains(response, "Інфо")
+        self.assertContains(response, "Турнірні таблиці")
+        self.assertContains(response, "Розклад")
         self.assertContains(response, "Рейтинги")
 
     def test_rankings_page_uses_spreadsheet_data_and_sortable_headers(self):

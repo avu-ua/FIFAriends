@@ -81,7 +81,6 @@ LANGUAGE_CODE = "en-gb"
 LANGUAGES = [
     ("en", "English"),
     ("uk", "Українська"),
-    ("ru", "Русский"),
 ]
 LOCALE_PATHS = [BASE_DIR / "locale"]
 TIME_ZONE = "Europe/Berlin"
@@ -106,7 +105,7 @@ LOGOUT_REDIRECT_URL = "accounts:login"
 FIELD_ENCRYPTION_KEY = os.getenv("FIELD_ENCRYPTION_KEY", "")
 BLIND_INDEX_KEY = os.getenv("BLIND_INDEX_KEY", SECRET_KEY)
 
-DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "fifariend@gmail.com")
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "webmaster@localhost")
 SERVICE_EMAIL = os.getenv("SERVICE_EMAIL", DEFAULT_FROM_EMAIL)
 EMAIL_BACKEND = os.getenv(
     "EMAIL_BACKEND",

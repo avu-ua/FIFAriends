@@ -8,7 +8,11 @@ class UserLanguageMiddleware:
 
     def __call__(self, request):
         language = settings.LANGUAGE_CODE
-        if request.user.is_authenticated:
+        supported_languages = {code for code, _label in settings.LANGUAGES}
+        if (
+            request.user.is_authenticated
+            and request.user.language in supported_languages
+        ):
             language = request.user.language
         translation.activate(language)
         request.LANGUAGE_CODE = translation.get_language()
