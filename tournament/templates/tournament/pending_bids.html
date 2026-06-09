@@ -48,7 +48,7 @@
                   </span>
                 </td>
                 <td class="outcome-points">{{ row.jackpot }}</td>
-                <td>{% if row.is_final %}<strong>{% translate "Final" %}</strong>{% else %}<a href="{% url 'tournament:open-biddings' %}">{% translate "Editable until" %}</a><br>{{ row.deadline|date:"d.m.Y @ H:i" }}{% endif %}</td>
+                <td>{% if row.is_final %}<strong>{% translate "Final" %}</strong>{% else %}<a href="{% url 'tournament:open-biddings' %}?bets=placed">{% translate "Editable until" %}</a><br>{{ row.deadline|date:"d.m.Y @ H:i" }}{% endif %}</td>
               </tr>
             {% endfor %}
           </tbody>
@@ -77,7 +77,7 @@
           </div>
           <dl>
             <div><dt>{% translate "Jackpot" %}</dt><dd>{{ row.jackpot }} {% translate "points" %}</dd></div>
-            <div><dt>{% translate "Status" %}</dt><dd>{% if row.is_final %}<strong>{% translate "Final" %}</strong>{% else %}<a href="{% url 'tournament:open-biddings' %}">{% translate "Editable until" %}</a> {{ row.deadline|date:"d.m.Y @ H:i" }}{% endif %}</dd></div>
+            <div><dt>{% translate "Status" %}</dt><dd>{% if row.is_final %}<strong>{% translate "Final" %}</strong>{% else %}<a href="{% url 'tournament:open-biddings' %}?bets=placed">{% translate "Editable until" %}</a> {{ row.deadline|date:"d.m.Y @ H:i" }}{% endif %}</dd></div>
           </dl>
         </article>
       {% endfor %}

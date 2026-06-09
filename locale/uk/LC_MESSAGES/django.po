@@ -902,6 +902,26 @@ msgstr "Розклад з’явиться після визначення уч�
 msgid "Open biddings"
 msgstr "Відкриті ставки"
 
+#: .\tournament\templates\tournament\open_biddings.html
+msgid "Filter matches by your betting status"
+msgstr "Фільтрувати матчі за статусом Вашої ставки"
+
+#: .\tournament\templates\tournament\open_biddings.html
+msgid "All open biddings"
+msgstr "Усі відкриті ставки"
+
+#: .\tournament\templates\tournament\open_biddings.html
+msgid "Your made bidding"
+msgstr "Ви зробили ставку"
+
+#: .\tournament\templates\tournament\open_biddings.html
+msgid "You did not place bets yet"
+msgstr "Ви ще не зробили ставку"
+
+#: .\tournament\templates\tournament\open_biddings.html
+msgid "No matches match the selected filters."
+msgstr "Немає матчів, що відповідають вибраним фільтрам."
+
 #: .\tournament\templates\tournament\open_biddings.html:45
 msgid "You made a bet"
 msgstr "Ви зробили ставку"

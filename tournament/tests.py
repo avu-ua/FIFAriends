@@ -794,7 +794,8 @@ class TournamentTests(TestCase):
         self.assertContains(response, "Editable until")
         self.assertContains(
             response,
-            f'href="{reverse("tournament:open-biddings")}">Editable until</a>',
+            f'href="{reverse("tournament:open-biddings")}?bets=placed">'
+            "Editable until</a>",
             count=2,
         )
         self.assertContains(response, "See Played Bids")
@@ -878,7 +879,63 @@ class TournamentTests(TestCase):
         self.assertNotContains(response, "Home 4")
         self.assertNotContains(response, "Home 5")
         self.assertContains(response, "bet-card-locked")
+        self.assertContains(
+            response,
+            'value="all" data-bet-filter>',
+        )
+        self.assertContains(
+            response,
+            'value="placed" data-bet-filter>',
+        )
+        self.assertContains(
+            response,
+            'value="unplaced" data-bet-filter checked>',
+        )
         self.assertContains(response, 'aria-current="page"')
+
+    @patch("tournament.views.get_snapshot")
+    @patch("tournament.views.timezone.now")
+    def test_open_biddings_filter_marks_cards_and_supports_placed_default(
+        self,
+        now_mock,
+        get_snapshot,
+    ):
+        now = self.betting_now()
+        now_mock.return_value = now
+        payload = self.betting_payload(
+            now,
+            [timedelta(hours=2), timedelta(hours=3)],
+        )
+        get_snapshot.return_value = SimpleNamespace(
+            payload=payload,
+            fetched_at=now,
+            last_error="",
+        )
+        self.create_bet(self.user, payload["matches"][0]["id"], (2, 1), now)
+
+        response = self.client.get(
+            reverse("tournament:open-biddings"),
+            {"bets": "placed"},
+        )
+
+        self.assertContains(
+            response,
+            'value="all" data-bet-filter>',
+        )
+        self.assertContains(
+            response,
+            'value="placed" data-bet-filter checked>',
+        )
+        self.assertContains(
+            response,
+            'value="unplaced" data-bet-filter>',
+        )
+        self.assertContains(response, 'data-bet-card-status="placed"')
+        self.assertContains(response, 'data-bet-card-status="unplaced"')
+        self.assertLess(
+            response.content.index(b"Home 1"),
+            response.content.index(b"Home 2"),
+        )
 
     @patch("tournament.views.get_snapshot")
     @patch("tournament.views.timezone.now")
