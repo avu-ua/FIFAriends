@@ -486,6 +486,18 @@ p { line-height: 1.65; }
 .status-icon { width: 64px; height: 64px; display: grid; place-items: center; margin: 0 auto 20px; border-radius: 50%; color: var(--green-950); background: var(--lime); font-size: 1.6rem; }
 .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding-top: 22px; border-top: 1px solid #dbe4df; }
 .setting-row p { margin: 0; color: var(--muted); }
+.setting-row .reminder-setting-status { margin-top: 6px; }
+.setting-action {
+  flex: 0 0 190px;
+  width: 190px;
+  min-width: 190px;
+  justify-content: center;
+  text-align: center;
+}
+.reminder-setting-form {
+  display: flex;
+  align-items: center;
+}
 .terms-lead { margin: 0 0 30px; color: var(--muted); font-size: 1.05rem; }
 .terms-content { display: grid; gap: 24px; }
 .terms-content section { padding-top: 22px; border-top: 1px solid #dbe4df; }
@@ -1842,7 +1854,11 @@ footer { position: relative; z-index: 1; padding: 0 20px 22px; color: rgba(255,2
     transform: translate(-60px, 0);
   }
   .card-links, .setting-row { align-items: stretch; flex-direction: column; }
-  .setting-row .btn { width: 100%; }
+  .setting-row .btn {
+    flex-basis: auto;
+    width: 100%;
+    min-width: 0;
+  }
   .terms-actions { grid-template-columns: 1fr; }
   .bet-actions,
   .bet-dialog-actions { grid-template-columns: 1fr; }

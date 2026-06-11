@@ -60,3 +60,25 @@ class Bet(models.Model):
 
     def __str__(self):
         return f"Bet {self.pk or 'new'}"
+
+
+class BetReminder(models.Model):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="bet_reminders",
+    )
+    match_id = models.PositiveBigIntegerField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    sent_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "match_id"],
+                name="unique_user_match_bet_reminder",
+            )
+        ]
+
+    def __str__(self):
+        return f"Bet reminder {self.pk or 'new'}"

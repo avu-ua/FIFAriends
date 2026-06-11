@@ -290,6 +290,15 @@ def settings_view(request):
 
 
 @login_required
+@require_POST
+def update_bet_reminders(request):
+    request.user.bet_reminders_enabled = request.POST.get("enabled") == "true"
+    request.user.save(update_fields=["bet_reminders_enabled"])
+    messages.success(request, _("Your email reminder preference has been updated."))
+    return redirect("accounts:settings")
+
+
+@login_required
 def change_password(request):
     form = PasswordChangeForm(request.user, request.POST or None)
     if request.method == "POST" and form.is_valid():
