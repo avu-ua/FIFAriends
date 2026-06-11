@@ -33,6 +33,15 @@ Heroku Scheduler):
 
 `python manage.py refresh_world_cup`
 
+Bet reminder emails use the cached snapshot and require a separate scheduled
+command:
+
+`python manage.py send_bet_reminders`
+
+Run the reminder command every 10 minutes. It does not contact
+football-data.org. Set `APP_BASE_URL` to the deployed HTTPS origin so links in
+the emails point to the correct website.
+
 ## Data protection
 
 Email addresses and nicknames are encrypted before database storage. Email

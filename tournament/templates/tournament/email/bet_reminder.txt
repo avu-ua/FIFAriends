@@ -1,0 +1,14 @@
+{% load i18n %}{% blocktranslate with nickname=nickname %}Hi {{ nickname }},{% endblocktranslate %}
+
+{% blocktranslate count match_count=matches|length %}You have not yet placed a bet for the following match:{% plural %}You have not yet placed bets for the following matches:{% endblocktranslate %}
+
+{% for match in matches %}{{ forloop.counter }}. {{ match.home.name }} vs {{ match.away.name }}
+{% translate "Kickoff" %}: {{ match.kickoff|date:"d.m.Y" }} {% translate "at" %} {{ match.kickoff|date:"H:i" }} CET
+{% translate "Betting closes" %}: {{ match.deadline|date:"d.m.Y" }} {% translate "at" %} {{ match.deadline|date:"H:i" }} CET
+
+{% endfor %}{% blocktranslate count match_count=matches|length %}Visit FIFAriends to place your bet before the deadline:{% plural %}Visit FIFAriends to place your bets before the deadlines:{% endblocktranslate %}
+{{ make_bet_url }}
+
+{% translate "You are receiving this email because betting reminders are enabled in your FIFAriends settings." %}
+{% translate "You may opt out of email reminders in Settings:" %}
+{{ settings_url }}

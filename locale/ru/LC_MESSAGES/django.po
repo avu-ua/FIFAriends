@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-09 10:59+0200\n"
+"POT-Creation-Date: 2026-06-11 14:15+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FIFAriends\n"
 "Language-Team: ru\n"
@@ -15,9 +15,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
-"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
 
 #: .\accounts\forms.py:19
 msgid "Nickname"
@@ -118,12 +116,8 @@ msgid "Password must contain %(requirements)s."
 msgstr "Пароль должен содержать %(requirements)s."
 
 #: .\accounts\validators.py:26
-msgid ""
-"Your password must include an uppercase letter, a lowercase letter, a "
-"number, and a special character."
-msgstr ""
-"Ваш пароль должен содержать прописную букву, строчную букву, цифру и "
-"специальный символ."
+msgid "Your password must include an uppercase letter, a lowercase letter, a number, and a special character."
+msgstr "Ваш пароль должен содержать прописную букву, строчную букву, цифру и специальный символ."
 
 #: .\accounts\views.py:63 .\accounts\views.py:103
 msgid "An administrator has already been registered."
@@ -155,12 +149,8 @@ msgid "The data update failed: %(error)s"
 msgstr "Не удалось обновить данные: %(error)s"
 
 #: .\accounts\views.py:232
-msgid ""
-"Tournament data has been updated. Related tables and bid calculations now "
-"use the latest available results."
-msgstr ""
-"Данные турнира обновлены. Соответствующие таблицы и расчеты ставок теперь "
-"используют последние доступные результаты."
+msgid "Tournament data has been updated. Related tables and bid calculations now use the latest available results."
+msgstr "Данные турнира обновлены. Соответствующие таблицы и расчеты ставок теперь используют последние доступные результаты."
 
 #: .\accounts\views.py:278
 msgid "A new user has been allowed to use the app."
@@ -170,7 +160,11 @@ msgstr "Новому пользователю разрешено использ�
 msgid "Incorrect code has been entered. No new user has been admitted."
 msgstr "Введен неверный код. Ни один новый пользователь не был допущен."
 
-#: .\accounts\views.py:299
+#: .\accounts\views.py:297
+msgid "Your email reminder preference has been updated."
+msgstr "Ваши настройки напоминаний по электронной почте обновлены."
+
+#: .\accounts\views.py:308
 msgid "Your password has been changed."
 msgstr "Ваш пароль был изменен."
 
@@ -230,21 +224,15 @@ msgstr "Экспортировать подробную таблицу"
 
 #: .\templates\accounts\admin_panel.html:52
 msgid "Download match balances with grouped, expandable detail rows."
-msgstr ""
-"Загрузите балансы совпадений с сгруппированными расширяемыми строками "
-"подробностей."
+msgstr "Загрузите балансы совпадений с сгруппированными расширяемыми строками подробностей."
 
 #: .\templates\accounts\approve_user.html:7
 msgid "Approve a friend"
 msgstr "Одобрить друга"
 
 #: .\templates\accounts\approve_user.html:8
-msgid ""
-"Enter the six-digit code given to you by the new user. No identity "
-"information will be displayed."
-msgstr ""
-"Введите шестизначный код, предоставленный вам новым пользователем. Никакая "
-"идентификационная информация не будет отображаться."
+msgid "Enter the six-digit code given to you by the new user. No identity information will be displayed."
+msgstr "Введите шестизначный код, предоставленный вам новым пользователем. Никакая идентификационная информация не будет отображаться."
 
 #: .\templates\accounts\approve_user.html:12
 msgid "Approve access"
@@ -260,8 +248,7 @@ msgstr "Изменить пароль"
 
 #: .\templates\accounts\change_password.html:8
 msgid "Confirm your account details before choosing a new password."
-msgstr ""
-"Подтвердите данные своей учетной записи, прежде чем выбирать новый пароль."
+msgstr "Подтвердите данные своей учетной записи, прежде чем выбирать новый пароль."
 
 #: .\templates\accounts\change_password.html:12
 msgid "Update password"
@@ -292,20 +279,12 @@ msgid "Request received"
 msgstr "Запрос получен"
 
 #: .\templates\accounts\forgot_password_done.html:8
-msgid ""
-"Thank you. If your email address is registered with us, a new auto-generated "
-"password will shortly be emailed to you."
-msgstr ""
-"Спасибо. Если ваш адрес электронной почты зарегистрирован у нас, в ближайшее "
-"время вам будет отправлен новый автоматически сгенерированный пароль."
+msgid "Thank you. If your email address is registered with us, a new auto-generated password will shortly be emailed to you."
+msgstr "Спасибо. Если ваш адрес электронной почты зарегистрирован у нас, в ближайшее время вам будет отправлен новый автоматически сгенерированный пароль."
 
 #: .\templates\accounts\forgot_password_done.html:9
-msgid ""
-"Check your spam folder if it does not arrive within 10 minutes. Change the "
-"temporary password after you regain access."
-msgstr ""
-"Проверьте папку со спамом, если оно не пришло в течение 10 минут. Измените "
-"временный пароль после восстановления доступа."
+msgid "Check your spam folder if it does not arrive within 10 minutes. Change the temporary password after you regain access."
+msgstr "Проверьте папку со спамом, если оно не пришло в течение 10 минут. Измените временный пароль после восстановления доступа."
 
 #: .\templates\accounts\forgot_password_done.html:10
 msgid "Return to login"
@@ -341,6 +320,7 @@ msgid "Your account"
 msgstr "Ваш аккаунт"
 
 #: .\templates\accounts\settings.html:7 .\templates\base.html:95
+#: .\tournament\templates\tournament\email\bet_reminder.html:20
 msgid "Settings"
 msgstr "Настройки"
 
@@ -358,6 +338,35 @@ msgctxt "settings button"
 msgid "Change password"
 msgstr "Обновить"
 
+#: .\templates\accounts\settings.html:17 .\templates\accounts\settings.html:23
+#: .\templates\accounts\settings.html:27
+msgid "Email reminders"
+msgstr "Напоминания по электронной почте"
+
+#: .\templates\accounts\settings.html:18
+msgid "Receive reminders when you have not placed bets on forthcoming matches."
+msgstr "Получайте напоминания, если Вы не сделали ставки на предстоящие матчи."
+
+#: .\templates\accounts\settings.html:23
+msgctxt "email reminders status"
+msgid "enabled"
+msgstr "включены"
+
+#: .\templates\accounts\settings.html:25
+msgctxt "email reminders button"
+msgid "Disable"
+msgstr "Отключить"
+
+#: .\templates\accounts\settings.html:27
+msgctxt "email reminders status"
+msgid "disabled"
+msgstr "отключены"
+
+#: .\templates\accounts\settings.html:29
+msgctxt "email reminders button"
+msgid "Enable"
+msgstr "Включить"
+
 #: .\templates\accounts\signup.html:6
 msgid "Join the squad"
 msgstr "Присоединяйтесь к отряду"
@@ -368,9 +377,7 @@ msgstr "Создайте свою учетную запись"
 
 #: .\templates\accounts\signup.html:8
 msgid "Choose the nickname your friends will see. Your email stays private."
-msgstr ""
-"Выберите псевдоним, который увидят ваши друзья. Ваша электронная почта "
-"остается конфиденциальной."
+msgstr "Выберите псевдоним, который увидят ваши друзья. Ваша электронная почта остается конфиденциальной."
 
 #: .\templates\accounts\signup.html:12
 msgid "Continue"
@@ -385,12 +392,8 @@ msgid "Check your email"
 msgstr "Проверьте свою электронную почту"
 
 #: .\templates\accounts\signup_pending.html:8
-msgid ""
-"We sent you a six-digit code. Contact the administrator in person within 48 "
-"hours and provide only that code."
-msgstr ""
-"Мы отправили вам шестизначный код. Свяжитесь с администратором лично в "
-"течение 48 часов и сообщите только этот код."
+msgid "We sent you a six-digit code. Contact the administrator in person within 48 hours and provide only that code."
+msgstr "Мы отправили вам шестизначный код. Свяжитесь с администратором лично в течение 48 часов и сообщите только этот код."
 
 #: .\templates\accounts\signup_pending.html:9
 msgid "Once your access is approved, return to the login page."
@@ -413,34 +416,20 @@ msgid "Welcome to FIFAriends"
 msgstr "Добро пожаловать в FIFAriends"
 
 #: .\templates\accounts\terms.html:17
-msgid ""
-"This application has been created for a private circle of friends to make "
-"following the FIFA World Cup 2026 more enjoyable and engaging."
-msgstr ""
-"Это приложение было создано для частного круга друзей, чтобы сделать "
-"отслеживание FIFA World Cup 2026 более приятным и увлекательным."
+msgid "This application has been created for a private circle of friends to make following the FIFA World Cup 2026 more enjoyable and engaging."
+msgstr "Это приложение было создано для частного круга друзей, чтобы сделать отслеживание FIFA World Cup 2026 более приятным и увлекательным."
 
 #: .\templates\accounts\terms.html:21
 msgid "Private Friends-Only Community"
 msgstr "Частное сообщество только для друзей"
 
 #: .\templates\accounts\terms.html:22
-msgid ""
-"This application is intended exclusively for people who personally know the "
-"creator of the application and have been individually approved for access."
-msgstr ""
-"Это приложение предназначено исключительно для людей, лично знающих "
-"разработчика и получивших индивидуальное одобрение доступа."
+msgid "This application is intended exclusively for people who personally know the creator of the application and have been individually approved for access."
+msgstr "Это приложение предназначено исключительно для людей, лично знающих разработчика и получивших индивидуальное одобрение доступа."
 
 #: .\templates\accounts\terms.html:23
-msgid ""
-"If you do not personally know the creator or have received access by "
-"mistake, you must stop using the application and contact the creator for "
-"account removal."
-msgstr ""
-"Если вы лично не знакомы с разработчиком или получили доступ по ошибке, вам "
-"необходимо прекратить использование приложения и обратиться к разработчику "
-"для удаления аккаунта."
+msgid "If you do not personally know the creator or have received access by mistake, you must stop using the application and contact the creator for account removal."
+msgstr "Если вы лично не знакомы с разработчиком или получили доступ по ошибке, вам необходимо прекратить использование приложения и обратиться к разработчику для удаления аккаунта."
 
 #: .\templates\accounts\terms.html:27
 msgid "No Commercial Purpose"
@@ -451,56 +440,28 @@ msgid "The application is operated on a non-commercial basis."
 msgstr "Приложение работает на некоммерческой основе."
 
 #: .\templates\accounts\terms.html:29
-msgid ""
-"The creator of the application does not charge any participation fees, "
-"commissions, service fees, administrative fees, or any other form of "
-"compensation related to bets placed through the application."
-msgstr ""
-"Разработчик приложения не взимает никаких сборов за участие, комиссий, платы "
-"за обслуживание, административных сборов или иных форм компенсации, "
-"связанных со ставками, размещенными через приложение."
+msgid "The creator of the application does not charge any participation fees, commissions, service fees, administrative fees, or any other form of compensation related to bets placed through the application."
+msgstr "Разработчик приложения не взимает никаких сборов за участие, комиссий, платы за обслуживание, административных сборов или иных форм компенсации, связанных со ставками, размещенными через приложение."
 
 #: .\templates\accounts\terms.html:30
-msgid ""
-"The creator participates on the same basis as any other user and may only "
-"receive money from another user by winning a bet in which the creator is "
-"personally involved."
-msgstr ""
-"Разработчик участвует на тех же основаниях, что и любой другой пользователь, "
-"и может получить деньги от другого пользователя только при выигрыше ставки, "
-"в которой разработчик лично участвует."
+msgid "The creator participates on the same basis as any other user and may only receive money from another user by winning a bet in which the creator is personally involved."
+msgstr "Разработчик участвует на тех же основаниях, что и любой другой пользователь, и может получить деньги от другого пользователя только при выигрыше ставки, в которой разработчик лично участвует."
 
 #: .\templates\accounts\terms.html:34
 msgid "User Responsibility"
 msgstr "Ответственность пользователя"
 
 #: .\templates\accounts\terms.html:35
-msgid ""
-"All bets, agreements, payments, and settlements are made directly between "
-"users at their own discretion and responsibility."
-msgstr ""
-"Все ставки, соглашения, платежи и расчеты осуществляются непосредственно "
-"между пользователями на их усмотрение и под ответственность."
+msgid "All bets, agreements, payments, and settlements are made directly between users at their own discretion and responsibility."
+msgstr "Все ставки, соглашения, платежи и расчеты осуществляются непосредственно между пользователями на их усмотрение и под ответственность."
 
 #: .\templates\accounts\terms.html:36
-msgid ""
-"The application merely provides a platform for friends to record and track "
-"friendly wagers. The creator does not act as a bookmaker, betting operator, "
-"financial intermediary, escrow service, payment processor, or guarantor of "
-"any transaction."
-msgstr ""
-"Приложение лишь предоставляет друзьям платформу для записи и отслеживания "
-"дружеских ставок. Разработчик не выступает в качестве букмекера, оператора "
-"ставок, финансового посредника, эскроу-сервиса, платежного оператора или "
-"гаранта какой-либо транзакции."
+msgid "The application merely provides a platform for friends to record and track friendly wagers. The creator does not act as a bookmaker, betting operator, financial intermediary, escrow service, payment processor, or guarantor of any transaction."
+msgstr "Приложение лишь предоставляет друзьям платформу для записи и отслеживания дружеских ставок. Разработчик не выступает в качестве букмекера, оператора ставок, финансового посредника, эскроу-сервиса, платежного оператора или гаранта какой-либо транзакции."
 
 #: .\templates\accounts\terms.html:37
-msgid ""
-"Users remain solely responsible for complying with any laws or regulations "
-"that may apply to them."
-msgstr ""
-"Пользователи несут единоличную ответственность за соблюдение любых законов и "
-"правил, которые могут к ним применяться."
+msgid "Users remain solely responsible for complying with any laws or regulations that may apply to them."
+msgstr "Пользователи несут единоличную ответственность за соблюдение любых законов и правил, которые могут к ним применяться."
 
 #: .\templates\accounts\terms.html:41
 msgid "Fair Use"
@@ -512,43 +473,27 @@ msgstr "Используя это приложение, пользователи
 
 #: .\templates\accounts\terms.html:44
 msgid "Participate in good faith and treat other users respectfully."
-msgstr ""
-"Участвуйте добросовестно и уважительно относитесь к другим пользователям."
+msgstr "Участвуйте добросовестно и уважительно относитесь к другим пользователям."
 
 #: .\templates\accounts\terms.html:45
 msgid "Honor bets and commitments they voluntarily enter into."
-msgstr ""
-"Соблюдайте ставки и обязательства, которые они добровольно берут на себя."
+msgstr "Соблюдайте ставки и обязательства, которые они добровольно берут на себя."
 
 #: .\templates\accounts\terms.html:46
-msgid ""
-"Refrain from creating accounts for non-friends or sharing access with third "
-"parties."
-msgstr ""
-"Воздержитесь от создания учетных записей для тех, кто не является вашим "
-"другом, и не делитесь доступом с третьими лицами."
+msgid "Refrain from creating accounts for non-friends or sharing access with third parties."
+msgstr "Воздержитесь от создания учетных записей для тех, кто не является вашим другом, и не делитесь доступом с третьими лицами."
 
 #: .\templates\accounts\terms.html:47
-msgid ""
-"Use the application only for its intended purpose as a private social "
-"activity among friends."
-msgstr ""
-"Используйте приложение только по прямому назначению в качестве частной "
-"социальной активности среди друзей."
+msgid "Use the application only for its intended purpose as a private social activity among friends."
+msgstr "Используйте приложение только по прямому назначению в качестве частной социальной активности среди друзей."
 
 #: .\templates\accounts\terms.html:52
 msgid "Acceptance"
 msgstr "Принятие"
 
 #: .\templates\accounts\terms.html:53
-msgid ""
-"By creating an account and continuing to use the application, you "
-"acknowledge that you have read and understood this notice and agree to abide "
-"by these principles."
-msgstr ""
-"Создавая учетную запись и продолжая использовать приложение, вы "
-"подтверждаете, что прочитали и поняли настоящее уведомление и соглашаетесь "
-"соблюдать эти принципы."
+msgid "By creating an account and continuing to use the application, you acknowledge that you have read and understood this notice and agree to abide by these principles."
+msgstr "Создавая учетную запись и продолжая использовать приложение, вы подтверждаете, что прочитали и поняли настоящее уведомление и соглашаетесь соблюдать эти принципы."
 
 #: .\templates\accounts\terms.html:59
 msgid "Cancel"
@@ -567,12 +512,8 @@ msgid "Enter verification code"
 msgstr "Введите код подтверждения"
 
 #: .\templates\accounts\verify_admin.html:8
-msgid ""
-"A six-digit code was sent to the FIFAriends service mailbox. It expires in "
-"15 minutes."
-msgstr ""
-"На почтовый ящик службы FIFAriends был отправлен шестизначный код. Срок "
-"действия истекает через 15 минут."
+msgid "A six-digit code was sent to the FIFAriends service mailbox. It expires in 15 minutes."
+msgstr "На почтовый ящик службы FIFAriends был отправлен шестизначный код. Срок действия истекает через 15 минут."
 
 #: .\templates\accounts\verify_admin.html:12
 msgid "Verify account"
@@ -595,6 +536,7 @@ msgid "Betting Rules"
 msgstr "Правила ставок"
 
 #: .\templates\base.html:47 .\templates\base.html:74
+#: .\tournament\templates\tournament\email\bet_reminder.html:17
 msgid "Make Bet"
 msgstr "Сделать ставку"
 
@@ -668,14 +610,11 @@ msgstr "Нажмите на значок профиля пользователя
 
 #: .\templates\home.html:6
 msgid "Select \"Betting Rules\" for answers on how the stuff works"
-msgstr ""
-"Выберите «Правила ставок», чтобы получить ответы о том, как все работает."
+msgstr "Выберите «Правила ставок», чтобы получить ответы о том, как все работает."
 
 #: .\templates\home.html:7
 msgid "Tournament Groups and Teams can be viewed in \"Info -> Standings\""
-msgstr ""
-"Группы и команды турнира можно посмотреть в разделе «Инфо -> Турнирные "
-"таблицы»."
+msgstr "Группы и команды турнира можно посмотреть в разделе «Инфо -> Турнирные таблицы»."
 
 #: .\templates\home.html:8
 msgid "Games calendar is in \"Info -> Schedules\""
@@ -690,12 +629,8 @@ msgid "\"Outcomes\" shows current status of bidders’ positions"
 msgstr "«Результаты ставок» показывают текущие позиции участников."
 
 #: .\templates\home.html:11
-msgid ""
-"Menu item \"Info -> Rankings\" may help you with your decision as to what "
-"team to place your bet on."
-msgstr ""
-"Пункт меню «Инфо -> Рейтинги» может помочь Вам решить, на какую команду "
-"сделать ставку."
+msgid "Menu item \"Info -> Rankings\" may help you with your decision as to what team to place your bet on."
+msgstr "Пункт меню «Инфо -> Рейтинги» может помочь Вам решить, на какую команду сделать ставку."
 
 #: .\tournament\outcomes.py:95
 msgid "Number of bets"
@@ -712,6 +647,14 @@ msgstr "Количество завоеваний вторых премий"
 #: .\tournament\outcomes.py:109
 msgid "Points balance"
 msgstr "Баланс баллов"
+
+#: .\tournament\reminders.py:108
+msgid "FIFAriends reminder: place your bet before kickoff"
+msgid_plural "FIFAriends reminder: place your bets before kickoff"
+msgstr[0] "Напоминание FIFAriends: сделайте ставку до начала матча"
+msgstr[1] "Напоминание FIFAriends: сделайте ставки до начала матчей"
+msgstr[2] "Напоминание FIFAriends: сделайте ставки до начала матчей"
+msgstr[3] "Напоминание FIFAriends: сделайте ставки до начала матчей"
 
 #: .\tournament\services.py:32 .\tournament\services.py:43
 msgid "Round of 32"
@@ -765,6 +708,66 @@ msgstr "Подлежит подтверждению"
 msgid "Stadium to be confirmed"
 msgstr "Стадион уточняется"
 
+#: .\tournament\templates\tournament\email\bet_reminder.html:4
+#: .\tournament\templates\tournament\email\bet_reminder.txt:1
+#, python-format
+msgid "Hi %(nickname)s,"
+msgstr "Здравствуйте, %(nickname)s,"
+
+#: .\tournament\templates\tournament\email\bet_reminder.html:5
+#: .\tournament\templates\tournament\email\bet_reminder.txt:3
+msgid "You have not yet placed a bet for the following match:"
+msgid_plural "You have not yet placed bets for the following matches:"
+msgstr[0] "Вы еще не сделали ставку на следующий матч:"
+msgstr[1] "Вы еще не сделали ставки на следующие матчи:"
+msgstr[2] "Вы еще не сделали ставки на следующие матчи:"
+msgstr[3] "Вы еще не сделали ставки на следующие матчи:"
+
+#: .\tournament\templates\tournament\email\bet_reminder.html:10
+#: .\tournament\templates\tournament\email\bet_reminder.txt:6
+#: .\tournament\templates\tournament\open_biddings.html:85
+#: .\tournament\templates\tournament\pending_bids.html:25
+#: .\tournament\templates\tournament\schedules.html:27
+#: .\tournament\templates\tournament\schedules.html:78
+msgid "Kickoff"
+msgstr "Начало"
+
+#: .\tournament\templates\tournament\email\bet_reminder.html:10
+#: .\tournament\templates\tournament\email\bet_reminder.html:11
+#: .\tournament\templates\tournament\email\bet_reminder.txt:6
+#: .\tournament\templates\tournament\email\bet_reminder.txt:7
+#: .\tournament\templates\tournament\open_biddings.html:163
+msgid "at"
+msgstr "в"
+
+#: .\tournament\templates\tournament\email\bet_reminder.html:11
+#: .\tournament\templates\tournament\email\bet_reminder.txt:7
+#: .\tournament\templates\tournament\open_biddings.html:89
+msgid "Betting closes"
+msgstr "Ставки закрываются"
+
+#: .\tournament\templates\tournament\email\bet_reminder.html:16
+#: .\tournament\templates\tournament\email\bet_reminder.txt:9
+msgid "Visit FIFAriends to place your bet before the deadline:"
+msgid_plural "Visit FIFAriends to place your bets before the deadlines:"
+msgstr[0] "Перейдите в FIFAriends, чтобы сделать ставку до крайнего срока:"
+msgstr[1] "Перейдите в FIFAriends, чтобы сделать ставки до крайних сроков:"
+msgstr[2] "Перейдите в FIFAriends, чтобы сделать ставки до крайних сроков:"
+msgstr[3] "Перейдите в FIFAriends, чтобы сделать ставки до крайних сроков:"
+
+#: .\tournament\templates\tournament\email\bet_reminder.html:19
+#: .\tournament\templates\tournament\email\bet_reminder.txt:12
+msgid "You are receiving this email because betting reminders are enabled in your FIFAriends settings."
+msgstr "Вы получили это письмо, потому что напоминания о ставках включены в Ваших настройках FIFAriends."
+
+#: .\tournament\templates\tournament\email\bet_reminder.html:20
+msgid "You may opt out of email reminders in"
+msgstr "Вы можете отказаться от напоминаний по электронной почте в разделе"
+
+#: .\tournament\templates\tournament\email\bet_reminder.txt:13
+msgid "You may opt out of email reminders in Settings:"
+msgstr "Вы можете отказаться от напоминаний по электронной почте в Настройках:"
+
 #: .\tournament\templates\tournament\groups.html:9
 msgid "Group standings"
 msgstr "Групповой зачет"
@@ -776,12 +779,8 @@ msgstr "Смотреть плей-офф"
 #: .\tournament\templates\tournament\groups.html:15
 #: .\tournament\templates\tournament\knockouts.html:15
 #: .\tournament\templates\tournament\schedules.html:15
-msgid ""
-"Live tournament data is not available yet. Configure the API token or try "
-"again later."
-msgstr ""
-"Данные о живых турнирах пока недоступны. Настройте токен API или повторите "
-"попытку позже."
+msgid "Live tournament data is not available yet. Configure the API token or try again later."
+msgstr "Данные о живых турнирах пока недоступны. Настройте токен API или повторите попытку позже."
 
 #: .\tournament\templates\tournament\groups.html:17
 #: .\tournament\templates\tournament\knockouts.html:17
@@ -851,9 +850,7 @@ msgstr "Pts"
 
 #: .\tournament\templates\tournament\groups.html:67
 msgid "Teams will appear when supplied by the competition data provider."
-msgstr ""
-"Команды появятся, если они будут предоставлены поставщиком данных о "
-"соревнованиях."
+msgstr "Команды появятся, если они будут предоставлены поставщиком данных о соревнованиях."
 
 #: .\tournament\templates\tournament\index.html:8
 msgid "Choose a tournament stage to view the latest cached information."
@@ -904,164 +901,134 @@ msgstr "Светильники появятся, когда определятс
 msgid "Open biddings"
 msgstr "Открытые ставки"
 
-#: .\tournament\templates\tournament\open_biddings.html
+#: .\tournament\templates\tournament\open_biddings.html:12
 msgid "Filter matches by your betting status"
 msgstr "Фильтровать матчи по статусу Вашей ставки"
 
-#: .\tournament\templates\tournament\open_biddings.html
+#: .\tournament\templates\tournament\open_biddings.html:15
 msgid "All open biddings"
 msgstr "Все открытые ставки"
 
-#: .\tournament\templates\tournament\open_biddings.html
+#: .\tournament\templates\tournament\open_biddings.html:19
 msgid "Your made bidding"
 msgstr "Вы сделали ставку"
 
-#: .\tournament\templates\tournament\open_biddings.html
+#: .\tournament\templates\tournament\open_biddings.html:23
 msgid "You did not place bets yet"
 msgstr "Вы еще не сделали ставку"
 
-#: .\tournament\templates\tournament\open_biddings.html
-msgid "No matches match the selected filters."
-msgstr "Нет матчей, соответствующих выбранным фильтрам."
-
-#: .\tournament\templates\tournament\open_biddings.html:45
+#: .\tournament\templates\tournament\open_biddings.html:62
 msgid "You made a bet"
 msgstr "Вы сделали ставку"
 
-#: .\tournament\templates\tournament\open_biddings.html:47
+#: .\tournament\templates\tournament\open_biddings.html:64
 msgid "You and 1 friend made bets"
 msgstr "Вы и 1 друг сделали ставки"
 
-#: .\tournament\templates\tournament\open_biddings.html:49
+#: .\tournament\templates\tournament\open_biddings.html:66
 #, python-format
 msgid "You and %(counter)s friend made bets"
 msgid_plural "You and %(counter)s friends made bets"
 msgstr[0] ""
 msgstr[1] ""
 
-#: .\tournament\templates\tournament\open_biddings.html:52
+#: .\tournament\templates\tournament\open_biddings.html:69
 msgid "No bids yet for this match"
 msgstr "На этот матч еще нет ставок"
 
-#: .\tournament\templates\tournament\open_biddings.html:54
+#: .\tournament\templates\tournament\open_biddings.html:71
 msgid "1 friend made a bet"
 msgstr "1 друг сделал ставку"
 
-#: .\tournament\templates\tournament\open_biddings.html:56
+#: .\tournament\templates\tournament\open_biddings.html:73
 #, python-format
 msgid "%(counter)s friend made a bet"
 msgid_plural "%(counter)s friends made bets"
 msgstr[0] ""
 msgstr[1] ""
 
-#: .\tournament\templates\tournament\open_biddings.html:68
-#: .\tournament\templates\tournament\pending_bids.html:25
-#: .\tournament\templates\tournament\schedules.html:27
-#: .\tournament\templates\tournament\schedules.html:78
-msgid "Kickoff"
-msgstr "Начало"
+#: .\tournament\templates\tournament\open_biddings.html:95
+#: .\tournament\templates\tournament\open_biddings.html:119
+#: .\tournament\templates\tournament\open_biddings.html:146
+#: .\tournament\templates\tournament\open_biddings.html:149
+msgid "Placing or altering the bet is no longer possible as the deadline has passed."
+msgstr "Разместить или изменить ставку больше невозможно, поскольку крайний срок истек."
 
-#: .\tournament\templates\tournament\open_biddings.html:72
-msgid "Betting closes"
-msgstr "Ставки закрываются"
-
-#: .\tournament\templates\tournament\open_biddings.html:78
-#: .\tournament\templates\tournament\open_biddings.html:102
-#: .\tournament\templates\tournament\open_biddings.html:129
-#: .\tournament\templates\tournament\open_biddings.html:132
-msgid ""
-"Placing or altering the bet is no longer possible as the deadline has passed."
-msgstr ""
-"Разместить или изменить ставку больше невозможно, поскольку крайний срок "
-"истек."
-
-#: .\tournament\templates\tournament\open_biddings.html:130
+#: .\tournament\templates\tournament\open_biddings.html:147
 msgid "Update bet"
 msgstr "Обновить ставку"
 
-#: .\tournament\templates\tournament\open_biddings.html:130
+#: .\tournament\templates\tournament\open_biddings.html:147
 msgid "Place bet"
 msgstr "Сделать ставку"
 
-#: .\tournament\templates\tournament\open_biddings.html:133
+#: .\tournament\templates\tournament\open_biddings.html:150
 msgid "Cancel bet"
 msgstr "Отменить ставку"
 
-#: .\tournament\templates\tournament\open_biddings.html:143
-msgid ""
-"No bids can be placed at the moment as no match starts within the next 144 "
-"hours. Please come back here later. The nearest match is"
-msgstr ""
-"В данный момент ставки не могут быть сделаны, поскольку в течение следующих "
-"144 часов матч не начнется. Пожалуйста, вернитесь сюда позже. Ближайший матч"
+#: .\tournament\templates\tournament\open_biddings.html:158
+msgid "No matches match the selected filters."
+msgstr "Нет матчей, соответствующих выбранным фильтрам."
 
-#: .\tournament\templates\tournament\open_biddings.html:143
+#: .\tournament\templates\tournament\open_biddings.html:163
+msgid "No bids can be placed at the moment as no match starts within the next 144 hours. Please come back here later. The nearest match is"
+msgstr "В данный момент ставки не могут быть сделаны, поскольку в течение следующих 144 часов матч не начнется. Пожалуйста, вернитесь сюда позже. Ближайший матч"
+
+#: .\tournament\templates\tournament\open_biddings.html:163
 msgid "on"
 msgstr "на"
 
-#: .\tournament\templates\tournament\open_biddings.html:143
-msgid "at"
-msgstr "в"
-
-#: .\tournament\templates\tournament\open_biddings.html:143
+#: .\tournament\templates\tournament\open_biddings.html:163
 msgid "and you can"
 msgstr "и ты можешь"
 
-#: .\tournament\templates\tournament\open_biddings.html:143
+#: .\tournament\templates\tournament\open_biddings.html:163
 msgid "bet from"
 msgstr "ставка от"
 
-#: .\tournament\templates\tournament\open_biddings.html:145
-msgid ""
-"No bids can be placed at the moment. There are no future matches in the "
-"current schedule."
-msgstr ""
-"На данный момент ставки не могут быть размещены. В текущем расписании "
-"будущих матчей нет."
+#: .\tournament\templates\tournament\open_biddings.html:165
+msgid "No bids can be placed at the moment. There are no future matches in the current schedule."
+msgstr "На данный момент ставки не могут быть размещены. В текущем расписании будущих матчей нет."
 
-#: .\tournament\templates\tournament\open_biddings.html:153
+#: .\tournament\templates\tournament\open_biddings.html:173
 msgid "Confirm action"
 msgstr "Подтвердить действие"
 
-#: .\tournament\templates\tournament\open_biddings.html:154
+#: .\tournament\templates\tournament\open_biddings.html:174
 msgid "Are you sure you want to continue?"
 msgstr "Вы уверены, что хотите продолжить?"
 
-#: .\tournament\templates\tournament\open_biddings.html:156
+#: .\tournament\templates\tournament\open_biddings.html:176
 msgid "No, cancel"
 msgstr "Нет, отменить"
 
-#: .\tournament\templates\tournament\open_biddings.html:157
+#: .\tournament\templates\tournament\open_biddings.html:177
 msgid "Yes, proceed"
 msgstr "Да, продолжить"
 
-#: .\tournament\templates\tournament\open_biddings.html:164
+#: .\tournament\templates\tournament\open_biddings.html:184
 msgid "Use whole numbers from 0 to 9 for both teams."
 msgstr "Используйте целые числа от 0 до 9 для обеих команд."
 
-#: .\tournament\templates\tournament\open_biddings.html:165
-msgid ""
-"This action is no longer possible because the betting deadline has passed."
-msgstr ""
-"Это действие больше невозможно, поскольку срок размещения ставок истек."
+#: .\tournament\templates\tournament\open_biddings.html:185
+msgid "This action is no longer possible because the betting deadline has passed."
+msgstr "Это действие больше невозможно, поскольку срок размещения ставок истек."
 
-#: .\tournament\templates\tournament\open_biddings.html:166
+#: .\tournament\templates\tournament\open_biddings.html:186
 msgid "Are you sure you want to cancel this bet?"
 msgstr "Вы уверены, что хотите отменить эту ставку?"
 
-#: .\tournament\templates\tournament\open_biddings.html:167
+#: .\tournament\templates\tournament\open_biddings.html:187
 msgid "Are you sure you want to update this bet?"
 msgstr "Вы уверены, что хотите обновить эту ставку?"
 
-#: .\tournament\templates\tournament\open_biddings.html:168
+#: .\tournament\templates\tournament\open_biddings.html:188
 msgid "Are you sure you want to place this bet?"
 msgstr "Вы уверены, что хотите сделать эту ставку?"
 
 #: .\tournament\templates\tournament\outcomes.html:8
 msgid "Review bets awaiting results or see points from settled matches."
-msgstr ""
-"Просмотрите ставки, ожидающие результатов, или просмотрите очки в решенных "
-"матчах."
+msgstr "Просмотрите ставки, ожидающие результатов, или просмотрите очки в решенных матчах."
 
 #: .\tournament\templates\tournament\outcomes.html:13
 #: .\tournament\templates\tournament\pending_bids.html:9
@@ -1217,12 +1184,8 @@ msgid "Compare the finalists using their FIFA Men's World Ranking."
 msgstr "Сравните финалистов по рейтингу мужских сборных FIFA."
 
 #: .\tournament\templates\tournament\rankings.html:11
-msgid ""
-"FIFA official world rankings (out of 211 teams) as at 01/04/2026. Any "
-"updated rankings can be checked at"
-msgstr ""
-"Официальный мировой рейтинг FIFA (среди 211 команд) по состоянию на "
-"01/04/2026. Обновленный рейтинг можно проверить по адресу"
+msgid "FIFA official world rankings (out of 211 teams) as at 01/04/2026. Any updated rankings can be checked at"
+msgstr "Официальный мировой рейтинг FIFA (среди 211 команд) по состоянию на 01/04/2026. Обновленный рейтинг можно проверить по адресу"
 
 #: .\tournament\templates\tournament\rankings.html:21
 msgid "Sort by Team names"
@@ -1253,25 +1216,16 @@ msgid "Do I have a duty to place bets?"
 msgstr "Обязан ли я делать ставки?"
 
 #: .\tournament\templates\tournament\rules.html:17
-msgid ""
-"No. Participation is completely voluntary. You may place bets on any matches "
-"you wish, or not place any bets at all."
-msgstr ""
-"Нет. Участие полностью добровольное. Вы можете делать ставки на любые матчи "
-"по вашему желанию или вообще не делать ставок."
+msgid "No. Participation is completely voluntary. You may place bets on any matches you wish, or not place any bets at all."
+msgstr "Нет. Участие полностью добровольное. Вы можете делать ставки на любые матчи по вашему желанию или вообще не делать ставок."
 
 #: .\tournament\templates\tournament\rules.html:22
 msgid "How much is one bet?"
 msgstr "Сколько стоит одна ставка?"
 
 #: .\tournament\templates\tournament\rules.html:24
-msgid ""
-"Every bet costs 100 points, which are equivalent to CHF 1. All bets have the "
-"same value. You cannot bet more or less than 100 points on a match."
-msgstr ""
-"Каждая ставка стоит 100 очков, что эквивалентно CHF 1. Все ставки имеют "
-"одинаковую стоимость. Вы не можете ставить на матч больше или меньше 100 "
-"очков."
+msgid "Every bet costs 100 points, which are equivalent to CHF 1. All bets have the same value. You cannot bet more or less than 100 points on a match."
+msgstr "Каждая ставка стоит 100 очков, что эквивалентно CHF 1. Все ставки имеют одинаковую стоимость. Вы не можете ставить на матч больше или меньше 100 очков."
 
 #: .\tournament\templates\tournament\rules.html:29
 msgid "How do I place a bet?"
@@ -1279,8 +1233,7 @@ msgstr "Как мне сделать ставку?"
 
 #: .\tournament\templates\tournament\rules.html:31
 msgid "To place a bet, you must predict the exact final score of a match."
-msgstr ""
-"Чтобы сделать ставку, необходимо предсказать точный окончательный счет матча."
+msgstr "Чтобы сделать ставку, необходимо предсказать точный окончательный счет матча."
 
 #: .\tournament\templates\tournament\rules.html:32
 msgid "Examples:"
@@ -1311,27 +1264,16 @@ msgid "Until when can I place a bet?"
 msgstr "До какого момента я могу сделать ставку?"
 
 #: .\tournament\templates\tournament\rules.html:52
-msgid ""
-"You may place or modify a bet up to 30 minutes before the scheduled kick-off "
-"time. After that, betting for that match is closed."
-msgstr ""
-"Вы можете разместить или изменить ставку не позднее, чем за 30 минут до "
-"запланированного времени начала матча. После этого ставки на этот матч "
-"закрываются."
+msgid "You may place or modify a bet up to 30 minutes before the scheduled kick-off time. After that, betting for that match is closed."
+msgstr "Вы можете разместить или изменить ставку не позднее, чем за 30 минут до запланированного времени начала матча. После этого ставки на этот матч закрываются."
 
 #: .\tournament\templates\tournament\rules.html:57
 msgid "Can I change or cancel my bet?"
 msgstr "Могу ли я изменить или отменить свою ставку?"
 
 #: .\tournament\templates\tournament\rules.html:59
-msgid ""
-"Yes. You may modify or withdraw your bet at any time before the betting "
-"deadline, which is 30 minutes before kick-off. Once the deadline has passed, "
-"no changes or cancellations are possible."
-msgstr ""
-"Да. Вы можете изменить или отозвать свою ставку в любое время до истечения "
-"срока ставок, который составляет 30 минут до начала матча. После истечения "
-"крайнего срока никакие изменения или отмены невозможны."
+msgid "Yes. You may modify or withdraw your bet at any time before the betting deadline, which is 30 minutes before kick-off. Once the deadline has passed, no changes or cancellations are possible."
+msgstr "Да. Вы можете изменить или отозвать свою ставку в любое время до истечения срока ставок, который составляет 30 минут до начала матча. После истечения крайнего срока никакие изменения или отмены невозможны."
 
 #: .\tournament\templates\tournament\rules.html:64
 msgid "What result is used to determine the winners?"
@@ -1342,40 +1284,20 @@ msgid "The official final result of the match is used."
 msgstr "Используется официальный окончательный результат матча."
 
 #: .\tournament\templates\tournament\rules.html:67
-msgid ""
-"For knockout matches that go to extra time and/or a penalty shootout, the "
-"result after the penalty shootout is considered the final result for betting "
-"purposes."
-msgstr ""
-"Окончательным результатом для целей ставок считается результат после "
-"дополнительного времени и серии пенальти (если таковые имеются), т.е. не "
-"только результат основного времени матча."
+msgid "For knockout matches that go to extra time and/or a penalty shootout, the result after the penalty shootout is considered the final result for betting purposes."
+msgstr "Окончательным результатом для целей ставок считается результат после дополнительного времени и серии пенальти (если таковые имеются), т.е. не только результат основного времени матча."
 
 #: .\tournament\templates\tournament\rules.html:68
-msgid ""
-"Example: if a match ends 1:1 after extra time and Team A wins the penalty "
-"shootout 5:4, the final result for this game is considered to be Team A 6 : "
-"5 Team B."
-msgstr ""
-"Пример: если матч заканчивается со счетом 1:1 после дополнительного времени "
-"и Team A выигрывает серию пенальти 5:4, окончательным результатом в этой "
-"игре считается Team A 6 : 5 Team B."
+msgid "Example: if a match ends 1:1 after extra time and Team A wins the penalty shootout 5:4, the final result for this game is considered to be Team A 6 : 5 Team B."
+msgstr "Пример: если матч заканчивается со счетом 1:1 после дополнительного времени и Team A выигрывает серию пенальти 5:4, окончательным результатом в этой игре считается Team A 6 : 5 Team B."
 
 #: .\tournament\templates\tournament\rules.html:73
 msgid "What happens if a match is cancelled or not played?"
 msgstr "Что произойдет, если матч отменен или не сыгран?"
 
 #: .\tournament\templates\tournament\rules.html:75
-msgid ""
-"If a match does not take place for any reason, including cancellation, "
-"disqualification, abandonment, force majeure, or any other reason, all bets "
-"for that match are cancelled. Each participant receives their original 100 "
-"points back."
-msgstr ""
-"Если матч не состоится по какой-либо причине, включая отмену, "
-"дисквалификацию, прекращение участия, форс-мажорные обстоятельства или любую "
-"другую причину, все ставки на этот матч аннулируются. Каждый участник "
-"получает обратно свои первоначальные 100 баллов."
+msgid "If a match does not take place for any reason, including cancellation, disqualification, abandonment, force majeure, or any other reason, all bets for that match are cancelled. Each participant receives their original 100 points back."
+msgstr "Если матч не состоится по какой-либо причине, включая отмену, дисквалификацию, прекращение участия, форс-мажорные обстоятельства или любую другую причину, все ставки на этот матч аннулируются. Каждый участник получает обратно свои первоначальные 100 баллов."
 
 #: .\tournament\templates\tournament\rules.html:80
 msgid "How is the winner determined?"
@@ -1383,9 +1305,7 @@ msgstr "Как определяется победитель?"
 
 #: .\tournament\templates\tournament\rules.html:82
 msgid "The winner is the player who correctly predicts the exact final score."
-msgstr ""
-"Победителем становится игрок, правильно предсказавший точный окончательный "
-"счет."
+msgstr "Победителем становится игрок, правильно предсказавший точный окончательный счет."
 
 #: .\tournament\templates\tournament\rules.html:83
 msgid "Example:"
@@ -1408,31 +1328,20 @@ msgid "What happens if several players predict the exact score?"
 msgstr "Что произойдет, если несколько игроков предсказывают точный счет?"
 
 #: .\tournament\templates\tournament\rules.html:95
-msgid ""
-"The entire pot is divided equally among all players who correctly predicted "
-"the exact score."
-msgstr ""
-"Весь банк делится поровну между всеми игроками, правильно предсказавшими "
-"точный счет."
+msgid "The entire pot is divided equally among all players who correctly predicted the exact score."
+msgstr "Весь банк делится поровну между всеми игроками, правильно предсказавшими точный счет."
 
 #: .\tournament\templates\tournament\rules.html:96
-msgid ""
-"Example: if the pot is 1,000 points and 2 players predicted the exact score, "
-"each winner receives 500 points."
-msgstr ""
-"Пример: если банк составляет 1000 очков и 2 игрока предсказали точный счет, "
-"каждый победитель получает 500 очков."
+msgid "Example: if the pot is 1,000 points and 2 players predicted the exact score, each winner receives 500 points."
+msgstr "Пример: если банк составляет 1000 очков и 2 игрока предсказали точный счет, каждый победитель получает 500 очков."
 
 #: .\tournament\templates\tournament\rules.html:101
 msgid "What happens if nobody predicts the exact score?"
 msgstr "Что произойдет, если никто не предскажет точный счет?"
 
 #: .\tournament\templates\tournament\rules.html:103
-msgid ""
-"If nobody predicts the exact score, a second-level prize may be awarded."
-msgstr ""
-"Если никто не предскажет точный счет, может быть присужден приз второго "
-"уровня."
+msgid "If nobody predicts the exact score, a second-level prize may be awarded."
+msgstr "Если никто не предскажет точный счет, может быть присужден приз второго уровня."
 
 #: .\tournament\templates\tournament\rules.html:104
 msgid "A player qualifies as a second-level winner if:"
@@ -1443,18 +1352,12 @@ msgid "They correctly predicted the winning team; and"
 msgstr "Они правильно предсказали команду-победителя; и"
 
 #: .\tournament\templates\tournament\rules.html:107
-msgid ""
-"They correctly predicted the number of goals scored by the winning team."
-msgstr ""
-"Они правильно предсказали количество голов, забитых командой-победителем."
+msgid "They correctly predicted the number of goals scored by the winning team."
+msgstr "Они правильно предсказали количество голов, забитых командой-победителем."
 
 #: .\tournament\templates\tournament\rules.html:109
-msgid ""
-"Example: if the actual result is Team A 4 : 3 Team B, predictions such as "
-"Team A 4 : 0 Team B, Team A 4 : 1 Team B, and Team A 4 : 2 Team B qualify."
-msgstr ""
-"Пример: если фактический результат Team A 4 : 3 Team B, такие прогнозы, как "
-"Team A 4 : 0 Team B, Team A 4 : 1 Team B и Team A 4 : 2 Team B, подходят."
+msgid "Example: if the actual result is Team A 4 : 3 Team B, predictions such as Team A 4 : 0 Team B, Team A 4 : 1 Team B, and Team A 4 : 2 Team B qualify."
+msgstr "Пример: если фактический результат Team A 4 : 3 Team B, такие прогнозы, как Team A 4 : 0 Team B, Team A 4 : 1 Team B и Team A 4 : 2 Team B, подходят."
 
 #: .\tournament\templates\tournament\rules.html:114
 msgid "What do second-level winners receive?"
@@ -1462,123 +1365,60 @@ msgstr "Что получают победители второго уровня
 
 #: .\tournament\templates\tournament\rules.html:116
 #, python-format
-msgid ""
-"If there is at least one second-level winner, 50%% of the pot is shared "
-"equally among all second-level winners. The remaining 50%% is shared equally "
-"among everyone who placed a bet on that match."
-msgstr ""
-"Если есть хотя бы один победитель второго уровня, 50%% банка делится поровну "
-"между всеми победителями второго уровня. Оставшиеся 50%% возврашаются в "
-"равных частях всем, кто сделал ставку на этот матч."
+msgid "If there is at least one second-level winner, 50%% of the pot is shared equally among all second-level winners. The remaining 50%% is shared equally among everyone who placed a bet on that match."
+msgstr "Если есть хотя бы один победитель второго уровня, 50%% банка делится поровну между всеми победителями второго уровня. Оставшиеся 50%% возврашаются в равных частях всем, кто сделал ставку на этот матч."
 
 #: .\tournament\templates\tournament\rules.html:117
-msgid ""
-"Example: if 10 players placed bets, the pot is 1,000 points, and 2 players "
-"qualify as second-level winners, each second-level winner receives 300 "
-"points in total: 250 points from the second-level prize plus 50 points from "
-"the participant share. Every other participant receives 50 points."
-msgstr ""
-"Пример: если 10 игроков сделали ставки, банк составляет 1 000 очков, а 2 "
-"игрока стали победителями второго уровня, каждый из них получает всего 300 "
-"очков: 250 очков из приза второго уровня и 50 возвращенных очков. Все "
-"остальные получают обратно по 50 баллов."
+msgid "Example: if 10 players placed bets, the pot is 1,000 points, and 2 players qualify as second-level winners, each second-level winner receives 300 points in total: 250 points from the second-level prize plus 50 points from the participant share. Every other participant receives 50 points."
+msgstr "Пример: если 10 игроков сделали ставки, банк составляет 1 000 очков, а 2 игрока стали победителями второго уровня, каждый из них получает всего 300 очков: 250 очков из приза второго уровня и 50 возвращенных очков. Все остальные получают обратно по 50 баллов."
 
 #: .\tournament\templates\tournament\rules.html:122
 msgid "What if some second-level predictions are closer than others?"
-msgstr ""
-"Что если ставка одного из победителей 2-го уровня выглядит более точной чем "
-"ставка другого из победителей 2-го уровня?"
+msgstr "Что если ставка одного из победителей 2-го уровня выглядит более точной чем ставка другого из победителей 2-го уровня?"
 
 #: .\tournament\templates\tournament\rules.html:124
-msgid ""
-"It does not matter. All qualifying second-level winners are treated equally."
-msgstr ""
-"Не имеет значения. Ко всем квалифицирующимся победителям второго уровня "
-"относятся одинаково."
+msgid "It does not matter. All qualifying second-level winners are treated equally."
+msgstr "Не имеет значения. Ко всем квалифицирующимся победителям второго уровня относятся одинаково."
 
 #: .\tournament\templates\tournament\rules.html:125
-msgid ""
-"Example: if the actual result is Team A 4 : 3 Team B, both Team A 4 : 0 Team "
-"B and Team A 4 : 2 Team B qualify and receive the same share of the second-"
-"level prize."
-msgstr ""
-"Пример: если фактический результат Team A 4 : 3 Team B, то оба Team A 4 : 0 "
-"Team B и Team A 4 : 2 Team B квалифицируются и получают одинаковую долю "
-"приза второго уровня."
+msgid "Example: if the actual result is Team A 4 : 3 Team B, both Team A 4 : 0 Team B and Team A 4 : 2 Team B qualify and receive the same share of the second-level prize."
+msgstr "Пример: если фактический результат Team A 4 : 3 Team B, то оба Team A 4 : 0 Team B и Team A 4 : 2 Team B квалифицируются и получают одинаковую долю приза второго уровня."
 
 #: .\tournament\templates\tournament\rules.html:130
-msgid ""
-"What happens if nobody qualifies as an exact winner or a second-level winner?"
-msgstr ""
-"Что произойдет, если никто не станет точным победителем или победителем "
-"второго уровня?"
+msgid "What happens if nobody qualifies as an exact winner or a second-level winner?"
+msgstr "Что произойдет, если никто не станет точным победителем или победителем второго уровня?"
 
 #: .\tournament\templates\tournament\rules.html:132
-msgid ""
-"The match is considered a draw for betting purposes. All participants "
-"receive their original 100-point stake back. No winner is declared."
-msgstr ""
-"Для целей ставок матч считается ничьей. Все участники получают обратно свою "
-"первоначальную ставку в 100 пунктов. Победитель не объявлен."
+msgid "The match is considered a draw for betting purposes. All participants receive their original 100-point stake back. No winner is declared."
+msgstr "Для целей ставок матч считается ничьей. Все участники получают обратно свою первоначальную ставку в 100 пунктов. Победитель не объявлен."
 
 #: .\tournament\templates\tournament\rules.html:137
 msgid "Do I need to settle bets in cash after every match?"
 msgstr "Нужно ли мне рассчитываться наличными после каждого матча?"
 
 #: .\tournament\templates\tournament\rules.html:139
-msgid ""
-"No. The app keeps track of each player's points automatically throughout the "
-"tournament. There is no need to exchange money after every match or maintain "
-"separate records."
-msgstr ""
-"Нет. Приложение автоматически отслеживает очки каждого игрока на протяжении "
-"всего турнира. Нет необходимости проводить взаиморасчеты после каждого матча "
-"или вести отдельный учет."
+msgid "No. The app keeps track of each player's points automatically throughout the tournament. There is no need to exchange money after every match or maintain separate records."
+msgstr "Нет. Приложение автоматически отслеживает очки каждого игрока на протяжении всего турнира. Нет необходимости проводить взаиморасчеты после каждого матча или вести отдельный учет."
 
 #: .\tournament\templates\tournament\rules.html:140
-msgid ""
-"At the end of the tournament, the final standings will show how many points "
-"each player has won or lost overall."
-msgstr ""
-"По окончании турнира итоговая таблица покажет, сколько очков в целом набрал "
-"или потерял каждый игрок."
+msgid "At the end of the tournament, the final standings will show how many points each player has won or lost overall."
+msgstr "По окончании турнира итоговая таблица покажет, сколько очков в целом набрал или потерял каждый игрок."
 
 #: .\tournament\templates\tournament\rules.html:141
-msgid ""
-"The idea is to make following the World Cup more fun, not to create "
-"paperwork or turn every match into a financial transaction. Many groups may "
-"choose not to settle points for money at all. Instead, final standings can "
-"be used for friendly bragging rights, deciding who buys the beers at the "
-"post-final party, who pays for the pizza, or any other arrangement the group "
-"agrees on."
-msgstr ""
-"Идея состоит в том, чтобы следить за чемпионатом мира было веселее, а не "
-"заниматься бумажной волокитой или превращать каждый матч в финансовую "
-"операцию. Многие группы могут вообще отказаться от денежных расчетов по "
-"очкам. Вместо этого итоговые результаты можно использовать для демонстрации "
-"своих знаний футбола, определения того, кто покупает пиво на вечеринке после "
-"финала, кто платит за пиццу, или для любой другой договоренности, "
-"согласованной группой."
+msgid "The idea is to make following the World Cup more fun, not to create paperwork or turn every match into a financial transaction. Many groups may choose not to settle points for money at all. Instead, final standings can be used for friendly bragging rights, deciding who buys the beers at the post-final party, who pays for the pizza, or any other arrangement the group agrees on."
+msgstr "Идея состоит в том, чтобы следить за чемпионатом мира было веселее, а не заниматься бумажной волокитой или превращать каждый матч в финансовую операцию. Многие группы могут вообще отказаться от денежных расчетов по очкам. Вместо этого итоговые результаты можно использовать для демонстрации своих знаний футбола, определения того, кто покупает пиво на вечеринке после финала, кто платит за пиццу, или для любой другой договоренности, согласованной группой."
 
 #: .\tournament\templates\tournament\rules.html:142
-msgid ""
-"In short: enjoy the football, make your predictions, and let the app keep "
-"score."
-msgstr ""
-"Короче говоря: наслаждайтесь футболом, делайте прогнозы и позвольте "
-"приложению вести счет."
+msgid "In short: enjoy the football, make your predictions, and let the app keep score."
+msgstr "Короче говоря: наслаждайтесь футболом, делайте прогнозы и позвольте приложению вести счет."
 
 #: .\tournament\templates\tournament\rules.html:147
 msgid "Can the betting rules be changed after betting has closed?"
 msgstr "Могут ли быть изменены правила ставок после закрытия ставок?"
 
 #: .\tournament\templates\tournament\rules.html:149
-msgid ""
-"No. Once betting closes for a match, all submitted predictions and the "
-"applicable rules for that match are final."
-msgstr ""
-"Нет. После закрытия ставок на матч все представленные прогнозы и применимые "
-"правила для этого матча становятся окончательными."
+msgid "No. Once betting closes for a match, all submitted predictions and the applicable rules for that match are final."
+msgstr "Нет. После закрытия ставок на матч все представленные прогнозы и применимые правила для этого матча становятся окончательными."
 
 #: .\tournament\templates\tournament\rules.html:154
 msgid "Final note"
@@ -1586,20 +1426,11 @@ msgstr "Последнее замечание"
 
 #: .\tournament\templates\tournament\rules.html:156
 msgid "This game is intended solely for private use among friends."
-msgstr ""
-"Эта игра предназначена исключительно для частного использования среди друзей."
+msgstr "Эта игра предназначена исключительно для частного использования среди друзей."
 
 #: .\tournament\templates\tournament\rules.html:157
-msgid ""
-"Participants are expected to play fairly, respect fellow users, and honor "
-"any commitments they voluntarily make. The purpose of the game is to make "
-"following the FIFA World Cup 2026 more enjoyable and engaging for a private "
-"group of friends."
-msgstr ""
-"Ожидается, что участники будут играть честно, уважать других пользователей и "
-"соблюдать любые добровольно взятые на себя обязательства. Цель игры — "
-"сделать отслеживание FIFA World Cup 2026 более приятным и интересным для "
-"частной группы друзей."
+msgid "Participants are expected to play fairly, respect fellow users, and honor any commitments they voluntarily make. The purpose of the game is to make following the FIFA World Cup 2026 more enjoyable and engaging for a private group of friends."
+msgstr "Ожидается, что участники будут играть честно, уважать других пользователей и соблюдать любые добровольно взятые на себя обязательства. Цель игры — сделать отслеживание FIFA World Cup 2026 более приятным и интересным для частной группы друзей."
 
 #: .\tournament\templates\tournament\schedules.html:10
 msgid "Kickoff times are shown in Zurich time."
@@ -1624,21 +1455,15 @@ msgstr "Место проведения"
 
 #: .\tournament\templates\tournament\schedules.html:105
 msgid "Fixtures will appear when supplied by the competition data provider."
-msgstr ""
-"Светильники появятся, когда они будут предоставлены поставщиком данных о "
-"соревнованиях."
+msgstr "Светильники появятся, когда они будут предоставлены поставщиком данных о соревнованиях."
 
 #: .\tournament\views.py:275
 msgid "This match is no longer available for betting."
 msgstr "Этот матч больше не доступен для ставок."
 
 #: .\tournament\views.py:283 .\tournament\views.py:298
-msgid ""
-"This bet can no longer be placed, altered, or cancelled because the betting "
-"deadline has passed."
-msgstr ""
-"Эту ставку больше нельзя разместить, изменить или отменить, поскольку срок "
-"принятия ставок истек."
+msgid "This bet can no longer be placed, altered, or cancelled because the betting deadline has passed."
+msgstr "Эту ставку больше нельзя разместить, изменить или отменить, поскольку срок принятия ставок истек."
 
 #: .\tournament\views.py:307
 msgid "Your bet has been cancelled."
@@ -1646,8 +1471,7 @@ msgstr "Ваша ставка отменена."
 
 #: .\tournament\views.py:309
 msgid "No existing bet was found to cancel."
-msgstr ""
-"Не найдено ни одной существующей ставки, которую можно было бы отменить."
+msgstr "Не найдено ни одной существующей ставки, которую можно было бы отменить."
 
 #: .\tournament\views.py:313
 msgid "Unknown betting action."
@@ -1664,6 +1488,12 @@ msgstr "Ваша ставка обновлена."
 #: .\tournament\views.py:334
 msgid "Your bet has been placed."
 msgstr "Ваша ставка сделана."
+
+#~ msgid "Email reminders enabled"
+#~ msgstr "Напоминания по электронной почте включены"
+
+#~ msgid "Save"
+#~ msgstr "Сохранить"
 
 #~ msgid "Tip 1 / 6"
 #~ msgstr "Совет 1 / 6"

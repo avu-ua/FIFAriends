@@ -494,6 +494,44 @@ class AccountFlowTests(TestCase):
         user.refresh_from_db()
         self.assertFalse(user.check_password("NewWorldCup!27"))
 
+    def test_email_reminders_default_on_and_can_be_disabled_and_enabled(self):
+        user = User.objects.create_user(
+            "reminders@example.com",
+            "Reminders",
+            self.strong_password,
+            is_active=True,
+        )
+        self.client.force_login(user, backend="accounts.backends.EmailBackend")
+
+        response = self.client.get(reverse("accounts:settings"))
+        self.assertContains(response, "Email reminders")
+        self.assertContains(response, "<strong>enabled</strong>.")
+        self.assertContains(response, 'name="enabled" value="false"')
+        self.assertContains(response, "Disable")
+        self.assertNotContains(response, 'type="checkbox"')
+
+        response = self.client.post(
+            reverse("accounts:update-bet-reminders"),
+            {"enabled": "false"},
+            follow=True,
+        )
+        user.refresh_from_db()
+        self.assertFalse(user.bet_reminders_enabled)
+        self.assertContains(
+            response,
+            "Your email reminder preference has been updated.",
+        )
+        self.assertContains(response, "<strong>disabled</strong>.")
+        self.assertContains(response, 'name="enabled" value="true"')
+        self.assertContains(response, "Enable")
+
+        self.client.post(
+            reverse("accounts:update-bet-reminders"),
+            {"enabled": "true"},
+        )
+        user.refresh_from_db()
+        self.assertTrue(user.bet_reminders_enabled)
+
     def test_login_rejects_external_next_url(self):
         User.objects.create_user(
             "player@example.com",

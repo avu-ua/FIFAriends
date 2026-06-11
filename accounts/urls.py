@@ -29,5 +29,10 @@ urlpatterns = [
     ),
     path("admin/approve-user/", views.approve_user, name="approve-user"),
     path("settings/", views.settings_view, name="settings"),
+    path(
+        "settings/bet-reminders/",
+        views.update_bet_reminders,
+        name="update-bet-reminders",
+    ),
     path("settings/change-password/", views.change_password, name="change-password"),
 ]
