@@ -67,7 +67,7 @@
 
     <div class="schedule-mobile-list">
       {% for match in matches %}
-        <details class="schedule-mobile-card" data-match-id="{{ match.id }}">
+        <details class="schedule-mobile-card schedule-kickoff-{{ match.mobile_header_state }}" data-match-id="{{ match.id }}">
           <summary>
             <span>{{ match.stage }} | {{ match.kickoff|date:"d.m.y" }} @ {{ match.kickoff|date:"H:i" }} | {{ match.home.tla|default:"TBD" }} v {{ match.away.tla|default:"TBD" }}</span>
             <span class="stage-chevron" aria-hidden="true"></span>

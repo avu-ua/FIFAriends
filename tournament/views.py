@@ -25,6 +25,7 @@ from .services import (
     match_is_settled,
     match_by_id,
     nearest_future_match,
+    schedule_mobile_header_state,
 )
 
 
@@ -67,11 +68,18 @@ def knockouts(request):
 @login_required
 def schedules(request):
     snapshot = get_snapshot()
+    now = timezone.now()
+    matches = build_schedule(snapshot.payload)
+    for match in matches:
+        match["mobile_header_state"] = schedule_mobile_header_state(
+            match["kickoff"],
+            now,
+        )
     return render(
         request,
         "tournament/schedules.html",
         {
-            "matches": build_schedule(snapshot.payload),
+            "matches": matches,
             "snapshot": snapshot,
         },
     )

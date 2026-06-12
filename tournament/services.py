@@ -1,7 +1,7 @@
 import json
 import re
 import unicodedata
-from datetime import timedelta, timezone as datetime_timezone
+from datetime import datetime, time, timedelta, timezone as datetime_timezone
 from functools import lru_cache
 from importlib.resources import files
 from zoneinfo import ZoneInfo
@@ -568,6 +568,21 @@ def build_schedule(payload):
 
     result.sort(key=lambda match: match["kickoff"])
     return result
+
+
+def schedule_mobile_header_state(kickoff, now=None):
+    now = now or timezone.now()
+    if kickoff < now:
+        return "past"
+
+    zurich_now = now.astimezone(ZURICH_TIMEZONE)
+    next_day = zurich_now.date() + timedelta(days=1)
+    near_term_cutoff = datetime.combine(
+        next_day,
+        time(hour=11),
+        tzinfo=ZURICH_TIMEZONE,
+    )
+    return "soon" if kickoff <= near_term_cutoff else "future"
 
 
 def betting_matches(payload, now=None):
