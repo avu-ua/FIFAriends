@@ -269,6 +269,11 @@ html[lang="ru"] .primary-nav a {
   backdrop-filter: blur(7px);
   -webkit-backdrop-filter: blur(7px);
 }
+.profile-menu .menu-panel {
+  background: #315941;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
 .menu-panel a, .menu-panel button {
   width: 100%;
   display: flex;
@@ -478,6 +483,7 @@ p { line-height: 1.65; }
 .btn:hover { text-decoration: none; transform: translateY(-1px); }
 .btn-primary { width: 100%; color: var(--green-950); background: var(--lime); box-shadow: 0 8px 22px rgba(134,178,37,.28); }
 .btn-secondary { color: var(--white); background: var(--green-800); }
+.view-switch-btn { border: 1px solid #ccc; }
 .card-link { margin: 22px 0 0; text-align: center; color: var(--muted); }
 .card-links { display: flex; justify-content: space-between; gap: 16px; margin-top: 22px; font-size: .9rem; }
 .secondary-form { margin-top: 18px; text-align: center; }
@@ -1638,10 +1644,10 @@ footer { position: relative; z-index: 1; padding: 0 20px 22px; color: rgba(255,2
     padding: 8px;
     border: 1px solid rgba(255,255,255,.12);
     border-radius: 14px;
-    background: rgba(255,255,255,.09);
+    background: #315941;
     box-shadow: 0 14px 32px rgba(0,0,0,.22);
-    backdrop-filter: blur(7px);
-    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
   .mobile-menu-panel:empty { display: none; }
   .mobile-menu-panel a {

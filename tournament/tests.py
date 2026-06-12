@@ -779,6 +779,27 @@ class TournamentTests(TestCase):
         self.assertContains(response, reverse("tournament:played-bids"))
         self.assertContains(response, 'aria-current="page"')
 
+    def test_outcomes_index_uses_requested_ukrainian_and_russian_copy(self):
+        translations = {
+            "uk": (
+                "Поточні ставки",
+                "Ваші ставки на майбутні матчі",
+                "Зіграні матчі - результати ставок",
+            ),
+            "ru": (
+                "Открытые ставки",
+                "Ваши ставки на предстоящие матчи",
+                "Завершенные матчи - результаты ставок",
+            ),
+        }
+        for language, expected in translations.items():
+            with self.subTest(language=language):
+                self.user.language = language
+                self.user.save(update_fields=["language"])
+                response = self.client.get(reverse("tournament:outcomes"))
+                for text in expected:
+                    self.assertContains(response, text)
+
     @patch("tournament.views.get_snapshot")
     @patch("tournament.views.timezone.now")
     def test_pending_bids_show_prediction_jackpot_and_status(
@@ -817,6 +838,38 @@ class TournamentTests(TestCase):
         )
         self.assertContains(response, "See Played Bids")
 
+        self.user.language = "ru"
+        self.user.save(update_fields=["language"])
+        response = self.client.get(reverse("tournament:pending-bids"))
+        self.assertContains(response, "Редактируема до", count=2)
+
+    @patch("tournament.views.get_snapshot")
+    @patch("tournament.views.timezone.now")
+    def test_pending_bids_uses_requested_closed_status_translations(
+        self,
+        now_mock,
+        get_snapshot,
+    ):
+        now = self.betting_now()
+        now_mock.return_value = now
+        payload = self.betting_payload(now, [timedelta(minutes=20)])
+        get_snapshot.return_value = SimpleNamespace(
+            payload=payload,
+            fetched_at=now,
+            last_error="",
+        )
+        self.create_bet(self.user, payload["matches"][0]["id"], (1, 0), now)
+
+        for language, expected in (
+            ("uk", "Редагування більше неможливе"),
+            ("ru", "Редактирование более невозможно"),
+        ):
+            with self.subTest(language=language):
+                self.user.language = language
+                self.user.save(update_fields=["language"])
+                response = self.client.get(reverse("tournament:pending-bids"))
+                self.assertContains(response, expected, count=2)
+
     @patch("tournament.views.get_snapshot")
     def test_played_bids_show_summary_and_detailed_zero_sum_rows(
         self,
@@ -846,7 +899,18 @@ class TournamentTests(TestCase):
 
         response = self.client.get(reverse("tournament:played-bids"))
         self.assertContains(response, "Summary")
-        self.assertContains(response, "Detailed")
+        self.assertContains(response, "Details")
+        self.assertContains(
+            response,
+            '<details class="outcome-section" open>\n'
+            '        <summary><span>Summary</span>',
+        )
+        self.assertContains(
+            response,
+            '<details class="outcome-section">\n'
+            '        <summary><span>Details</span>',
+        )
+        self.assertNotContains(response, 'class="outcome-subheading')
         self.assertContains(response, "Number of bets")
         self.assertContains(response, "Points balance")
         self.assertContains(response, self.user.nickname)
@@ -864,25 +928,49 @@ class TournamentTests(TestCase):
         self.assertContains(response, "See Pending Bids")
 
     @patch("tournament.views.get_snapshot")
+    def test_played_bids_uses_requested_ukrainian_headers(self, get_snapshot):
+        get_snapshot.return_value = SimpleNamespace(
+            payload=self.settlement_payload(),
+            fetched_at=self.betting_now(),
+            last_error="",
+        )
+        self.create_bet(self.user, 9001, (2, 1), self.betting_now())
+        self.user.language = "uk"
+        self.user.save(update_fields=["language"])
+
+        response = self.client.get(reverse("tournament:played-bids"))
+
+        self.assertContains(response, "Підсумкова таблиця")
+        self.assertContains(response, "Детально")
+        self.assertContains(response, "МАТЧІ")
+        self.assertContains(response, "Перегляньте поточні ставки")
+
+    @patch("tournament.views.get_snapshot")
     @patch("tournament.views.timezone.now")
-    def test_open_biddings_shows_future_and_recent_matches(
+    def test_open_biddings_keeps_past_matches_until_they_are_settled(
         self,
         now_mock,
         get_snapshot,
     ):
         now = self.betting_now()
         now_mock.return_value = now
+        payload = self.betting_payload(
+            now,
+            [
+                timedelta(hours=-4),
+                timedelta(hours=2),
+                timedelta(hours=144),
+                timedelta(hours=145),
+                timedelta(hours=-6),
+            ],
+        )
+        payload["matches"][0]["status"] = "FINISHED"
+        payload["matches"][0]["score"] = {
+            "winner": "HOME_TEAM",
+            "fullTime": {"home": 2, "away": 1},
+        }
         get_snapshot.return_value = SimpleNamespace(
-            payload=self.betting_payload(
-                now,
-                [
-                    timedelta(hours=-4),
-                    timedelta(hours=2),
-                    timedelta(hours=144),
-                    timedelta(hours=145),
-                    timedelta(hours=-6),
-                ],
-            ),
+            payload=payload,
             fetched_at=now,
             last_error="",
         )
@@ -890,11 +978,11 @@ class TournamentTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Place bet", count=3)
         self.assertNotContains(response, "Update bet")
-        self.assertContains(response, "Home 1")
+        self.assertNotContains(response, "Home 1")
         self.assertContains(response, "Home 2")
         self.assertContains(response, "Home 3")
         self.assertNotContains(response, "Home 4")
-        self.assertNotContains(response, "Home 5")
+        self.assertContains(response, "Home 5")
         self.assertContains(response, "bet-card-locked")
         self.assertContains(
             response,
@@ -1016,6 +1104,42 @@ class TournamentTests(TestCase):
         friend_bet.delete()
         response = self.client.get(reverse("tournament:open-biddings"))
         self.assertContains(response, "You made a bet")
+
+    @patch("tournament.views.get_snapshot")
+    @patch("tournament.views.timezone.now")
+    def test_plural_participation_text_is_translated(
+        self,
+        now_mock,
+        get_snapshot,
+    ):
+        now = self.betting_now()
+        now_mock.return_value = now
+        payload = self.betting_payload(now, [timedelta(hours=2)])
+        get_snapshot.return_value = SimpleNamespace(
+            payload=payload,
+            fetched_at=now,
+            last_error="",
+        )
+        match_id = payload["matches"][0]["id"]
+        for index in range(2):
+            friend = User.objects.create_user(
+                f"plural{index}@example.com",
+                f"Plural {index}",
+                "WorldCup!2026",
+                is_active=True,
+            )
+            self.create_bet(friend, match_id, (index, 0), now)
+
+        for language, expected in (
+            ("uk", "2 друзі зробили ставки"),
+            ("ru", "2 друга сделали ставки"),
+        ):
+            with self.subTest(language=language):
+                self.user.language = language
+                self.user.save(update_fields=["language"])
+                response = self.client.get(reverse("tournament:open-biddings"))
+                self.assertContains(response, expected)
+                self.assertNotContains(response, "2 friends made bets")
 
     @patch("tournament.views.get_snapshot")
     @patch("tournament.views.timezone.now")
