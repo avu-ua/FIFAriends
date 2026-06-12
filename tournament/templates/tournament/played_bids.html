@@ -8,7 +8,7 @@
       <div class="eyebrow">{% translate "Outcomes" %}</div>
       <h1>{% translate "Played bids" %}</h1>
     </div>
-    <a class="btn btn-secondary" href="{% url 'tournament:pending-bids' %}">{% translate "See Pending Bids" %}</a>
+    <a class="btn btn-secondary view-switch-btn" href="{% url 'tournament:pending-bids' %}">{% translate "See Pending Bids" %}</a>
   </header>
 
   {% if snapshot.fetched_at %}
@@ -17,7 +17,7 @@
 
   {% if settlements %}
     <div class="outcome-sections played-outcome-sections" style="--preferred-table-width: {{ preferred_table_width }}px">
-      <details class="outcome-section">
+      <details class="outcome-section" open>
         <summary><span>{% translate "Summary" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
         <div class="outcome-section-body">
           {% if users %}
@@ -70,11 +70,9 @@
         </div>
       </details>
 
-      <details class="outcome-section" open>
-        <summary><span>{% translate "Detailed" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+      <details class="outcome-section">
+        <summary><span>{% translate "Details" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
         <div class="outcome-section-body">
-          <h2 class="outcome-subheading played-desktop-view">{% translate "Bids" %}</h2>
-
           <div class="outcome-table-wrap played-desktop-view">
             <table class="outcome-table played-bids-table">
               <thead>

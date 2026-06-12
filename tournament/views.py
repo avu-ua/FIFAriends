@@ -22,6 +22,7 @@ from .services import (
     build_schedule,
     calculate_settlements,
     get_snapshot,
+    match_is_settled,
     match_by_id,
     nearest_future_match,
 )
@@ -112,11 +113,7 @@ def pending_bids(request):
         match = matches.get(str(bet.match_id))
         if not match or bet.prediction is None:
             continue
-        is_settled = (
-            match["settlement_home_score"] is not None
-            and match["settlement_away_score"] is not None
-        ) or match["is_refunded"]
-        if is_settled:
+        if match_is_settled(match):
             continue
         deadline = betting_deadline(match)
         rows.append(

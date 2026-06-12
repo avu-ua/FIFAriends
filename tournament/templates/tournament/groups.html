@@ -8,7 +8,7 @@
       <div class="eyebrow">FIFA World Cup 2026</div>
       <h1>{% translate "Group standings" %}</h1>
     </div>
-    <a class="btn btn-secondary" href="{% url 'tournament:knockouts' %}">{% translate "See Knockouts" %}</a>
+    <a class="btn btn-secondary view-switch-btn" href="{% url 'tournament:knockouts' %}">{% translate "See Knockouts" %}</a>
   </header>
 
   {% if snapshot.last_error and not snapshot.fetched_at %}

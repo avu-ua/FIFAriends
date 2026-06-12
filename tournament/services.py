@@ -25,7 +25,6 @@ REFRESH_TIMEOUT = timedelta(minutes=5)
 REFRESH_LIMIT = 10
 REFRESH_LIMIT_WINDOW = timedelta(hours=1)
 BET_OPEN_WINDOW = timedelta(hours=144)
-BET_RECENT_WINDOW = timedelta(hours=5)
 BET_DEADLINE_OFFSET = timedelta(minutes=30)
 GROUP_NAMES = [f"GROUP_{letter}" for letter in "ABCDEFGHIJKL"]
 KNOCKOUT_STAGES = (
@@ -573,13 +572,19 @@ def build_schedule(payload):
 
 def betting_matches(payload, now=None):
     now = now or timezone.now()
-    earliest = now - BET_RECENT_WINDOW
     latest = now + BET_OPEN_WINDOW
     return [
         match
         for match in build_schedule(payload)
-        if earliest <= match["kickoff"] <= latest
+        if match["kickoff"] <= latest and not match_is_settled(match)
     ]
+
+
+def match_is_settled(match):
+    return (
+        match["settlement_home_score"] is not None
+        and match["settlement_away_score"] is not None
+    ) or match["is_refunded"]
 
 
 def nearest_future_match(payload, now=None):
