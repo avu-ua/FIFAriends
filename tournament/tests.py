@@ -295,8 +295,21 @@ class TournamentTests(TestCase):
         match = build_schedule(payload)[0]
         self.assertEqual(match["venue"], "Estadio Akron")
 
+    @patch("tournament.views.timezone.now")
     @patch("tournament.views.get_snapshot")
-    def test_schedule_page_renders_table_and_collapsible_cards(self, get_snapshot):
+    def test_schedule_page_renders_table_and_collapsible_cards(
+        self,
+        get_snapshot,
+        now_mock,
+    ):
+        now_mock.return_value = datetime(
+            2026,
+            6,
+            11,
+            12,
+            0,
+            tzinfo=datetime_timezone.utc,
+        )
         payload = {
             "matches": [
                 {
@@ -323,11 +336,57 @@ class TournamentTests(TestCase):
         self.assertContains(response, "Estadio Azteca")
         self.assertContains(response, "MEX v USA")
         self.assertContains(response, 'data-match-id="3"')
+        self.assertContains(response, "schedule-kickoff-soon")
         self.assertContains(response, "schedule-score-pair")
         self.assertContains(response, "<b>2</b><span>:</span><b>0</b>", html=True)
         self.assertNotContains(response, "Zurich</dd>")
         self.assertContains(response, 'aria-current="page"')
         self.assertNotContains(response, 'data-match-id="3" open')
+
+    @patch("tournament.views.timezone.now")
+    @patch("tournament.views.get_snapshot")
+    def test_mobile_schedule_header_states_use_next_day_11am_in_zurich(
+        self,
+        get_snapshot,
+        now_mock,
+    ):
+        now = datetime(
+            2026,
+            6,
+            12,
+            20,
+            0,
+            tzinfo=datetime_timezone.utc,
+        )
+        now_mock.return_value = now
+        payload = self.betting_payload(
+            now,
+            [
+                timedelta(minutes=-1),
+                timedelta(hours=13),
+                timedelta(hours=13, minutes=1),
+            ],
+        )
+        get_snapshot.return_value = SimpleNamespace(
+            payload=payload,
+            fetched_at=now,
+            last_error="",
+        )
+
+        response = self.client.get(reverse("tournament:schedules"))
+
+        self.assertContains(
+            response,
+            'class="schedule-mobile-card schedule-kickoff-past"',
+        )
+        self.assertContains(
+            response,
+            'class="schedule-mobile-card schedule-kickoff-soon"',
+        )
+        self.assertContains(
+            response,
+            'class="schedule-mobile-card schedule-kickoff-future"',
+        )
 
     @patch("tournament.views.get_snapshot")
     def test_standings_pages_render_cached_data(self, get_snapshot):

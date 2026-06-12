@@ -11,6 +11,8 @@
   <link rel="icon" type="image/png" href="{% static 'images/soccer-ball.png' %}">
   <link rel="apple-touch-icon" href="{% static 'images/soccer-ball.png' %}">
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script src="{% static 'js/vendor/lottie-light-5.13.0.min.js' %}" defer></script>
+  <script src="{% static 'js/brand-ball.js' %}" defer></script>
   <script src="{% static 'js/pitch-ball.js' %}" defer></script>
   <script src="{% static 'js/navigation.js' %}" defer></script>
   <script src="{% static 'js/standings.js' %}" defer></script>
@@ -65,7 +67,12 @@
       </details>
     {% endif %}
     <a class="brand" href="{% url 'home' %}">
-      <span class="brand-ball" aria-hidden="true">◆</span>
+      <span
+        class="brand-ball"
+        data-brand-ball
+        data-animation-path="{% static 'animations/brand-ball.json' %}"
+        aria-hidden="true"
+      ></span>
       FIFA<span>riends</span>
     </a>
     {% if user.is_authenticated %}
