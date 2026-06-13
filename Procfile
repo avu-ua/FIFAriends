@@ -1,1 +1,1 @@
-web: gunicorn fifariends.wsgi
+web: gunicorn fifakumpels.wsgi

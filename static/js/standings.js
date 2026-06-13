@@ -1,6 +1,6 @@
 (() => {
   const userId = document.body.dataset.userId || "anonymous";
-  const stageStorageKey = `fifariends:open-knockout-stages:${userId}`;
+  const stageStorageKey = `fifakumpels:open-knockout-stages:${userId}`;
   const stages = document.querySelectorAll(".knockout-stage[data-stage]");
 
   let openStages = [];

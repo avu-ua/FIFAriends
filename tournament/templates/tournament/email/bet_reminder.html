@@ -13,10 +13,10 @@
       {% endfor %}
     </ol>
     <p>
-      {% blocktranslate count match_count=matches|length %}Visit FIFAriends to place your bet before the deadline:{% plural %}Visit FIFAriends to place your bets before the deadlines:{% endblocktranslate %}
+      {% blocktranslate count match_count=matches|length %}Visit FIFAkumpels to place your bet before the deadline:{% plural %}Visit FIFAkumpels to place your bets before the deadlines:{% endblocktranslate %}
       <a href="{{ make_bet_url }}">{% translate "Make Bet" %}</a>
     </p>
-    <p>{% translate "You are receiving this email because betting reminders are enabled in your FIFAriends settings." %}</p>
+    <p>{% translate "You are receiving this email because betting reminders are enabled in your FIFAkumpels settings." %}</p>
     <p>{% translate "You may opt out of email reminders in" %} <a href="{{ settings_url }}">{% translate "Settings" %}</a>.</p>
   </body>
 </html>

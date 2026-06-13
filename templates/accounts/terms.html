@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load i18n %}
-{% block title %}Terms and conditions · FIFAriends{% endblock %}
+{% block title %}Terms and conditions · FIFAkumpels{% endblock %}
 {% block content %}
 <section class="content-card terms-card">
   <div class="terms-eyebrow-row">
@@ -13,7 +13,7 @@
       <a href="{% url 'accounts:terms' %}?lang=ru"{% if terms_language == "ru" %} class="active" aria-current="true"{% endif %}>RU</a>
     </nav>
   </div>
-  <h1>{% translate "Welcome to FIFAriends" %}</h1>
+  <h1>{% translate "Welcome to FIFAkumpels" %}</h1>
   <p class="terms-lead">{% translate "This application has been created for a private circle of friends to make following the FIFA World Cup 2026 more enjoyable and engaging." %}</p>
 
   <div class="terms-content">

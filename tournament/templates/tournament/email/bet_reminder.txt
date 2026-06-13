@@ -6,9 +6,9 @@
 {% translate "Kickoff" %}: {{ match.kickoff|date:"d.m.Y" }} {% translate "at" %} {{ match.kickoff|date:"H:i T" }}
 {% translate "Betting closes" %}: {{ match.deadline|date:"d.m.Y" }} {% translate "at" %} {{ match.deadline|date:"H:i T" }}
 
-{% endfor %}{% blocktranslate count match_count=matches|length %}Visit FIFAriends to place your bet before the deadline:{% plural %}Visit FIFAriends to place your bets before the deadlines:{% endblocktranslate %}
+{% endfor %}{% blocktranslate count match_count=matches|length %}Visit FIFAkumpels to place your bet before the deadline:{% plural %}Visit FIFAkumpels to place your bets before the deadlines:{% endblocktranslate %}
 {{ make_bet_url }}
 
-{% translate "You are receiving this email because betting reminders are enabled in your FIFAriends settings." %}
+{% translate "You are receiving this email because betting reminders are enabled in your FIFAkumpels settings." %}
 {% translate "You may opt out of email reminders in Settings:" %}
 {{ settings_url }}

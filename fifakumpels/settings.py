@@ -43,7 +43,7 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-ROOT_URLCONF = "fifariends.urls"
+ROOT_URLCONF = "fifakumpels.urls"
 
 TEMPLATES = [
     {
@@ -60,7 +60,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = "fifariends.wsgi.application"
+WSGI_APPLICATION = "fifakumpels.wsgi.application"
 
 DATABASES = {
     "default": {
@@ -106,7 +106,7 @@ LOGOUT_REDIRECT_URL = "accounts:login"
 FIELD_ENCRYPTION_KEY = os.getenv("FIELD_ENCRYPTION_KEY", "")
 BLIND_INDEX_KEY = os.getenv("BLIND_INDEX_KEY", SECRET_KEY)
 
-DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "fifariend@gmail.com")
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "fifakumpels@gmail.com")
 SERVICE_EMAIL = os.getenv("SERVICE_EMAIL", DEFAULT_FROM_EMAIL)
 EMAIL_BACKEND = os.getenv(
     "EMAIL_BACKEND",

@@ -1,6 +1,6 @@
 (() => {
   const userId = document.body.dataset.userId || "anonymous";
-  const storageKey = `fifariends:open-rules:${userId}`;
+  const storageKey = `fifakumpels:open-rules:${userId}`;
   const items = document.querySelectorAll(".rules-item[data-rule-id]");
 
   let openRules = [];

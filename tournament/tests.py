@@ -594,7 +594,7 @@ class TournamentTests(TestCase):
 
     def test_rules_page_is_collapsible_and_active_in_navigation(self):
         response = self.client.get(reverse("tournament:rules"))
-        self.assertContains(response, "FIFAriends Rules Explained")
+        self.assertContains(response, "FIFAkumpels Rules Explained")
         self.assertContains(response, "Do I have a duty to place bets?")
         self.assertContains(response, "What happens if nobody predicts the exact score?")
         self.assertContains(response, "Final note")

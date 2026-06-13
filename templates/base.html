@@ -7,7 +7,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#082f24">
-  <title>{% block title %}FIFAriends{% endblock %}</title>
+  <title>{% block title %}FIFAkumpels{% endblock %}</title>
   <link rel="icon" type="image/png" href="{% static 'images/soccer-ball.png' %}">
   <link rel="apple-touch-icon" href="{% static 'images/soccer-ball.png' %}">
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
@@ -73,7 +73,7 @@
         data-animation-path="{% static 'animations/brand-ball.json' %}"
         aria-hidden="true"
       ></span>
-      FIFA<span>riends</span>
+      FIFA<span>kumpels</span>
     </a>
     {% if user.is_authenticated %}
       <nav class="primary-nav" aria-label="{% translate 'Main navigation' %}">
@@ -137,6 +137,6 @@
     {% endif %}
     {% block content %}{% endblock %}
   </main>
-  <footer>FIFAriends · {% translate "Private predictions for friends" %}</footer>
+  <footer>FIFAkumpels · {% translate "Private predictions for friends" %}</footer>
 </body>
 </html>

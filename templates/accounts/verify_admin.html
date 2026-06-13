@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% load i18n %}
-{% block title %}Verify administrator · FIFAriends{% endblock %}
+{% block title %}Verify administrator · FIFAkumpels{% endblock %}
 {% block content %}
 <section class="auth-card">
   <div class="eyebrow">{% translate "Administrator setup" %}</div>
   <h1>{% translate "Enter verification code" %}</h1>
-  <p class="intro">{% translate "A six-digit code was sent to the FIFAriends service mailbox. It expires in 15 minutes." %}</p>
+  <p class="intro">{% translate "A six-digit code was sent to the FIFAkumpels service mailbox. It expires in 15 minutes." %}</p>
   <form method="post">
     {% csrf_token %}
     {% include "accounts/form_fields.html" %}

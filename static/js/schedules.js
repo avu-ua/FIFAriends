@@ -1,6 +1,6 @@
 (() => {
   const userId = document.body.dataset.userId || "anonymous";
-  const storageKey = `fifariends:open-schedule-matches:${userId}`;
+  const storageKey = `fifakumpels:open-schedule-matches:${userId}`;
   const cards = document.querySelectorAll(".schedule-mobile-card[data-match-id]");
 
   let openMatches = [];

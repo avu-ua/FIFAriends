@@ -181,8 +181,8 @@ def forgot_password(request):
             user.set_password(password)
             user.save(update_fields=["password"])
             send_mail(
-                "Your new FIFAriends password",
-                f"Your temporary FIFAriends password is:\n\n{password}\n\n"
+                "Your new FIFAkumpels password",
+                f"Your temporary FIFAkumpels password is:\n\n{password}\n\n"
                 "Sign in and change it from Settings as soon as possible.",
                 settings.DEFAULT_FROM_EMAIL,
                 [user.email],
@@ -250,14 +250,14 @@ def _excel_response(workbook, filename):
 
 @user_passes_test(_is_admin)
 def export_outcomes_summary(request):
-    return _excel_response(summary_workbook(), "fifariends-summary.xlsx")
+    return _excel_response(summary_workbook(), "fifakumpels-summary.xlsx")
 
 
 @user_passes_test(_is_admin)
 def export_outcomes_detailed(request):
     return _excel_response(
         detailed_workbook(request.user.time_zone),
-        "fifariends-detailed.xlsx",
+        "fifakumpels-detailed.xlsx",
     )
 
 

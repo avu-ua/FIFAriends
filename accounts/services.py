@@ -16,17 +16,17 @@ def issue_registration_code(user, purpose):
     RegistrationCode.issue(user, code, purpose)
     if purpose == RegistrationCode.Purpose.ADMIN:
         send_mail(
-            "FIFAriends administrator verification code",
-            f"Your FIFAriends administrator verification code is {code}. "
+            "FIFAkumpels administrator verification code",
+            f"Your FIFAkumpels administrator verification code is {code}. "
             "It expires in 15 minutes.",
             settings.DEFAULT_FROM_EMAIL,
             [settings.SERVICE_EMAIL],
         )
     else:
         send_mail(
-            "Complete your FIFAriends registration",
+            "Complete your FIFAkumpels registration",
             f"Your six-digit verification code is {code}.\n\n"
-            "Within 48 hours, contact the FIFAriends administrator in person and "
+            "Within 48 hours, contact the FIFAkumpels administrator in person and "
             "give them this code. Give the administrator only this code, never "
             "your password. Once the administrator confirms approval, visit the "
             "login page and sign in with your email address and password.",
