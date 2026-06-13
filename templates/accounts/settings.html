@@ -33,5 +33,22 @@
       {% endif %}
     </form>
   </div>
+  <div class="setting-row">
+    <div>
+      <h2>{% translate "Time zone" %}</h2>
+      <p>{% translate "Choose the time zone used to display dates and times." %}</p>
+      <p class="timezone-setting-status">{% translate "Current time zone:" %} <strong>{{ user.time_zone }}</strong>.</p>
+    </div>
+    <form method="post" action="{% url 'accounts:update-time-zone' %}" class="timezone-setting-form">
+      {% csrf_token %}
+      <label class="sr-only" for="id_time_zone">{% translate "Time zone" %}</label>
+      <select id="id_time_zone" name="time_zone">
+        {% for time_zone in time_zones %}
+          <option value="{{ time_zone }}"{% if time_zone == user.time_zone %} selected{% endif %}>{{ time_zone }}</option>
+        {% endfor %}
+      </select>
+      <button class="btn btn-secondary setting-action" type="submit">{% translate "Update" %}</button>
+    </form>
+  </div>
 </section>
 {% endblock %}

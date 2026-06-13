@@ -1,4 +1,5 @@
 from datetime import datetime, time, timedelta
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from django.conf import settings
 from django.core.mail import EmailMultiAlternatives
@@ -9,10 +10,10 @@ from django.utils import timezone, translation
 from django.utils.translation import ngettext
 
 from accounts.models import User
+from accounts.timezones import DEFAULT_TIME_ZONE
 
 from .models import Bet, BetReminder
 from .services import (
-    ZURICH_TIMEZONE,
     betting_deadline,
     betting_is_open,
     build_schedule,
@@ -24,11 +25,19 @@ REMINDER_WINDOW = timedelta(hours=2)
 REMINDER_CLAIM_TIMEOUT = timedelta(minutes=30)
 OVERNIGHT_REMINDER_TIME = time(21, 0)
 OVERNIGHT_START = time(23, 0)
-OVERNIGHT_END = time(10, 0)
+OVERNIGHT_END = time(11, 0)
 
 
-def reminder_time(match):
-    kickoff = match["kickoff"].astimezone(ZURICH_TIMEZONE)
+def _selected_time_zone(time_zone_name):
+    try:
+        return ZoneInfo(time_zone_name)
+    except (ZoneInfoNotFoundError, ValueError, TypeError):
+        return ZoneInfo(DEFAULT_TIME_ZONE)
+
+
+def reminder_time(match, time_zone_name=DEFAULT_TIME_ZONE):
+    selected_time_zone = _selected_time_zone(time_zone_name)
+    kickoff = match["kickoff"].astimezone(selected_time_zone)
     kickoff_time = kickoff.time().replace(tzinfo=None)
     if kickoff_time >= OVERNIGHT_START or kickoff_time <= OVERNIGHT_END:
         reminder_date = kickoff.date()
@@ -37,12 +46,12 @@ def reminder_time(match):
         return datetime.combine(
             reminder_date,
             OVERNIGHT_REMINDER_TIME,
-            tzinfo=ZURICH_TIMEZONE,
+            tzinfo=selected_time_zone,
         )
     return kickoff - REMINDER_WINDOW
 
 
-def due_matches(payload, now=None):
+def due_matches(payload, now=None, time_zone_name=DEFAULT_TIME_ZONE):
     now = now or timezone.now()
     matches = []
     for match in build_schedule(payload):
@@ -53,7 +62,7 @@ def due_matches(payload, now=None):
         match["deadline"] = betting_deadline(match)
         if (
             not match["is_refunded"]
-            and reminder_time(match) <= now
+            and reminder_time(match, time_zone_name) <= now
             and betting_is_open(match, now)
             and now < match["deadline"]
         ):
@@ -103,7 +112,9 @@ def _send_user_reminder(user, matches):
         "make_bet_url": f"{base_url}{reverse('tournament:open-biddings')}",
         "settings_url": f"{base_url}{reverse('accounts:settings')}",
     }
-    with translation.override(user.language):
+    with translation.override(user.language), timezone.override(
+        _selected_time_zone(user.time_zone)
+    ):
         subject = ngettext(
             "FIFAriends reminder: place your bet before kickoff",
             "FIFAriends reminder: place your bets before kickoff",
@@ -130,19 +141,26 @@ def _send_user_reminder(user, matches):
 def send_bet_reminders(now=None, snapshot=None):
     now = now or timezone.now()
     snapshot = snapshot or get_snapshot()
-    matches = due_matches(snapshot.payload, now)
-    if not matches:
-        return {"emails_sent": 0, "matches_included": 0}
-
-    match_ids = [match["id"] for match in matches]
     users = User.objects.filter(
         is_active=True,
         bet_reminders_enabled=True,
     ).order_by("pk")
     emails_sent = 0
     matches_included = 0
+    matches_by_time_zone = {}
 
     for user in users:
+        selected_time_zone = user.time_zone or DEFAULT_TIME_ZONE
+        if selected_time_zone not in matches_by_time_zone:
+            matches_by_time_zone[selected_time_zone] = due_matches(
+                snapshot.payload,
+                now,
+                selected_time_zone,
+            )
+        matches = matches_by_time_zone[selected_time_zone]
+        if not matches:
+            continue
+        match_ids = [match["id"] for match in matches]
         placed_match_ids = set(
             Bet.objects.filter(
                 user=user,

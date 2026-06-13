@@ -59,7 +59,11 @@ class AccountFlowTests(TestCase):
         response = self.client.get(reverse("home"))
 
         self.assertContains(response, 'data-ball-tip')
-        self.assertContains(response, "Tip 1 / 7")
+        self.assertContains(response, "Tip 1 / 8")
+        self.assertContains(
+            response,
+            "Times are shown in Zurich time (CET/CEST) by default.",
+        )
         self.assertContains(
             response,
             "Click on User Profile icon to select a language",
@@ -531,6 +535,38 @@ class AccountFlowTests(TestCase):
         )
         user.refresh_from_db()
         self.assertTrue(user.bet_reminders_enabled)
+
+    def test_time_zone_defaults_to_zurich_and_can_be_updated(self):
+        user = User.objects.create_user(
+            "timezone@example.com",
+            "Time Zone",
+            self.strong_password,
+            is_active=True,
+        )
+        self.assertEqual(user.time_zone, "Europe/Zurich")
+        self.client.force_login(user, backend="accounts.backends.EmailBackend")
+
+        response = self.client.get(reverse("accounts:settings"))
+        self.assertContains(response, 'value="Europe/Zurich" selected')
+        self.assertContains(response, 'value="America/New_York"')
+
+        response = self.client.post(
+            reverse("accounts:update-time-zone"),
+            {"time_zone": "America/New_York"},
+            follow=True,
+        )
+        user.refresh_from_db()
+        self.assertEqual(user.time_zone, "America/New_York")
+        self.assertContains(response, "Your time zone has been updated.")
+
+        response = self.client.post(
+            reverse("accounts:update-time-zone"),
+            {"time_zone": "Not/A_Time_Zone"},
+            follow=True,
+        )
+        user.refresh_from_db()
+        self.assertEqual(user.time_zone, "America/New_York")
+        self.assertContains(response, "Select a valid time zone.")
 
     def test_login_rejects_external_next_url(self):
         User.objects.create_user(

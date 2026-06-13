@@ -7,8 +7,8 @@
       {% for match in matches %}
         <li>
           <strong>{{ match.home.name }} vs {{ match.away.name }}</strong><br>
-          {% translate "Kickoff" %}: <strong>{{ match.kickoff|date:"d.m.Y" }} {% translate "at" %} {{ match.kickoff|date:"H:i" }} CET</strong><br>
-          {% translate "Betting closes" %}: <strong>{{ match.deadline|date:"d.m.Y" }} {% translate "at" %} {{ match.deadline|date:"H:i" }} CET</strong>
+          {% translate "Kickoff" %}: <strong>{{ match.kickoff|date:"d.m.Y" }} {% translate "at" %} {{ match.kickoff|date:"H:i T" }}</strong><br>
+          {% translate "Betting closes" %}: <strong>{{ match.deadline|date:"d.m.Y" }} {% translate "at" %} {{ match.deadline|date:"H:i T" }}</strong>
         </li>
       {% endfor %}
     </ol>

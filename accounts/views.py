@@ -25,6 +25,7 @@ from .crypto import blind_index
 from .forms import CodeForm, EmailForm, LoginForm, PasswordChangeForm, SignupForm
 from .models import RegistrationCode, User
 from .services import generated_password, issue_registration_code
+from .timezones import time_zone_choices
 
 
 @require_http_methods(["GET", "POST"])
@@ -254,7 +255,10 @@ def export_outcomes_summary(request):
 
 @user_passes_test(_is_admin)
 def export_outcomes_detailed(request):
-    return _excel_response(detailed_workbook(), "fifariends-detailed.xlsx")
+    return _excel_response(
+        detailed_workbook(request.user.time_zone),
+        "fifariends-detailed.xlsx",
+    )
 
 
 @user_passes_test(_is_admin)
@@ -286,7 +290,25 @@ def approve_user(request):
 
 @login_required
 def settings_view(request):
-    return render(request, "accounts/settings.html")
+    return render(
+        request,
+        "accounts/settings.html",
+        {"time_zones": time_zone_choices()},
+    )
+
+
+@login_required
+@require_POST
+def update_time_zone(request):
+    selected_time_zone = request.POST.get("time_zone", "")
+    if selected_time_zone not in time_zone_choices():
+        messages.error(request, _("Select a valid time zone."))
+        return redirect("accounts:settings")
+
+    request.user.time_zone = selected_time_zone
+    request.user.save(update_fields=["time_zone"])
+    messages.success(request, _("Your time zone has been updated."))
+    return redirect("accounts:settings")
 
 
 @login_required

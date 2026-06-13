@@ -1,4 +1,5 @@
 from io import BytesIO
+from zoneinfo import ZoneInfo
 
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
@@ -94,8 +95,10 @@ def summary_workbook():
     return workbook
 
 
-def _match_description(match):
-    kickoff = match["kickoff"].strftime("%d.%m.%Y %H:%M")
+def _match_description(match, time_zone):
+    kickoff = match["kickoff"].astimezone(ZoneInfo(time_zone)).strftime(
+        "%d.%m.%Y %H:%M"
+    )
     home_score = match["home_score"] if match["home_score"] is not None else "?"
     away_score = match["away_score"] if match["away_score"] is not None else "?"
     return (
@@ -105,7 +108,7 @@ def _match_description(match):
     )
 
 
-def detailed_workbook():
+def detailed_workbook(time_zone="Europe/Zurich"):
     data = build_played_bids_data()
     workbook, sheet = _base_workbook(
         "FIFAriends Detailed",
@@ -131,7 +134,7 @@ def detailed_workbook():
     for settlement_index, settlement in enumerate(data["settlements"]):
         sheet.append(
             [
-                _match_description(settlement["match"]),
+                _match_description(settlement["match"], time_zone),
                 *[
                     cell["balance"] if cell["did_bet"] else "–"
                     for cell in settlement["cells"]

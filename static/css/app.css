@@ -503,7 +503,8 @@ p { line-height: 1.65; }
 .status-icon { width: 64px; height: 64px; display: grid; place-items: center; margin: 0 auto 20px; border-radius: 50%; color: var(--green-950); background: var(--lime); font-size: 1.6rem; }
 .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding-top: 22px; border-top: 1px solid #dbe4df; }
 .setting-row p { margin: 0; color: var(--muted); }
-.setting-row .reminder-setting-status { margin-top: 6px; }
+.setting-row .reminder-setting-status,
+.setting-row .timezone-setting-status { margin-top: 6px; }
 .setting-action {
   flex: 0 0 190px;
   width: 190px;
@@ -514,6 +515,26 @@ p { line-height: 1.65; }
 .reminder-setting-form {
   display: flex;
   align-items: center;
+}
+.timezone-setting-form {
+  display: grid;
+  gap: 10px;
+  width: 190px;
+  flex: 0 0 190px;
+}
+.timezone-setting-form select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #cbd8d1;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+}
+.timezone-setting-form .setting-action {
+  width: 100%;
+  min-width: 0;
+  flex-basis: auto;
 }
 .terms-lead { margin: 0 0 30px; color: var(--muted); font-size: 1.05rem; }
 .terms-content { display: grid; gap: 24px; }
@@ -1878,6 +1899,10 @@ footer { position: relative; z-index: 1; padding: 0 20px 22px; color: rgba(255,2
     flex-basis: auto;
     width: 100%;
     min-width: 0;
+  }
+  .timezone-setting-form {
+    width: 100%;
+    flex-basis: auto;
   }
   .terms-actions { grid-template-columns: 1fr; }
   .bet-actions,

@@ -53,6 +53,7 @@ class User(AbstractBaseUser, PermissionsMixin):
         choices=Language.choices,
         default=Language.ENGLISH,
     )
+    time_zone = models.CharField(max_length=64, default="Europe/Zurich")
     bet_reminders_enabled = models.BooleanField(default=True)
     date_joined = models.DateTimeField(default=timezone.now)
 

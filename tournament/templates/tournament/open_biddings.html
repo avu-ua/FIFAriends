@@ -83,11 +83,11 @@
             <dl class="bet-details">
               <div>
                 <dt>{% translate "Kickoff" %}</dt>
-                <dd>{{ match.kickoff|date:"d.m.Y @ H:i" }} CET</dd>
+                <dd>{{ match.kickoff|date:"d.m.Y @ H:i T" }}</dd>
               </div>
               <div>
                 <dt>{% translate "Betting closes" %}</dt>
-                <dd>{{ match.deadline|date:"d.m.Y @ H:i" }} CET</dd>
+                <dd>{{ match.deadline|date:"d.m.Y @ H:i T" }}</dd>
               </div>
             </dl>
 
@@ -160,7 +160,7 @@
   {% else %}
     <section class="content-card no-bets-card">
       {% if nearest %}
-        <p>{% translate "No bids can be placed at the moment as no match starts within the next 144 hours. Please come back here later. The nearest match is" %} <strong>{{ nearest.home.name }} vs {{ nearest.away.name }} {% translate "on" %} {{ nearest.kickoff|date:"d.m.Y" }} {% translate "at" %} {{ nearest.kickoff|date:"H:i" }} (CET)</strong> {% translate "and you can" %} <strong>{% translate "bet from" %} {{ nearest.betting_opens|date:"H:i" }} {% translate "on" %} {{ nearest.betting_opens|date:"d.m.Y" }}</strong>.</p>
+        <p>{% translate "No bids can be placed at the moment as no match starts within the next 144 hours. Please come back here later. The nearest match is" %} <strong>{{ nearest.home.name }} vs {{ nearest.away.name }} {% translate "on" %} {{ nearest.kickoff|date:"d.m.Y" }} {% translate "at" %} {{ nearest.kickoff|date:"H:i T" }}</strong> {% translate "and you can" %} <strong>{% translate "bet from" %} {{ nearest.betting_opens|date:"H:i T" }} {% translate "on" %} {{ nearest.betting_opens|date:"d.m.Y" }}</strong>.</p>
       {% else %}
         <p>{% translate "No bids can be placed at the moment. There are no future matches in the current schedule." %}</p>
       {% endif %}
