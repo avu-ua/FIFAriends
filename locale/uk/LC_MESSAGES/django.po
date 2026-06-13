@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-12 13:08+0200\n"
+"POT-Creation-Date: 2026-06-13 12:59+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FIFAriends\n"
 "Language-Team: uk\n"
@@ -126,36 +126,36 @@ msgstr ""
 "Ваш пароль має містити велику літеру, малу літеру, цифру та спеціальний "
 "символ."
 
-#: .\accounts\views.py:63 .\accounts\views.py:103
+#: .\accounts\views.py:64 .\accounts\views.py:104
 msgid "An administrator has already been registered."
 msgstr "Адміністратор вже зареєстрований."
 
-#: .\accounts\views.py:113
+#: .\accounts\views.py:114
 msgid "Administrator account created."
 msgstr "Обліковий запис адміністратора створено."
 
-#: .\accounts\views.py:115
+#: .\accounts\views.py:116
 msgid "The code is incorrect or has expired."
 msgstr "Код неправильний або термін дії минув."
 
-#: .\accounts\views.py:126
+#: .\accounts\views.py:127
 msgid "A fresh code has been sent. The previous code is no longer valid."
 msgstr "Новий код надіслано. Попередній код більше не діє."
 
-#: .\accounts\views.py:217
+#: .\accounts\views.py:218
 msgid "The maximum of 10 data updates within one hour has been reached."
 msgstr "Досягнуто максимуму в 10 оновлень даних протягом однієї години."
 
-#: .\accounts\views.py:220
+#: .\accounts\views.py:221
 msgid "A data update is already in progress."
 msgstr "Оновлення даних уже виконується."
 
-#: .\accounts\views.py:225
+#: .\accounts\views.py:226
 #, python-format
 msgid "The data update failed: %(error)s"
 msgstr "Не вдалося оновити дані: %(error)s"
 
-#: .\accounts\views.py:232
+#: .\accounts\views.py:233
 msgid ""
 "Tournament data has been updated. Related tables and bid calculations now "
 "use the latest available results."
@@ -163,19 +163,27 @@ msgstr ""
 "Дані турніру оновлено. Відповідні таблиці та розрахунки ставок тепер "
 "використовують останні доступні результати."
 
-#: .\accounts\views.py:278
+#: .\accounts\views.py:282
 msgid "A new user has been allowed to use the app."
 msgstr "Новому користувачеві дозволено використовувати програму."
 
-#: .\accounts\views.py:282
+#: .\accounts\views.py:286
 msgid "Incorrect code has been entered. No new user has been admitted."
 msgstr "Введено неправильний код. Нових користувачів не допущено."
 
-#: .\accounts\views.py:297
+#: .\accounts\views.py:305
+msgid "Select a valid time zone."
+msgstr "Оберіть дійсний часовий пояс."
+
+#: .\accounts\views.py:310
+msgid "Your time zone has been updated."
+msgstr "Ваш часовий пояс оновлено."
+
+#: .\accounts\views.py:319
 msgid "Your email reminder preference has been updated."
 msgstr "Ваші налаштування нагадувань електронною поштою оновлено."
 
-#: .\accounts\views.py:308
+#: .\accounts\views.py:330
 msgid "Your password has been changed."
 msgstr "Ваш пароль змінено."
 
@@ -345,7 +353,7 @@ msgstr "Створити акаунт"
 msgid "Your account"
 msgstr "Ваш рахунок"
 
-#: .\templates\accounts\settings.html:7 .\templates\base.html:95
+#: .\templates\accounts\settings.html:7 .\templates\base.html:102
 #: .\tournament\templates\tournament\email\bet_reminder.html:20
 msgid "Settings"
 msgstr "Налаштування"
@@ -394,6 +402,22 @@ msgstr "Вимкнути"
 msgctxt "email reminders button"
 msgid "Enable"
 msgstr "Увімкнути"
+
+#: .\templates\accounts\settings.html:38 .\templates\accounts\settings.html:44
+msgid "Time zone"
+msgstr "Часовий пояс"
+
+#: .\templates\accounts\settings.html:39
+msgid "Choose the time zone used to display dates and times."
+msgstr "Оберіть часовий пояс для відображення дат і часу."
+
+#: .\templates\accounts\settings.html:40
+msgid "Current time zone:"
+msgstr "Поточний часовий пояс:"
+
+#: .\templates\accounts\settings.html:50
+msgid "Update"
+msgstr "Оновити"
 
 #: .\templates\accounts\signup.html:6
 msgid "Join the squad"
@@ -618,80 +642,80 @@ msgstr "Підтвердити обліковий запис"
 msgid "Send a fresh code"
 msgstr "Надішліть новий код"
 
-#: .\templates\base.html:40
+#: .\templates\base.html:42
 msgid "Open navigation menu"
 msgstr "Відкрити навігаційне меню"
 
-#: .\templates\base.html:45
+#: .\templates\base.html:47
 msgid "Mobile navigation"
 msgstr "Мобільна навігація"
 
-#: .\templates\base.html:46 .\templates\base.html:73
+#: .\templates\base.html:48 .\templates\base.html:80
 msgid "Betting Rules"
 msgstr "Правила ставок"
 
-#: .\templates\base.html:47 .\templates\base.html:74
+#: .\templates\base.html:49 .\templates\base.html:81
 #: .\tournament\templates\tournament\email\bet_reminder.html:17
 msgid "Make Bet"
 msgstr "Зробити ставку"
 
-#: .\templates\base.html:48 .\templates\base.html:75
+#: .\templates\base.html:50 .\templates\base.html:82
 #: .\tournament\templates\tournament\outcomes.html:7
 #: .\tournament\templates\tournament\pending_bids.html:8
 #: .\tournament\templates\tournament\played_bids.html:8
 msgid "Outcomes"
 msgstr "Результати ставок"
 
-#: .\templates\base.html:51 .\templates\base.html:77
+#: .\templates\base.html:53 .\templates\base.html:84
 #: .\tournament\templates\tournament\info.html:3
 #: .\tournament\templates\tournament\info.html:7
 msgid "Info"
 msgstr "Інфо"
 
-#: .\templates\base.html:55
+#: .\templates\base.html:57
 msgid "Info overview"
 msgstr "Огляд інфо"
 
-#: .\templates\base.html:56 .\templates\base.html:79
+#: .\templates\base.html:58 .\templates\base.html:86
 #: .\tournament\templates\tournament\index.html:7
 #: .\tournament\templates\tournament\info.html:13
 msgid "Standings"
 msgstr "Турнірні таблиці"
 
-#: .\templates\base.html:57 .\templates\base.html:80
+#: .\templates\base.html:59 .\templates\base.html:87
 #: .\tournament\templates\tournament\info.html:20
 #: .\tournament\templates\tournament\schedules.html:9
 msgid "Schedules"
 msgstr "Розклад"
 
-#: .\templates\base.html:58 .\templates\base.html:81
+#: .\templates\base.html:60 .\templates\base.html:88
 #: .\tournament\templates\tournament\info.html:27
 #: .\tournament\templates\tournament\rankings.html:3
 #: .\tournament\templates\tournament\rankings.html:9
 msgid "Rankings"
 msgstr "Рейтинги"
 
-#: .\templates\base.html:62 .\templates\base.html:85
+#: .\templates\base.html:64 .\templates\base.html:92
 msgid "Admin"
 msgstr "Адміністрування"
 
-#: .\templates\base.html:72
+#: .\templates\base.html:79
 msgid "Main navigation"
 msgstr "Основна навігація"
 
-#: .\templates\base.html:91
+#: .\templates\base.html:98
 msgid "Open account menu"
 msgstr "Відкрити меню облікового запису"
 
-#: .\templates\base.html:99
+#: .\templates\base.html:106
 msgid "Language"
 msgstr "Мова"
 
-#: .\templates\base.html:115
+#: .\templates\base.html:122
 msgid "Log out"
 msgstr "Вийти"
 
-#: .\templates\base.html:133
+#: .\templates\base.html:140
 msgid "Private predictions for friends"
 msgstr "Приватні передбачення для друзів"
 
@@ -699,32 +723,40 @@ msgstr "Приватні передбачення для друзів"
 msgid "Tip"
 msgstr "Порада"
 
-#: .\templates\home.html:5 .\templates\home.html:14
+#: .\templates\home.html:5 .\templates\home.html:15
 msgid "Click on User Profile icon to select a language"
 msgstr "Натисніть значок профілю користувача, щоб вибрати мову"
 
 #: .\templates\home.html:6
+msgid ""
+"Times are shown in Zurich time (CET/CEST) by default. You can change your "
+"time zone in Settings."
+msgstr ""
+"За замовчуванням час відображається за часовим поясом Цюриха (CET/CEST). "
+"Ви можете змінити часовий пояс у Налаштуваннях."
+
+#: .\templates\home.html:7
 msgid "Select \"Betting Rules\" for answers on how the stuff works"
 msgstr "Оберіть «Правила ставок», щоб дізнатися, як усе працює"
 
-#: .\templates\home.html:7
+#: .\templates\home.html:8
 msgid "Tournament Groups and Teams can be viewed in \"Info -> Standings\""
 msgstr ""
 "Групи та команди турніру можна переглянути в «Інфо -> Турнірні таблиці»"
 
-#: .\templates\home.html:8
+#: .\templates\home.html:9
 msgid "Games calendar is in \"Info -> Schedules\""
 msgstr "Календар ігор знаходиться в «Інфо -> Розклад»"
 
-#: .\templates\home.html:9
+#: .\templates\home.html:10
 msgid "Select \"Make Bet\" to play"
 msgstr "Оберіть «Зробити ставку», щоб грати"
 
-#: .\templates\home.html:10
+#: .\templates\home.html:11
 msgid "\"Outcomes\" shows current status of bidders’ positions"
 msgstr "«Результати ставок» показує поточні позиції учасників"
 
-#: .\templates\home.html:11
+#: .\templates\home.html:12
 msgid ""
 "Menu item \"Info -> Rankings\" may help you with your decision as to what "
 "team to place your bet on."
@@ -1173,8 +1205,8 @@ msgid "Points distributions and balances for settled matches"
 msgstr "Зіграні матчі - результати ставок"
 
 #: .\tournament\templates\tournament\pending_bids.html:10
-msgid "Kickoff times and deadlines are shown in CET/Zurich time."
-msgstr "Початковий час і кінцеві терміни відображаються в CET/Zurich."
+msgid "Kickoff times and deadlines are shown in your selected time zone."
+msgstr "Час початку матчів і кінцеві терміни вказані у вибраному часовому поясі."
 
 #: .\tournament\templates\tournament\pending_bids.html:12
 msgid "See Played Bids"
@@ -1687,8 +1719,8 @@ msgstr ""
 "приватної групи друзів."
 
 #: .\tournament\templates\tournament\schedules.html:10
-msgid "Kickoff times are shown in Zurich time."
-msgstr "Час початку матчу вказується за цюріхським часом."
+msgid "Kickoff times are shown in your selected time zone."
+msgstr "Час початку матчів вказаний у вибраному часовому поясі."
 
 #: .\tournament\templates\tournament\schedules.html:26
 #: .\tournament\templates\tournament\schedules.html:77
@@ -1712,11 +1744,11 @@ msgid "Fixtures will appear when supplied by the competition data provider."
 msgstr ""
 "Розкладки відображатимуться, якщо їх надасть постачальник даних про змагання."
 
-#: .\tournament\views.py:272
+#: .\tournament\views.py:280
 msgid "This match is no longer available for betting."
 msgstr "Цей матч більше не доступний для ставок."
 
-#: .\tournament\views.py:280 .\tournament\views.py:295
+#: .\tournament\views.py:288 .\tournament\views.py:303
 msgid ""
 "This bet can no longer be placed, altered, or cancelled because the betting "
 "deadline has passed."
@@ -1724,27 +1756,27 @@ msgstr ""
 "Цю ставку більше не можна зробити, змінити чи скасувати, оскільки минув "
 "кінцевий термін для ставок."
 
-#: .\tournament\views.py:304
+#: .\tournament\views.py:312
 msgid "Your bet has been cancelled."
 msgstr "Вашу ставку скасовано."
 
-#: .\tournament\views.py:306
+#: .\tournament\views.py:314
 msgid "No existing bet was found to cancel."
 msgstr "Не знайдено існуючої ставки для скасування."
 
-#: .\tournament\views.py:310
+#: .\tournament\views.py:318
 msgid "Unknown betting action."
 msgstr "Невідома дія ставок."
 
-#: .\tournament\views.py:320
+#: .\tournament\views.py:328
 msgid "Enter a complete score using whole numbers from 0 to 9."
 msgstr "Введіть повний бал, використовуючи цілі числа від 0 до 9."
 
-#: .\tournament\views.py:329
+#: .\tournament\views.py:337
 msgid "Your bet has been updated."
 msgstr "Вашу ставку оновлено."
 
-#: .\tournament\views.py:331
+#: .\tournament\views.py:339
 msgid "Your bet has been placed."
 msgstr "Ваша ставка зроблена."
 

@@ -105,7 +105,7 @@ LANGUAGES = [
     ("ru", "Русский"),
 ]
 LOCALE_PATHS = [BASE_DIR / "locale"]
-TIME_ZONE = "Europe/Berlin"
+TIME_ZONE = "Europe/Zurich"
 USE_I18N = True
 USE_TZ = True
 

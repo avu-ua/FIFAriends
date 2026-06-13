@@ -61,7 +61,11 @@ class BetReminderTests(TestCase):
         }
 
     def test_single_match_email_has_links_and_is_not_sent_twice(self):
-        user = self.create_user("one@example.com", "One")
+        user = self.create_user(
+            "one@example.com",
+            "One",
+            time_zone="America/New_York",
+        )
         now = datetime(2026, 6, 11, 16, 15, tzinfo=datetime_timezone.utc)
         snapshot = SimpleNamespace(
             payload=self.payload("2026-06-11T18:00:00Z"),
@@ -80,6 +84,8 @@ class BetReminderTests(TestCase):
         )
         self.assertIn("Hi One,", email.body)
         self.assertIn("Home 1 vs Away 1", email.body)
+        self.assertIn("14:00 EDT", email.body)
+        self.assertIn("13:30 EDT", email.body)
         self.assertIn("https://friends.example/open-biddings/", email.body)
         self.assertIn("You may opt out of email reminders in Settings:", email.body)
         self.assertIn("https://friends.example/accounts/settings/", email.body)
@@ -146,17 +152,55 @@ class BetReminderTests(TestCase):
         self.assertEqual(mail.outbox[0].to, [user.email])
         self.assertFalse(BetReminder.objects.filter(user=opted_out).exists())
 
-    def test_overnight_matches_at_2300_and_1000_are_due_at_2100(self):
+    def test_overnight_matches_at_2300_and_1100_are_due_at_2100(self):
         before = datetime(2026, 6, 11, 18, 59, tzinfo=datetime_timezone.utc)
         at_nine = datetime(2026, 6, 11, 19, 0, tzinfo=datetime_timezone.utc)
 
         late_payload = self.payload("2026-06-11T21:00:00Z")
-        morning_payload = self.payload("2026-06-12T08:00:00Z")
+        morning_payload = self.payload("2026-06-12T09:00:00Z")
 
         self.assertEqual(due_matches(late_payload, before), [])
         self.assertEqual(due_matches(morning_payload, before), [])
         self.assertEqual(len(due_matches(late_payload, at_nine)), 1)
         self.assertEqual(len(due_matches(morning_payload, at_nine)), 1)
+
+    def test_overnight_reminder_uses_each_users_selected_time_zone(self):
+        zurich_user = self.create_user("zurich@example.com", "Zurich")
+        pacific_user = self.create_user(
+            "pacific@example.com",
+            "Pacific",
+            time_zone="Canada/Pacific",
+        )
+        snapshot = SimpleNamespace(
+            payload=self.payload("2026-06-12T06:00:00Z"),
+        )
+
+        zurich_nine_pm = datetime(
+            2026,
+            6,
+            11,
+            19,
+            0,
+            tzinfo=datetime_timezone.utc,
+        )
+        result = send_bet_reminders(now=zurich_nine_pm, snapshot=snapshot)
+
+        self.assertEqual(result, {"emails_sent": 1, "matches_included": 1})
+        self.assertEqual(mail.outbox[0].to, [zurich_user.email])
+        self.assertFalse(BetReminder.objects.filter(user=pacific_user).exists())
+
+        pacific_nine_pm = datetime(
+            2026,
+            6,
+            12,
+            4,
+            0,
+            tzinfo=datetime_timezone.utc,
+        )
+        result = send_bet_reminders(now=pacific_nine_pm, snapshot=snapshot)
+
+        self.assertEqual(result, {"emails_sent": 1, "matches_included": 1})
+        self.assertEqual(mail.outbox[1].to, [pacific_user.email])
 
     def test_ukrainian_user_receives_ukrainian_email(self):
         user = self.create_user(
