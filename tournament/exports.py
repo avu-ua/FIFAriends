@@ -70,7 +70,7 @@ def _finalize_columns(sheet, user_count):
 def summary_workbook():
     data = build_played_bids_data()
     workbook, sheet = _base_workbook(
-        "FIFAriends Summary",
+        "FIFAkumpels Summary",
         "Settled bets only. Point balances across all users sum to zero.",
         data,
     )
@@ -111,7 +111,7 @@ def _match_description(match, time_zone):
 def detailed_workbook(time_zone="Europe/Zurich"):
     data = build_played_bids_data()
     workbook, sheet = _base_workbook(
-        "FIFAriends Detailed",
+        "FIFAkumpels Detailed",
         "Bold rows show each match balance. Expand grouped rows for the full distribution.",
         data,
     )

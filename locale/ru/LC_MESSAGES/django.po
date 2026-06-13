@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-06-13 12:59+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FIFAriends\n"
+"Last-Translator: FIFAkumpels\n"
 "Language-Team: ru\n"
 "Language: ru\n"
 "MIME-Version: 1.0\n"
@@ -467,8 +467,8 @@ msgid "Terms language"
 msgstr "Язык условий"
 
 #: .\templates\accounts\terms.html:16
-msgid "Welcome to FIFAriends"
-msgstr "Добро пожаловать в FIFAriends"
+msgid "Welcome to FIFAkumpels"
+msgstr "Добро пожаловать в FIFAkumpels"
 
 #: .\templates\accounts\terms.html:17
 msgid ""
@@ -626,10 +626,10 @@ msgstr "Введите код подтверждения"
 
 #: .\templates\accounts\verify_admin.html:8
 msgid ""
-"A six-digit code was sent to the FIFAriends service mailbox. It expires in "
+"A six-digit code was sent to the FIFAkumpels service mailbox. It expires in "
 "15 minutes."
 msgstr ""
-"На почтовый ящик службы FIFAriends был отправлен шестизначный код. Срок "
+"На почтовый ящик службы FIFAkumpels был отправлен шестизначный код. Срок "
 "действия истекает через 15 минут."
 
 #: .\templates\accounts\verify_admin.html:12
@@ -781,12 +781,12 @@ msgid "Points balance"
 msgstr "Баланс баллов"
 
 #: .\tournament\reminders.py:108
-msgid "FIFAriends reminder: place your bet before kickoff"
-msgid_plural "FIFAriends reminder: place your bets before kickoff"
-msgstr[0] "Напоминание FIFAriends: сделайте ставку до начала матча"
-msgstr[1] "Напоминание FIFAriends: сделайте ставки до начала матчей"
-msgstr[2] "Напоминание FIFAriends: сделайте ставки до начала матчей"
-msgstr[3] "Напоминание FIFAriends: сделайте ставки до начала матчей"
+msgid "FIFAkumpels reminder: place your bet before kickoff"
+msgid_plural "FIFAkumpels reminder: place your bets before kickoff"
+msgstr[0] "Напоминание FIFAkumpels: сделайте ставку до начала матча"
+msgstr[1] "Напоминание FIFAkumpels: сделайте ставки до начала матчей"
+msgstr[2] "Напоминание FIFAkumpels: сделайте ставки до начала матчей"
+msgstr[3] "Напоминание FIFAkumpels: сделайте ставки до начала матчей"
 
 #: .\tournament\services.py:31 .\tournament\services.py:42
 msgid "Round of 32"
@@ -878,21 +878,21 @@ msgstr "Ставки закрываются"
 
 #: .\tournament\templates\tournament\email\bet_reminder.html:16
 #: .\tournament\templates\tournament\email\bet_reminder.txt:9
-msgid "Visit FIFAriends to place your bet before the deadline:"
-msgid_plural "Visit FIFAriends to place your bets before the deadlines:"
-msgstr[0] "Перейдите в FIFAriends, чтобы сделать ставку до крайнего срока:"
-msgstr[1] "Перейдите в FIFAriends, чтобы сделать ставки до крайних сроков:"
-msgstr[2] "Перейдите в FIFAriends, чтобы сделать ставки до крайних сроков:"
-msgstr[3] "Перейдите в FIFAriends, чтобы сделать ставки до крайних сроков:"
+msgid "Visit FIFAkumpels to place your bet before the deadline:"
+msgid_plural "Visit FIFAkumpels to place your bets before the deadlines:"
+msgstr[0] "Перейдите в FIFAkumpels, чтобы сделать ставку до крайнего срока:"
+msgstr[1] "Перейдите в FIFAkumpels, чтобы сделать ставки до крайних сроков:"
+msgstr[2] "Перейдите в FIFAkumpels, чтобы сделать ставки до крайних сроков:"
+msgstr[3] "Перейдите в FIFAkumpels, чтобы сделать ставки до крайних сроков:"
 
 #: .\tournament\templates\tournament\email\bet_reminder.html:19
 #: .\tournament\templates\tournament\email\bet_reminder.txt:12
 msgid ""
 "You are receiving this email because betting reminders are enabled in your "
-"FIFAriends settings."
+"FIFAkumpels settings."
 msgstr ""
 "Вы получили это письмо, потому что напоминания о ставках включены в Ваших "
-"настройках FIFAriends."
+"настройках FIFAkumpels."
 
 #: .\tournament\templates\tournament\email\bet_reminder.html:20
 msgid "You may opt out of email reminders in"
@@ -1372,8 +1372,8 @@ msgid "Rank"
 msgstr "Рейтинг"
 
 #: .\tournament\templates\tournament\rules.html:9
-msgid "FIFAriends Rules Explained"
-msgstr "Объяснение правил FIFAriends"
+msgid "FIFAkumpels Rules Explained"
+msgstr "Объяснение правил FIFAkumpels"
 
 #: .\tournament\templates\tournament\rules.html:15
 msgid "Do I have a duty to place bets?"

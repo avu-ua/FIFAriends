@@ -116,8 +116,8 @@ def _send_user_reminder(user, matches):
         _selected_time_zone(user.time_zone)
     ):
         subject = ngettext(
-            "FIFAriends reminder: place your bet before kickoff",
-            "FIFAriends reminder: place your bets before kickoff",
+            "FIFAkumpels reminder: place your bet before kickoff",
+            "FIFAkumpels reminder: place your bets before kickoff",
             match_count,
         )
         text_body = render_to_string(

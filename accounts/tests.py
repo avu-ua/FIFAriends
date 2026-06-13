@@ -19,6 +19,8 @@ from .services import issue_registration_code
 
 @override_settings(
     EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
+    DEFAULT_FROM_EMAIL="fifakumpels@gmail.com",
+    SERVICE_EMAIL="fifakumpels@gmail.com",
     FIELD_ENCRYPTION_KEY="L0d6_PkNlxxXRI2vS0FgfJKNRxQ4jKJss5cwaffVl_Q=",
     BLIND_INDEX_KEY="test-only-blind-index-key",
     STORAGES={
@@ -74,7 +76,7 @@ class AccountFlowTests(TestCase):
         user = User.objects.get_by_natural_key("command@example.com")
         self.assertEqual(user.nickname, "CommandAdmin")
         self.assertTrue(user.is_admin)
-        self.assertIn("FIFAriends administrator created.", output.getvalue())
+        self.assertIn("FIFAkumpels administrator created.", output.getvalue())
 
     def test_home_uses_ball_following_tips_instead_of_construction_card(self):
         user = User.objects.create_user(
@@ -88,6 +90,7 @@ class AccountFlowTests(TestCase):
         response = self.client.get(reverse("home"))
 
         self.assertContains(response, 'data-ball-tip')
+        self.assertContains(response, "FIFA<span>kumpels</span>")
         self.assertContains(response, "Tip 1 / 8")
         self.assertContains(
             response,
@@ -128,7 +131,7 @@ class AccountFlowTests(TestCase):
         self.assertContains(response, "Правила ставок")
         self.assertContains(response, "Турнірні таблиці")
         self.assertContains(response, "UntranslatedNickname")
-        self.assertContains(response, "FIFAriends")
+        self.assertContains(response, "FIFAkumpels")
         self.assertContains(response, 'lang="uk"')
 
         response = self.client.post(
@@ -235,7 +238,7 @@ class AccountFlowTests(TestCase):
         user = User.objects.get()
         self.assertFalse(user.is_active)
         old_digest = user.registration_code.digest
-        self.assertEqual(mail.outbox[0].to, ["fifariend@gmail.com"])
+        self.assertEqual(mail.outbox[0].to, ["fifakumpels@gmail.com"])
 
         self.client.post(reverse("accounts:resend-admin-code"))
         new_record = RegistrationCode.objects.get(user=user)
@@ -440,12 +443,12 @@ class AccountFlowTests(TestCase):
         )
         self.assertEqual(summary_response.status_code, 200)
         self.assertIn(
-            "fifariends-summary.xlsx",
+            "fifakumpels-summary.xlsx",
             summary_response["Content-Disposition"],
         )
         summary = load_workbook(BytesIO(summary_response.content))
-        summary_sheet = summary["FIFAriends Summary"]
-        self.assertEqual(summary_sheet["A1"].value, "FIFAriends Summary")
+        summary_sheet = summary["FIFAkumpels Summary"]
+        self.assertEqual(summary_sheet["A1"].value, "FIFAkumpels Summary")
         self.assertEqual(summary_sheet["A4"].value, "Description")
         self.assertEqual(summary_sheet["A8"].value, "Points balance")
         self.assertTrue(summary_sheet["A8"].font.bold)
@@ -459,11 +462,11 @@ class AccountFlowTests(TestCase):
         )
         self.assertEqual(detailed_response.status_code, 200)
         self.assertIn(
-            "fifariends-detailed.xlsx",
+            "fifakumpels-detailed.xlsx",
             detailed_response["Content-Disposition"],
         )
         detailed = load_workbook(BytesIO(detailed_response.content))
-        detailed_sheet = detailed["FIFAriends Detailed"]
+        detailed_sheet = detailed["FIFAkumpels Detailed"]
         self.assertEqual(detailed_sheet["A4"].value, "Matches")
         self.assertIn("MEX 2 : 1 USA", detailed_sheet["A5"].value)
         self.assertTrue(detailed_sheet["A5"].font.bold)
@@ -639,7 +642,7 @@ class AccountFlowTests(TestCase):
 
     def test_terms_cancel_and_acceptance(self):
         response = self.client.get(reverse("accounts:terms"))
-        self.assertContains(response, "Welcome to FIFAriends")
+        self.assertContains(response, "Welcome to FIFAkumpels")
         self.assertContains(response, "Agree &amp; continue", html=True)
         self.assertContains(response, "?lang=en")
         self.assertContains(response, "?lang=uk")
@@ -662,7 +665,7 @@ class AccountFlowTests(TestCase):
             reverse("accounts:terms"),
             {"lang": "uk"},
         )
-        self.assertContains(response, "Ласкаво просимо до FIFAriends")
+        self.assertContains(response, "Ласкаво просимо до FIFAkumpels")
         self.assertContains(response, "Приватна спільнота лише для друзів")
         self.assertContains(response, 'href="/accounts/terms/?lang=uk" class="active"')
 
@@ -670,7 +673,7 @@ class AccountFlowTests(TestCase):
             reverse("accounts:terms"),
             {"lang": "ru"},
         )
-        self.assertContains(response, "Добро пожаловать в FIFAriends")
+        self.assertContains(response, "Добро пожаловать в FIFAkumpels")
         self.assertContains(response, "Частное сообщество только для друзей")
 
         response = self.client.post(

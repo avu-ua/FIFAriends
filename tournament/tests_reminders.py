@@ -80,7 +80,7 @@ class BetReminderTests(TestCase):
         email = mail.outbox[0]
         self.assertEqual(
             email.subject,
-            "FIFAriends reminder: place your bet before kickoff",
+            "FIFAkumpels reminder: place your bet before kickoff",
         )
         self.assertIn("Hi One,", email.body)
         self.assertIn("Home 1 vs Away 1", email.body)
@@ -122,7 +122,7 @@ class BetReminderTests(TestCase):
         user_email = messages[user.email]
         self.assertEqual(
             user_email.subject,
-            "FIFAriends reminder: place your bets before kickoff",
+            "FIFAkumpels reminder: place your bets before kickoff",
         )
         self.assertIn("Home 1 vs Away 1", user_email.body)
         self.assertIn("Home 2 vs Away 2", user_email.body)

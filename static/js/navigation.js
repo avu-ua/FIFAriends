@@ -4,7 +4,7 @@
   const placeholderPath = window.location.pathname === "/" && window.location.hash === "#/";
 
   if (placeholderPath) {
-    const selectedKey = sessionStorage.getItem("fifariends:active-nav");
+    const selectedKey = sessionStorage.getItem("fifakumpels:active-nav");
     navLinks.forEach((link) => {
       const isActive = link.dataset.navKey === selectedKey;
       link.classList.toggle("active", isActive);
@@ -15,13 +15,13 @@
       }
     });
   } else {
-    sessionStorage.removeItem("fifariends:active-nav");
+    sessionStorage.removeItem("fifakumpels:active-nav");
   }
 
   navLinks.forEach((link) => {
     if (link.getAttribute("href") === "/#/") {
       link.addEventListener("click", () => {
-        sessionStorage.setItem("fifariends:active-nav", link.dataset.navKey);
+        sessionStorage.setItem("fifakumpels:active-nav", link.dataset.navKey);
       });
     }
   });

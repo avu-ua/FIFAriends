@@ -131,7 +131,7 @@ def _fetch_competition_resource(resource):
         headers={
             "X-Auth-Token": settings.FOOTBALL_DATA_API_TOKEN,
             "Accept": "application/json",
-            "User-Agent": "FIFAriends/1.0",
+            "User-Agent": "FIFAkumpels/1.0",
         },
     )
     try:

@@ -10,7 +10,7 @@ from accounts.models import User
 
 
 class Command(BaseCommand):
-    help = "Create an active FIFAriends administrator account."
+    help = "Create an active FIFAkumpels administrator account."
 
     def add_arguments(self, parser):
         parser.add_argument("--email")
@@ -63,7 +63,7 @@ class Command(BaseCommand):
         except ValueError as exc:
             raise CommandError(str(exc)) from exc
 
-        self.stdout.write(self.style.SUCCESS("FIFAriends administrator created."))
+        self.stdout.write(self.style.SUCCESS("FIFAkumpels administrator created."))
 
     def _read_password(self):
         while True:

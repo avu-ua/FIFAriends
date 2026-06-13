@@ -1,4 +1,4 @@
-# FIFAriends
+# FIFAkumpels
 
 Private FIFA World Cup 2026 prediction app. This milestone implements encrypted
 identity storage, two-stage registration, administrator approval, login,
