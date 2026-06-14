@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-13 12:59+0200\n"
+"POT-Creation-Date: 2026-06-14 15:28+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FIFAriends\n"
 "Language-Team: uk\n"
@@ -732,8 +732,8 @@ msgid ""
 "Times are shown in Zurich time (CET/CEST) by default. You can change your "
 "time zone in Settings."
 msgstr ""
-"За замовчуванням час відображається за часовим поясом Цюриха (CET/CEST). "
-"Ви можете змінити часовий пояс у Налаштуваннях."
+"За замовчуванням час відображається за часовим поясом Цюриха (CET/CEST). Ви "
+"можете змінити часовий пояс у Налаштуваннях."
 
 #: .\templates\home.html:7
 msgid "Select \"Betting Rules\" for answers on how the stuff works"
@@ -780,7 +780,7 @@ msgstr "Кількість виграшів другого місця"
 msgid "Points balance"
 msgstr "Баланс балів"
 
-#: .\tournament\reminders.py:108
+#: .\tournament\reminders.py:119
 msgid "FIFAriends reminder: place your bet before kickoff"
 msgid_plural "FIFAriends reminder: place your bets before kickoff"
 msgstr[0] "Нагадування FIFAriends: зробіть ставку до початку матчу"
@@ -1206,7 +1206,8 @@ msgstr "Зіграні матчі - результати ставок"
 
 #: .\tournament\templates\tournament\pending_bids.html:10
 msgid "Kickoff times and deadlines are shown in your selected time zone."
-msgstr "Час початку матчів і кінцеві терміни вказані у вибраному часовому поясі."
+msgstr ""
+"Час початку матчів і кінцеві терміни вказані у вибраному часовому поясі."
 
 #: .\tournament\templates\tournament\pending_bids.html:12
 msgid "See Played Bids"
@@ -1561,14 +1562,16 @@ msgid "A player qualifies as a second-level winner if:"
 msgstr "Гравець кваліфікується як переможець другого рівня, якщо:"
 
 #: .\tournament\templates\tournament\rules.html:106
-msgid "They correctly predicted the winning team; and"
-msgstr "Вони правильно передбачили команду-переможця; і"
+msgid ""
+"They predicted one team to win and correctly predicted that team's number of "
+"goals; and"
+msgstr ""
+"Вони передбачили перемогу однієї з команд і правильно вказали кількість "
+"голів цієї команди; та"
 
 #: .\tournament\templates\tournament\rules.html:107
-msgid ""
-"They correctly predicted the number of goals scored by the winning team."
-msgstr ""
-"Вони правильно передбачили кількість голів, забитих командою-переможцем."
+msgid "That team did not lose the match: it either won or drew."
+msgstr "Ця команда не програла матч: вона перемогла або зіграла внічию."
 
 #: .\tournament\templates\tournament\rules.html:109
 msgid ""
@@ -1579,11 +1582,33 @@ msgstr ""
 "передбачення, як Team A 4 : 0 Team B, Team A 4 : 1 Team B і Team A 4 : 2 "
 "Team B, кваліфікуються."
 
-#: .\tournament\templates\tournament\rules.html:114
+#: .\tournament\templates\tournament\rules.html:110
+msgid ""
+"For a 2 : 2 result, predictions such as 2 : 1, 2 : 0, 1 : 2, and 0 : 2 "
+"qualify, provided nobody predicted the exact 2 : 2 score. A prediction such "
+"as 3 : 2 does not qualify because the predicted winner's goal count was "
+"incorrect."
+msgstr ""
+"За результату 2 : 2 ставки 2 : 1, 2 : 0, 1 : 2 та 0 : 2 кваліфікуються, "
+"якщо ніхто не передбачив точний рахунок 2 : 2. Ставка 3 : 2 не "
+"кваліфікується, оскільки кількість голів передбаченого переможця була "
+"вказана неправильно."
+
+#: .\tournament\templates\tournament\rules.html:111
+msgid ""
+"This rule applies only to matches whose betting deadline is on or after the "
+"configured activation time. Earlier matches continue to use the rules that "
+"applied when their betting closed."
+msgstr ""
+"Це правило застосовується лише до матчів, кінцевий термін приймання ставок "
+"на які настає у визначений момент активації або пізніше. До попередніх "
+"матчів і надалі застосовуються правила, що діяли на момент закриття ставок."
+
+#: .\tournament\templates\tournament\rules.html:116
 msgid "What do second-level winners receive?"
 msgstr "Що отримують переможці другого рівня?"
 
-#: .\tournament\templates\tournament\rules.html:116
+#: .\tournament\templates\tournament\rules.html:118
 #, python-format
 msgid ""
 "If there is at least one second-level winner, 50%% of the pot is shared "
@@ -1594,7 +1619,7 @@ msgstr ""
 "порівну між усіма переможцями другого рівня. Решта 50%% розподіляються "
 "порівну між усіма, хто зробив ставку на цей матч."
 
-#: .\tournament\templates\tournament\rules.html:117
+#: .\tournament\templates\tournament\rules.html:119
 msgid ""
 "Example: if 10 players placed bets, the pot is 1,000 points, and 2 players "
 "qualify as second-level winners, each second-level winner receives 300 "
@@ -1606,16 +1631,16 @@ msgstr ""
 "балів: 250 балів із призу другого рівня та 50 повернених балів. Кожному з "
 "інших учасників повертається по 50 балів."
 
-#: .\tournament\templates\tournament\rules.html:122
+#: .\tournament\templates\tournament\rules.html:124
 msgid "What if some second-level predictions are closer than others?"
 msgstr "Що робити, якщо деякі прогнози другого рівня ближчі, ніж інші?"
 
-#: .\tournament\templates\tournament\rules.html:124
+#: .\tournament\templates\tournament\rules.html:126
 msgid ""
 "It does not matter. All qualifying second-level winners are treated equally."
 msgstr "Це не має значення. Усі переможці другого рівня мають однакові права."
 
-#: .\tournament\templates\tournament\rules.html:125
+#: .\tournament\templates\tournament\rules.html:127
 msgid ""
 "Example: if the actual result is Team A 4 : 3 Team B, both Team A 4 : 0 Team "
 "B and Team A 4 : 2 Team B qualify and receive the same share of the second-"
@@ -1625,14 +1650,14 @@ msgstr ""
 "Team B і Team A 4 : 2 Team B кваліфікуються й отримують однакову частку "
 "призу другого рівня."
 
-#: .\tournament\templates\tournament\rules.html:130
+#: .\tournament\templates\tournament\rules.html:132
 msgid ""
 "What happens if nobody qualifies as an exact winner or a second-level winner?"
 msgstr ""
 "Що станеться, якщо ніхто не стане точним переможцем або переможцем другого "
 "рівня?"
 
-#: .\tournament\templates\tournament\rules.html:132
+#: .\tournament\templates\tournament\rules.html:134
 msgid ""
 "The match is considered a draw for betting purposes. All participants "
 "receive their original 100-point stake back. No winner is declared."
@@ -1640,11 +1665,11 @@ msgstr ""
 "Для цілей ставок матч вважається нічиєю. Усі учасники отримують свою "
 "початкову ставку в 100 балів. Переможець не оголошується."
 
-#: .\tournament\templates\tournament\rules.html:137
+#: .\tournament\templates\tournament\rules.html:139
 msgid "Do I need to settle bets in cash after every match?"
 msgstr "Чи потрібно розраховувати ставки готівкою після кожного матчу?"
 
-#: .\tournament\templates\tournament\rules.html:139
+#: .\tournament\templates\tournament\rules.html:141
 msgid ""
 "No. The app keeps track of each player's points automatically throughout the "
 "tournament. There is no need to exchange money after every match or maintain "
@@ -1654,7 +1679,7 @@ msgstr ""
 "турніру. Немає необхідності обмінювати гроші після кожного матчу або вести "
 "окремий облік."
 
-#: .\tournament\templates\tournament\rules.html:140
+#: .\tournament\templates\tournament\rules.html:142
 msgid ""
 "At the end of the tournament, the final standings will show how many points "
 "each player has won or lost overall."
@@ -1662,7 +1687,7 @@ msgstr ""
 "Наприкінці турніру підсумкова турнірна таблиця покаже, скільки очок виграв "
 "або програв кожен гравець."
 
-#: .\tournament\templates\tournament\rules.html:141
+#: .\tournament\templates\tournament\rules.html:143
 msgid ""
 "The idea is to make following the World Cup more fun, not to create "
 "paperwork or turn every match into a financial transaction. Many groups may "
@@ -1678,7 +1703,7 @@ msgstr ""
 "вирішуючи, хто купує пиво на вечірці після фіналу, хто платить за піцу чи "
 "будь-яку іншу домовленість, про яку домовиться група."
 
-#: .\tournament\templates\tournament\rules.html:142
+#: .\tournament\templates\tournament\rules.html:144
 msgid ""
 "In short: enjoy the football, make your predictions, and let the app keep "
 "score."
@@ -1686,11 +1711,11 @@ msgstr ""
 "Коротше кажучи: насолоджуйтесь футболом, робіть прогнози та дозвольте "
 "програмі вести рахунок."
 
-#: .\tournament\templates\tournament\rules.html:147
+#: .\tournament\templates\tournament\rules.html:149
 msgid "Can the betting rules be changed after betting has closed?"
 msgstr "Чи можна змінити правила ставок після закриття ставок?"
 
-#: .\tournament\templates\tournament\rules.html:149
+#: .\tournament\templates\tournament\rules.html:151
 msgid ""
 "No. Once betting closes for a match, all submitted predictions and the "
 "applicable rules for that match are final."
@@ -1698,15 +1723,15 @@ msgstr ""
 "Ні. Після завершення ставок на матч усі надіслані прогнози та відповідні "
 "правила для цього матчу є остаточними."
 
-#: .\tournament\templates\tournament\rules.html:154
+#: .\tournament\templates\tournament\rules.html:156
 msgid "Final note"
 msgstr "Заключна нота"
 
-#: .\tournament\templates\tournament\rules.html:156
+#: .\tournament\templates\tournament\rules.html:158
 msgid "This game is intended solely for private use among friends."
 msgstr "Ця гра призначена виключно для приватного використання серед друзів."
 
-#: .\tournament\templates\tournament\rules.html:157
+#: .\tournament\templates\tournament\rules.html:159
 msgid ""
 "Participants are expected to play fairly, respect fellow users, and honor "
 "any commitments they voluntarily make. The purpose of the game is to make "
@@ -1779,6 +1804,14 @@ msgstr "Вашу ставку оновлено."
 #: .\tournament\views.py:339
 msgid "Your bet has been placed."
 msgstr "Ваша ставка зроблена."
+
+#~ msgid "They correctly predicted the winning team; and"
+#~ msgstr "Вони правильно передбачили команду-переможця; і"
+
+#~ msgid ""
+#~ "They correctly predicted the number of goals scored by the winning team."
+#~ msgstr ""
+#~ "Вони правильно передбачили кількість голів, забитих командою-переможцем."
 
 #~ msgid "Bids"
 #~ msgstr "Ставки"

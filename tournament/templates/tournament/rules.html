@@ -103,10 +103,12 @@
         <p>{% translate "If nobody predicts the exact score, a second-level prize may be awarded." %}</p>
         <p>{% translate "A player qualifies as a second-level winner if:" %}</p>
         <ol>
-          <li>{% translate "They correctly predicted the winning team; and" %}</li>
-          <li>{% translate "They correctly predicted the number of goals scored by the winning team." %}</li>
+          <li>{% translate "They predicted one team to win and correctly predicted that team's number of goals; and" %}</li>
+          <li>{% translate "That team did not lose the match: it either won or drew." %}</li>
         </ol>
         <p>{% translate "Example: if the actual result is Team A 4 : 3 Team B, predictions such as Team A 4 : 0 Team B, Team A 4 : 1 Team B, and Team A 4 : 2 Team B qualify." %}</p>
+        <p>{% translate "For a 2 : 2 result, predictions such as 2 : 1, 2 : 0, 1 : 2, and 0 : 2 qualify, provided nobody predicted the exact 2 : 2 score. A prediction such as 3 : 2 does not qualify because the predicted winner's goal count was incorrect." %}</p>
+        <p>{% translate "This rule applies only to matches whose betting deadline is on or after the configured activation time. Earlier matches continue to use the rules that applied when their betting closed." %}</p>
       </div>
     </details>
 

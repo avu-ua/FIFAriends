@@ -648,13 +648,36 @@ def _allocate_integer_points(total, bets):
     }
 
 
-def _is_second_prize(prediction, home_score, away_score):
+def _is_second_prize_v1(prediction, home_score, away_score):
     predicted_home, predicted_away = prediction
     if home_score > away_score:
         return predicted_home > predicted_away and predicted_home == home_score
     if away_score > home_score:
         return predicted_away > predicted_home and predicted_away == away_score
     return False
+
+
+def _is_second_prize_v2(prediction, home_score, away_score):
+    predicted_home, predicted_away = prediction
+    if predicted_home > predicted_away:
+        return predicted_home == home_score and home_score >= away_score
+    if predicted_away > predicted_home:
+        return predicted_away == away_score and away_score >= home_score
+    return False
+
+
+def _second_prize_rule_v2_applies(match):
+    configured_cutoff = settings.SECOND_PRIZE_RULE_V2_CUTOFF.strip()
+    if not configured_cutoff:
+        return False
+    cutoff = parse_datetime(configured_cutoff)
+    if cutoff is None:
+        raise ValueError(
+            "SECOND_PRIZE_RULE_V2_CUTOFF must be a valid ISO 8601 datetime."
+        )
+    if timezone.is_naive(cutoff):
+        cutoff = timezone.make_aware(cutoff, datetime_timezone.utc)
+    return betting_deadline(match) >= cutoff
 
 
 def calculate_settlements(payload, bets):
@@ -709,10 +732,19 @@ def calculate_settlements(payload, bets):
                     by_bet_id[bet_id]["win_points"] = points
                     by_bet_id[bet_id]["is_winner"] = True
             else:
+                second_prize_rule = (
+                    _is_second_prize_v2
+                    if _second_prize_rule_v2_applies(match)
+                    else _is_second_prize_v1
+                )
                 second_winners = [
                     bet
                     for bet in match_bets
-                    if _is_second_prize(bet.prediction, home_score, away_score)
+                    if second_prize_rule(
+                        bet.prediction,
+                        home_score,
+                        away_score,
+                    )
                 ]
                 if second_winners:
                     second_pool = pot // 2
