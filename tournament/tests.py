@@ -783,6 +783,120 @@ class TournamentTests(TestCase):
         )
         self.assertEqual(sum(item["balance"] for item in participants), 0)
 
+    @override_settings(SECOND_PRIZE_RULE_V2_CUTOFF="2026-06-11T17:00:00Z")
+    def test_new_second_prize_rule_qualifies_non_losing_team_on_draw(self):
+        users = [self.user]
+        for index in range(2, 8):
+            users.append(
+                User.objects.create_user(
+                    f"draw{index}@example.com",
+                    f"Draw {index}",
+                    None,
+                    is_active=True,
+                )
+            )
+        predictions = [(2, 1), (1, 2), (2, 0), (0, 2), (3, 2), (1, 1), (0, 0)]
+        created = self.betting_now()
+        for index, (user, prediction) in enumerate(zip(users, predictions)):
+            self.create_bet(
+                user,
+                9001,
+                prediction,
+                created + timedelta(seconds=index),
+            )
+
+        participants = calculate_settlements(
+            self.settlement_payload(home_score=2, away_score=2),
+            Bet.objects.select_related("user").all(),
+        )[0]["participants"]
+
+        self.assertEqual(
+            [item["is_second_prize_winner"] for item in participants],
+            [True, True, True, True, False, False, False],
+        )
+        self.assertEqual(sum(item["balance"] for item in participants), 0)
+
+    @override_settings(SECOND_PRIZE_RULE_V2_CUTOFF="2026-06-11T18:00:00Z")
+    def test_old_second_prize_rule_remains_for_deadlines_before_cutoff(self):
+        friend = User.objects.create_user(
+            "old-draw@example.com",
+            "Old Draw",
+            None,
+            is_active=True,
+        )
+        created = self.betting_now()
+        self.create_bet(self.user, 9001, (2, 1), created)
+        self.create_bet(friend, 9001, (1, 2), created + timedelta(seconds=1))
+
+        participants = calculate_settlements(
+            self.settlement_payload(home_score=2, away_score=2),
+            Bet.objects.select_related("user").all(),
+        )[0]["participants"]
+
+        self.assertFalse(any(item["is_second_prize_winner"] for item in participants))
+        self.assertEqual([item["returned_points"] for item in participants], [100, 100])
+
+    @override_settings(SECOND_PRIZE_RULE_V2_CUTOFF="2026-06-11T17:00:00Z")
+    def test_exact_draw_prediction_keeps_priority_over_second_prize(self):
+        exact = User.objects.create_user(
+            "exact-draw@example.com",
+            "Exact Draw",
+            None,
+            is_active=True,
+        )
+        created = self.betting_now()
+        self.create_bet(self.user, 9001, (2, 1), created)
+        self.create_bet(exact, 9001, (2, 2), created + timedelta(seconds=1))
+
+        participants = calculate_settlements(
+            self.settlement_payload(home_score=2, away_score=2),
+            Bet.objects.select_related("user").all(),
+        )[0]["participants"]
+
+        self.assertFalse(participants[0]["is_second_prize_winner"])
+        self.assertTrue(participants[1]["is_winner"])
+        self.assertEqual([item["balance"] for item in participants], [-100, 100])
+
+    @override_settings(SECOND_PRIZE_RULE_V2_CUTOFF="2026-06-11T17:00:00Z")
+    def test_zero_zero_has_no_non_exact_second_prize_winner(self):
+        friend = User.objects.create_user(
+            "nil-draw@example.com",
+            "Nil Draw",
+            None,
+            is_active=True,
+        )
+        created = self.betting_now()
+        self.create_bet(self.user, 9001, (1, 0), created)
+        self.create_bet(friend, 9001, (0, 1), created + timedelta(seconds=1))
+
+        participants = calculate_settlements(
+            self.settlement_payload(home_score=0, away_score=0),
+            Bet.objects.select_related("user").all(),
+        )[0]["participants"]
+
+        self.assertFalse(any(item["is_second_prize_winner"] for item in participants))
+        self.assertEqual([item["returned_points"] for item in participants], [100, 100])
+
+    @override_settings(SECOND_PRIZE_RULE_V2_CUTOFF="2026-06-11T17:00:00Z")
+    def test_new_second_prize_rule_is_unchanged_for_decisive_result(self):
+        friend = User.objects.create_user(
+            "decisive@example.com",
+            "Decisive",
+            None,
+            is_active=True,
+        )
+        created = self.betting_now()
+        self.create_bet(self.user, 9001, (2, 0), created)
+        self.create_bet(friend, 9001, (1, 2), created + timedelta(seconds=1))
+
+        participants = calculate_settlements(
+            self.settlement_payload(home_score=2, away_score=1),
+            Bet.objects.select_related("user").all(),
+        )[0]["participants"]
+
+        self.assertTrue(participants[0]["is_second_prize_winner"])
+        self.assertFalse(participants[1]["is_second_prize_winner"])
+
     def test_shootout_goals_are_added_to_settlement_score(self):
         friend = User.objects.create_user(
             "shootout@example.com",
