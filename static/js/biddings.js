@@ -44,6 +44,7 @@
     const error = form.querySelector("[data-bet-error]");
     const locked = form.dataset.locked === "true";
     const hasBet = form.dataset.hasBet === "true";
+    const isKnockout = form.dataset.knockout === "true";
     const deadline = new Date(form.dataset.deadline);
 
     const updateState = () => {
@@ -56,11 +57,13 @@
       const homeValid = validScore(home.value);
       const awayValid = validScore(away.value);
       const complete = homeValid && awayValid;
+      const knockoutDraw =
+        isKnockout && complete && home.value === away.value;
       const changed =
         home.value !== home.dataset.original ||
         away.value !== away.dataset.original;
 
-      confirmButton.disabled = !complete || !changed;
+      confirmButton.disabled = !complete || !changed || knockoutDraw;
       cancelButton.disabled = !hasBet;
 
       const hasInvalidValue =
@@ -68,7 +71,9 @@
         (away.value !== "" && !awayValid);
       error.textContent = hasInvalidValue
         ? translations.invalidScore
-        : "";
+        : knockoutDraw
+          ? translations.knockoutDraw
+          : "";
     };
 
     const resetForm = () => {
