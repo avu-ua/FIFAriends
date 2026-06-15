@@ -1282,6 +1282,75 @@ class TournamentTests(TestCase):
 
     @patch("tournament.views.get_snapshot")
     @patch("tournament.views.timezone.now")
+    def test_knockout_draw_prediction_is_disabled_and_rejected(
+        self,
+        now_mock,
+        get_snapshot,
+    ):
+        now = self.betting_now()
+        now_mock.return_value = now
+        payload = self.betting_payload(now, [timedelta(hours=2)])
+        payload["matches"][0]["stage"] = "LAST_32"
+        get_snapshot.return_value = SimpleNamespace(
+            payload=payload,
+            fetched_at=now,
+            last_error="",
+        )
+        match_id = payload["matches"][0]["id"]
+
+        response = self.client.get(reverse("tournament:open-biddings"))
+        self.assertContains(response, 'data-knockout="true"')
+        self.assertContains(response, "A knockout match prediction cannot be a draw.")
+
+        response = self.client.post(
+            reverse("tournament:open-biddings"),
+            {
+                "match_id": match_id,
+                "action": "confirm",
+                "home_score": "2",
+                "away_score": "2",
+            },
+            follow=True,
+        )
+
+        self.assertFalse(Bet.objects.exists())
+        self.assertContains(response, "A knockout match prediction cannot be a draw.")
+
+    @patch("tournament.views.get_snapshot")
+    @patch("tournament.views.timezone.now")
+    def test_group_stage_draw_prediction_remains_allowed(
+        self,
+        now_mock,
+        get_snapshot,
+    ):
+        now = self.betting_now()
+        now_mock.return_value = now
+        payload = self.betting_payload(now, [timedelta(hours=2)])
+        get_snapshot.return_value = SimpleNamespace(
+            payload=payload,
+            fetched_at=now,
+            last_error="",
+        )
+        match_id = payload["matches"][0]["id"]
+
+        response = self.client.get(reverse("tournament:open-biddings"))
+        self.assertContains(response, 'data-knockout="false"')
+
+        self.client.post(
+            reverse("tournament:open-biddings"),
+            {
+                "match_id": match_id,
+                "action": "confirm",
+                "home_score": "2",
+                "away_score": "2",
+            },
+        )
+
+        bet = Bet.objects.get(user=self.user, match_id=match_id)
+        self.assertEqual(bet.prediction, (2, 2))
+
+    @patch("tournament.views.get_snapshot")
+    @patch("tournament.views.timezone.now")
     def test_deadline_is_enforced_on_create_and_cancel(
         self,
         now_mock,

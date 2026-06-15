@@ -35,6 +35,7 @@ KNOCKOUT_STAGES = (
     ("THIRD_PLACE", gettext_lazy("Play-off for third place")),
     ("FINAL", gettext_lazy("Final")),
 )
+KNOCKOUT_STAGE_CODES = {stage for stage, _label in KNOCKOUT_STAGES}
 FINISHED_STATUSES = {"FINISHED", "AWARDED"}
 REFUNDED_STATUSES = {"CANCELLED"}
 ZURICH_TIMEZONE = ZoneInfo("Europe/Zurich")
@@ -550,6 +551,7 @@ def build_schedule(payload):
             {
                 "id": match.get("id") or f"{match.get('utcDate')}-{home['name']}",
                 "stage": _stage_label(match),
+                "is_knockout": match.get("stage") in KNOCKOUT_STAGE_CODES,
                 "kickoff": kickoff,
                 "host_country": host_country,
                 "venue": venue,

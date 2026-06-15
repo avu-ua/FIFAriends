@@ -1107,6 +1107,11 @@ msgstr "Оновити ставку"
 msgid "Place bet"
 msgstr "Зробіть ставку"
 
+#: .\tournament\templates\tournament\open_biddings.html
+#: .\tournament\views.py
+msgid "A knockout match prediction cannot be a draw."
+msgstr "Прогноз на матч плей-офф не може передбачати нічию."
+
 #: .\tournament\templates\tournament\open_biddings.html:150
 msgid "Cancel bet"
 msgstr "Скасувати ставку"
