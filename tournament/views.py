@@ -329,6 +329,13 @@ def open_biddings(request):
                 )
                 return redirect("tournament:open-biddings")
 
+            if match["is_knockout"] and home_score == away_score:
+                messages.error(
+                    request,
+                    _("A knockout match prediction cannot be a draw."),
+                )
+                return redirect("tournament:open-biddings")
+
             bet = existing or Bet(user=request.user, match_id=match["id"])
             bet.prediction = (int(home_score), int(away_score))
             bet.save()

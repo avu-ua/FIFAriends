@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-14 15:28+0200\n"
+"POT-Creation-Date: 2026-06-15 20:36+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FIFAriends\n"
 "Language-Team: uk\n"
@@ -1164,19 +1164,24 @@ msgid "Use whole numbers from 0 to 9 for both teams."
 msgstr "Використовуйте цілі числа від 0 до 9 для обох команд."
 
 #: .\tournament\templates\tournament\open_biddings.html:185
+#: .\tournament\views.py:335
+msgid "A knockout match prediction cannot be a draw."
+msgstr "Прогноз на матч плей-офф не може передбачати нічию."
+
+#: .\tournament\templates\tournament\open_biddings.html:186
 msgid ""
 "This action is no longer possible because the betting deadline has passed."
 msgstr "Ця дія більше неможлива, оскільки минув кінцевий термін для ставок."
 
-#: .\tournament\templates\tournament\open_biddings.html:186
+#: .\tournament\templates\tournament\open_biddings.html:187
 msgid "Are you sure you want to cancel this bet?"
 msgstr "Ви впевнені, що хочете скасувати цю ставку?"
 
-#: .\tournament\templates\tournament\open_biddings.html:187
+#: .\tournament\templates\tournament\open_biddings.html:188
 msgid "Are you sure you want to update this bet?"
 msgstr "Ви впевнені, що бажаєте оновити цю ставку?"
 
-#: .\tournament\templates\tournament\open_biddings.html:188
+#: .\tournament\templates\tournament\open_biddings.html:189
 msgid "Are you sure you want to place this bet?"
 msgstr "Ви впевнені, що хочете зробити цю ставку?"
 
@@ -1589,10 +1594,9 @@ msgid ""
 "as 3 : 2 does not qualify because the predicted winner's goal count was "
 "incorrect."
 msgstr ""
-"За результату 2 : 2 ставки 2 : 1, 2 : 0, 1 : 2 та 0 : 2 кваліфікуються, "
-"якщо ніхто не передбачив точний рахунок 2 : 2. Ставка 3 : 2 не "
-"кваліфікується, оскільки кількість голів передбаченого переможця була "
-"вказана неправильно."
+"За результату 2 : 2 ставки 2 : 1, 2 : 0, 1 : 2 та 0 : 2 кваліфікуються, якщо "
+"ніхто не передбачив точний рахунок 2 : 2. Ставка 3 : 2 не кваліфікується, "
+"оскільки кількість голів передбаченого переможця була вказана неправильно."
 
 #: .\tournament\templates\tournament\rules.html:111
 msgid ""
@@ -1797,11 +1801,11 @@ msgstr "Невідома дія ставок."
 msgid "Enter a complete score using whole numbers from 0 to 9."
 msgstr "Введіть повний бал, використовуючи цілі числа від 0 до 9."
 
-#: .\tournament\views.py:337
+#: .\tournament\views.py:344
 msgid "Your bet has been updated."
 msgstr "Вашу ставку оновлено."
 
-#: .\tournament\views.py:339
+#: .\tournament\views.py:346
 msgid "Your bet has been placed."
 msgstr "Ваша ставка зроблена."
 
