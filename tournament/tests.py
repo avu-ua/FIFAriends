@@ -654,6 +654,7 @@ class TournamentTests(TestCase):
         self,
         *,
         match_id=9001,
+        utc_date="2026-06-11T18:00:00Z",
         status="FINISHED",
         home_score=2,
         away_score=1,
@@ -679,7 +680,7 @@ class TournamentTests(TestCase):
             "matches": [
                 {
                     "id": match_id,
-                    "utcDate": "2026-06-11T18:00:00Z",
+                    "utcDate": utc_date,
                     "status": status,
                     "stage": "GROUP_STAGE",
                     "group": "GROUP_A",
@@ -896,6 +897,175 @@ class TournamentTests(TestCase):
 
         self.assertTrue(participants[0]["is_second_prize_winner"])
         self.assertFalse(participants[1]["is_second_prize_winner"])
+
+    @override_settings(SECOND_PRIZE_RULE_V3_CUTOFF="2026-06-16T11:00:00Z")
+    def test_v3_decisive_result_awards_fallback_when_no_better_winner_exists(self):
+        users = [self.user]
+        for index in range(2, 5):
+            users.append(
+                User.objects.create_user(
+                    f"v3-decisive{index}@example.com",
+                    f"V3 Decisive {index}",
+                    None,
+                    is_active=True,
+                )
+            )
+        created = self.betting_now()
+        predictions = [(1, 0), (3, 0), (0, 1), (1, 1)]
+        for index, (user, prediction) in enumerate(zip(users, predictions)):
+            self.create_bet(
+                user,
+                9001,
+                prediction,
+                created + timedelta(seconds=index),
+            )
+
+        participants = calculate_settlements(
+            self.settlement_payload(utc_date="2026-06-16T13:45:00Z"),
+            Bet.objects.select_related("user").all(),
+        )[0]["participants"]
+
+        self.assertEqual(
+            [item["is_second_prize_winner"] for item in participants],
+            [True, True, False, False],
+        )
+        self.assertEqual(
+            [item["second_prize_points"] for item in participants],
+            [100, 100, 0, 0],
+        )
+        self.assertEqual([item["returned_points"] for item in participants], [50] * 4)
+        self.assertEqual(
+            [item["balance"] for item in participants],
+            [50, 50, -50, -50],
+        )
+        self.assertEqual(sum(item["balance"] for item in participants), 0)
+
+    @override_settings(SECOND_PRIZE_RULE_V3_CUTOFF="2026-06-16T11:00:00Z")
+    def test_v3_decisive_result_second_level_has_priority_over_fallback(self):
+        friend = User.objects.create_user(
+            "v3-priority@example.com",
+            "V3 Priority",
+            None,
+            is_active=True,
+        )
+        created = self.betting_now()
+        self.create_bet(self.user, 9001, (2, 0), created)
+        self.create_bet(friend, 9001, (1, 0), created + timedelta(seconds=1))
+
+        participants = calculate_settlements(
+            self.settlement_payload(utc_date="2026-06-16T13:45:00Z"),
+            Bet.objects.select_related("user").all(),
+        )[0]["participants"]
+
+        self.assertTrue(participants[0]["is_second_prize_winner"])
+        self.assertFalse(participants[1]["is_second_prize_winner"])
+        self.assertEqual([item["second_prize_points"] for item in participants], [100, 0])
+        self.assertEqual([item["balance"] for item in participants], [50, -50])
+
+    @override_settings(SECOND_PRIZE_RULE_V3_CUTOFF="2026-06-16T11:00:00Z")
+    def test_v3_draw_result_awards_draw_predictions_before_fallback(self):
+        users = [self.user]
+        for index in range(2, 5):
+            users.append(
+                User.objects.create_user(
+                    f"v3-draw{index}@example.com",
+                    f"V3 Draw {index}",
+                    None,
+                    is_active=True,
+                )
+            )
+        created = self.betting_now()
+        predictions = [(1, 1), (0, 0), (2, 1), (1, 2)]
+        for index, (user, prediction) in enumerate(zip(users, predictions)):
+            self.create_bet(
+                user,
+                9001,
+                prediction,
+                created + timedelta(seconds=index),
+            )
+
+        participants = calculate_settlements(
+            self.settlement_payload(
+                utc_date="2026-06-16T13:45:00Z",
+                home_score=2,
+                away_score=2,
+            ),
+            Bet.objects.select_related("user").all(),
+        )[0]["participants"]
+
+        self.assertEqual(
+            [item["is_second_prize_winner"] for item in participants],
+            [True, True, False, False],
+        )
+        self.assertEqual(
+            [item["second_prize_points"] for item in participants],
+            [100, 100, 0, 0],
+        )
+        self.assertEqual([item["balance"] for item in participants], [50, 50, -50, -50])
+
+    @override_settings(SECOND_PRIZE_RULE_V3_CUTOFF="2026-06-16T11:00:00Z")
+    def test_v3_draw_result_awards_fallback_when_no_draw_prediction_exists(self):
+        users = [self.user]
+        for index in range(2, 5):
+            users.append(
+                User.objects.create_user(
+                    f"v3-draw-fallback{index}@example.com",
+                    f"V3 Draw Fallback {index}",
+                    None,
+                    is_active=True,
+                )
+            )
+        created = self.betting_now()
+        predictions = [(2, 1), (1, 2), (3, 2), (2, 3)]
+        for index, (user, prediction) in enumerate(zip(users, predictions)):
+            self.create_bet(
+                user,
+                9001,
+                prediction,
+                created + timedelta(seconds=index),
+            )
+
+        participants = calculate_settlements(
+            self.settlement_payload(
+                utc_date="2026-06-16T13:45:00Z",
+                home_score=2,
+                away_score=2,
+            ),
+            Bet.objects.select_related("user").all(),
+        )[0]["participants"]
+
+        self.assertEqual(
+            [item["is_second_prize_winner"] for item in participants],
+            [True, True, False, False],
+        )
+        self.assertEqual(
+            [item["second_prize_points"] for item in participants],
+            [100, 100, 0, 0],
+        )
+        self.assertEqual([item["balance"] for item in participants], [50, 50, -50, -50])
+
+    @override_settings(
+        SECOND_PRIZE_RULE_V2_CUTOFF="2026-06-11T17:00:00Z",
+        SECOND_PRIZE_RULE_V3_CUTOFF="2026-06-16T11:00:00Z",
+    )
+    def test_v3_rule_does_not_apply_before_its_cutoff(self):
+        friend = User.objects.create_user(
+            "v3-cutoff@example.com",
+            "V3 Cutoff",
+            None,
+            is_active=True,
+        )
+        created = self.betting_now()
+        self.create_bet(self.user, 9001, (1, 1), created)
+        self.create_bet(friend, 9001, (0, 0), created + timedelta(seconds=1))
+
+        participants = calculate_settlements(
+            self.settlement_payload(home_score=2, away_score=2),
+            Bet.objects.select_related("user").all(),
+        )[0]["participants"]
+
+        self.assertFalse(any(item["is_second_prize_winner"] for item in participants))
+        self.assertEqual([item["returned_points"] for item in participants], [100, 100])
 
     def test_shootout_goals_are_added_to_settlement_score(self):
         friend = User.objects.create_user(

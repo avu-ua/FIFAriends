@@ -668,18 +668,46 @@ def _is_second_prize_v2(prediction, home_score, away_score):
     return False
 
 
-def _second_prize_rule_v2_applies(match):
-    configured_cutoff = settings.SECOND_PRIZE_RULE_V2_CUTOFF.strip()
+def _is_second_prize_v3(prediction, home_score, away_score):
+    predicted_home, predicted_away = prediction
+    if home_score > away_score:
+        return predicted_home > predicted_away and predicted_home == home_score
+    if away_score > home_score:
+        return predicted_away > predicted_home and predicted_away == away_score
+    return predicted_home == predicted_away
+
+
+def _is_fallback_prize_v3(prediction, home_score, away_score):
+    predicted_home, predicted_away = prediction
+    if home_score > away_score:
+        return predicted_home > predicted_away
+    if away_score > home_score:
+        return predicted_away > predicted_home
+    if predicted_home > predicted_away:
+        return predicted_home == home_score
+    if predicted_away > predicted_home:
+        return predicted_away == away_score
+    return False
+
+
+def _rule_cutoff_applies(match, setting_name):
+    configured_cutoff = getattr(settings, setting_name).strip()
     if not configured_cutoff:
         return False
     cutoff = parse_datetime(configured_cutoff)
     if cutoff is None:
-        raise ValueError(
-            "SECOND_PRIZE_RULE_V2_CUTOFF must be a valid ISO 8601 datetime."
-        )
+        raise ValueError(f"{setting_name} must be a valid ISO 8601 datetime.")
     if timezone.is_naive(cutoff):
         cutoff = timezone.make_aware(cutoff, datetime_timezone.utc)
     return betting_deadline(match) >= cutoff
+
+
+def _second_prize_rule_v2_applies(match):
+    return _rule_cutoff_applies(match, "SECOND_PRIZE_RULE_V2_CUTOFF")
+
+
+def _second_prize_rule_v3_applies(match):
+    return _rule_cutoff_applies(match, "SECOND_PRIZE_RULE_V3_CUTOFF")
 
 
 def calculate_settlements(payload, bets):
@@ -734,11 +762,14 @@ def calculate_settlements(payload, bets):
                     by_bet_id[bet_id]["win_points"] = points
                     by_bet_id[bet_id]["is_winner"] = True
             else:
-                second_prize_rule = (
-                    _is_second_prize_v2
-                    if _second_prize_rule_v2_applies(match)
-                    else _is_second_prize_v1
-                )
+                fallback_prize_rule = None
+                if _second_prize_rule_v3_applies(match):
+                    second_prize_rule = _is_second_prize_v3
+                    fallback_prize_rule = _is_fallback_prize_v3
+                elif _second_prize_rule_v2_applies(match):
+                    second_prize_rule = _is_second_prize_v2
+                else:
+                    second_prize_rule = _is_second_prize_v1
                 second_winners = [
                     bet
                     for bet in match_bets
@@ -761,6 +792,33 @@ def calculate_settlements(payload, bets):
                         by_bet_id[bet_id]["is_second_prize_winner"] = True
                     for bet_id, points in returned.items():
                         by_bet_id[bet_id]["returned_points"] = points
+                elif fallback_prize_rule:
+                    fallback_winners = [
+                        bet
+                        for bet in match_bets
+                        if fallback_prize_rule(
+                            bet.prediction,
+                            home_score,
+                            away_score,
+                        )
+                    ]
+                    if fallback_winners:
+                        fallback_pool = pot // 2
+                        returned_pool = pot - fallback_pool
+                        fallback_prizes = _allocate_integer_points(
+                            fallback_pool,
+                            fallback_winners,
+                        )
+                        returned = _allocate_integer_points(returned_pool, match_bets)
+                        for bet_id, points in fallback_prizes.items():
+                            by_bet_id[bet_id]["second_prize_points"] = points
+                            by_bet_id[bet_id]["is_second_prize_winner"] = True
+                        for bet_id, points in returned.items():
+                            by_bet_id[bet_id]["returned_points"] = points
+                    else:
+                        returned = _allocate_integer_points(pot, match_bets)
+                        for bet_id, points in returned.items():
+                            by_bet_id[bet_id]["returned_points"] = points
                 else:
                     returned = _allocate_integer_points(pot, match_bets)
                     for bet_id, points in returned.items():
