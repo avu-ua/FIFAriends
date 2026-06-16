@@ -100,38 +100,41 @@
     <details class="rules-item" data-rule-id="second-level">
       <summary><span>{% translate "What happens if nobody predicts the exact score?" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
       <div class="rules-answer">
-        <p>{% translate "If nobody predicts the exact score, a second-level prize may be awarded." %}</p>
-        <p>{% translate "A player qualifies as a second-level winner if:" %}</p>
+        <p>{% translate "The rule below applies from 13:00 Zurich time on 16 June 2026. Earlier matches continue to use the rules that applied when their betting closed." %}</p>
+        <p>{% translate "If the match has a winner and nobody predicts the exact score, the following rules apply in order:" %}</p>
         <ol>
-          <li>{% translate "They predicted one team to win and correctly predicted that team's number of goals; and" %}</li>
-          <li>{% translate "That team did not lose the match: it either won or drew." %}</li>
+          <li>{% translate "50% of the pot is shared by the player or players who predicted the winner and correctly predicted the winner's number of goals." %}</li>
+          <li>{% translate "If nobody qualifies under the previous item, 50% of the pot is shared by the player or players who simply predicted the winner." %}</li>
         </ol>
-        <p>{% translate "Example: if the actual result is Team A 4 : 3 Team B, predictions such as Team A 4 : 0 Team B, Team A 4 : 1 Team B, and Team A 4 : 2 Team B qualify." %}</p>
-        <p>{% translate "For a 2 : 2 result, predictions such as 2 : 1, 2 : 0, 1 : 2, and 0 : 2 qualify, provided nobody predicted the exact 2 : 2 score. A prediction such as 3 : 2 does not qualify because the predicted winner's goal count was incorrect." %}</p>
-        <p>{% translate "This rule applies only to matches whose betting deadline is on or after the configured activation time. Earlier matches continue to use the rules that applied when their betting closed." %}</p>
+        <p>{% translate "If the match is a draw and nobody predicts the exact score, the following rules apply in order:" %}</p>
+        <ol>
+          <li>{% translate "50% of the pot is shared by the player or players who predicted a draw, regardless of the predicted score." %}</li>
+          <li>{% translate "If nobody qualifies under the previous item, 50% of the pot is shared by the player or players who predicted a team to win and correctly predicted that team's number of goals." %}</li>
+        </ol>
+        <p>{% translate "Example: if the actual result is 2 : 2 and nobody predicted 2 : 2, predictions such as 1 : 1 or 0 : 0 qualify first because they predicted a draw. If there are no draw predictions, predictions such as 2 : 1, 2 : 0, 1 : 2, and 0 : 2 qualify. A prediction such as 3 : 2 does not qualify because the predicted winner's goal count was incorrect." %}</p>
       </div>
     </details>
 
     <details class="rules-item" data-rule-id="second-level-prize">
-      <summary><span>{% translate "What do second-level winners receive?" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+      <summary><span>{% translate "What do non-exact winners receive?" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
       <div class="rules-answer">
-        <p>{% translate "If there is at least one second-level winner, 50% of the pot is shared equally among all second-level winners. The remaining 50% is shared equally among everyone who placed a bet on that match." %}</p>
-        <p>{% translate "Example: if 10 players placed bets, the pot is 1,000 points, and 2 players qualify as second-level winners, each second-level winner receives 300 points in total: 250 points from the second-level prize plus 50 points from the participant share. Every other participant receives 50 points." %}</p>
+        <p>{% translate "If there is at least one qualifying non-exact winner, 50% of the pot is shared equally among those qualifying winners. The remaining 50% is shared equally among everyone who placed a bet on that match." %}</p>
+        <p>{% translate "Example: if 10 players placed bets, the pot is 1,000 points, and 2 players qualify as non-exact winners, each qualifying winner receives 300 points in total: 250 points from the non-exact prize plus 50 points from the participant share. Every other participant receives 50 points." %}</p>
       </div>
     </details>
 
     <details class="rules-item" data-rule-id="closer-second-level">
-      <summary><span>{% translate "What if some second-level predictions are closer than others?" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+      <summary><span>{% translate "What if some non-exact predictions are closer than others?" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
       <div class="rules-answer">
-        <p>{% translate "It does not matter. All qualifying second-level winners are treated equally." %}</p>
-        <p>{% translate "Example: if the actual result is Team A 4 : 3 Team B, both Team A 4 : 0 Team B and Team A 4 : 2 Team B qualify and receive the same share of the second-level prize." %}</p>
+        <p>{% translate "It does not matter. All qualifying winners within the applicable tier are treated equally." %}</p>
+        <p>{% translate "Example: if the actual result is Team A 4 : 3 Team B and nobody predicted the exact score, both Team A 4 : 0 Team B and Team A 4 : 2 Team B qualify in the same tier and receive the same share of the non-exact prize." %}</p>
       </div>
     </details>
 
     <details class="rules-item" data-rule-id="no-winner">
-      <summary><span>{% translate "What happens if nobody qualifies as an exact winner or a second-level winner?" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
+      <summary><span>{% translate "What happens if nobody qualifies for any prize?" %}</span><span class="stage-chevron" aria-hidden="true"></span></summary>
       <div class="rules-answer">
-        <p>{% translate "The match is considered a draw for betting purposes. All participants receive their original 100-point stake back. No winner is declared." %}</p>
+        <p>{% translate "All participants receive their original 100-point stake back. No winner is declared." %}</p>
       </div>
     </details>
 
