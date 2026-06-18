@@ -135,4 +135,111 @@
     pendingForm = undefined;
     pendingAction = undefined;
   });
+
+  const historyDialog = document.querySelector("[data-team-history-dialog]");
+  const historyDataElement = document.getElementById("team-history-data");
+  const historyTitle = historyDialog?.querySelector("[data-team-history-title]");
+  const historyList = historyDialog?.querySelector("[data-team-history-list]");
+  const historyEmpty = historyDialog?.querySelector("[data-team-history-empty]");
+  let teamHistories = {};
+
+  if (historyDataElement) {
+    try {
+      teamHistories = JSON.parse(historyDataElement.textContent);
+    } catch {
+      teamHistories = {};
+    }
+  }
+
+  const createHistoryFlag = (team) => {
+    const holder = document.createElement("span");
+    holder.className = "team-history-flag";
+    if (team.crest) {
+      const image = document.createElement("img");
+      image.src = team.crest;
+      image.alt = "";
+      image.loading = "lazy";
+      image.referrerPolicy = "no-referrer";
+      holder.append(image);
+    } else {
+      holder.classList.add("team-history-flag-placeholder");
+      holder.textContent = team.tla || "TBD";
+    }
+    return holder;
+  };
+
+  const createHistoryText = (className, value) => {
+    const element = document.createElement("span");
+    element.className = className;
+    element.textContent = value;
+    return element;
+  };
+
+  const openTeamHistory = (trigger) => {
+    if (!historyDialog || !historyTitle || !historyList || !historyEmpty) {
+      return;
+    }
+
+    const history = teamHistories[trigger.dataset.teamHistory] || {
+      name: trigger.textContent.trim(),
+      matches: [],
+    };
+    const card = trigger.closest(".bet-card");
+    if (card) {
+      const bounds = card.getBoundingClientRect();
+      historyDialog.style.setProperty(
+        "--team-history-dialog-width",
+        `${bounds.width * 0.95}px`
+      );
+      historyDialog.style.setProperty(
+        "--team-history-dialog-height",
+        `${bounds.height * 0.95}px`
+      );
+    }
+
+    historyTitle.textContent = history.name;
+    historyList.replaceChildren();
+    history.matches.forEach((match) => {
+      const row = document.createElement("div");
+      row.className = "team-history-row";
+      row.append(
+        createHistoryFlag(match.team),
+        createHistoryText("team-history-code", match.team.tla || "TBD"),
+        createHistoryText("team-history-score", match.team.score),
+        createHistoryText("team-history-separator", ":"),
+        createHistoryText("team-history-score", match.rival.score),
+        createHistoryText("team-history-code", match.rival.tla || "TBD"),
+        createHistoryFlag(match.rival)
+      );
+      historyList.append(row);
+    });
+
+    const hasMatches = history.matches.length > 0;
+    historyList.hidden = !hasMatches;
+    historyEmpty.hidden = hasMatches;
+    historyEmpty.textContent = historyDialog.dataset.emptyMessage;
+
+    if (typeof historyDialog.showModal === "function") {
+      historyDialog.showModal();
+    }
+  };
+
+  document.querySelectorAll("[data-team-history]").forEach((trigger) => {
+    trigger.addEventListener("click", () => openTeamHistory(trigger));
+    trigger.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openTeamHistory(trigger);
+      }
+    });
+  });
+
+  historyDialog
+    ?.querySelector("[data-team-history-close]")
+    ?.addEventListener("click", () => historyDialog.close());
+  historyDialog?.addEventListener("click", (event) => {
+    if (event.target === historyDialog) {
+      historyDialog.close();
+    }
+  });
 })();

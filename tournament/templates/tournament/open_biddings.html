@@ -34,7 +34,13 @@
           <header class="bet-card-header">
             <span class="bet-stage">{{ match.stage }}</span>
             <div class="bet-matchup">
-              <span class="bet-team">
+              <span
+                class="bet-team"
+                role="button"
+                tabindex="0"
+                data-team-history="{{ match.home_history_key }}"
+                aria-label="{% blocktranslate with team=match.home.name %}Show previous matches for {{ team }}{% endblocktranslate %}"
+              >
                 <span class="bet-header-flag">
                   {% if match.home.crest %}
                     <img src="{{ match.home.crest }}" alt="" loading="lazy" referrerpolicy="no-referrer">
@@ -45,7 +51,14 @@
                 <strong>{{ match.home.name }}</strong>
               </span>
               <span class="bet-versus">v</span>
-              <span class="bet-team bet-team-away">
+              <span
+                class="bet-team bet-team-away"
+                role="button"
+                tabindex="0"
+                data-team-history="{{ match.away_history_key }}"
+                aria-label="{% blocktranslate with team=match.away.name %}Show previous matches for {{ team }}{% endblocktranslate %}"
+              >
+                <strong>{{ match.away.name }}</strong>
                 <span class="bet-header-flag">
                   {% if match.away.crest %}
                     <img src="{{ match.away.crest }}" alt="" loading="lazy" referrerpolicy="no-referrer">
@@ -53,8 +66,12 @@
                     <span class="flag-placeholder" aria-hidden="true">{{ match.away.tla|default:"–" }}</span>
                   {% endif %}
                 </span>
-                <strong>{{ match.away.name }}</strong>
               </span>
+            </div>
+            <div class="bet-team-ranks" aria-label="{% translate 'FIFA world rankings for the finalists' %}">
+              <span class="bet-team-rank bet-team-rank-home">{% if match.home_world_rank %}{{ match.home_world_rank }}{% endif %}</span>
+              <span aria-hidden="true"></span>
+              <span class="bet-team-rank bet-team-rank-away">{% if match.away_world_rank %}{{ match.away_world_rank }}{% endif %}</span>
             </div>
             <p class="bet-participation">
               {% if match.has_bet %}
@@ -177,6 +194,26 @@
       <button class="btn btn-primary" value="confirm">{% translate "Yes, proceed" %}</button>
     </div>
   </form>
+</dialog>
+{{ team_histories|json_script:"team-history-data" }}
+<dialog
+  class="team-history-dialog"
+  data-team-history-dialog
+  data-empty-message="{% translate 'No completed matches yet.' %}"
+>
+  <section class="team-history-dialog-card">
+    <button
+      type="button"
+      class="team-history-dialog-close"
+      data-team-history-close
+      aria-label="{% translate 'Close' %}"
+    >&times;</button>
+    <header class="team-history-dialog-title">
+      <h2 data-team-history-title></h2>
+    </header>
+    <div class="team-history-list" data-team-history-list></div>
+    <p class="team-history-empty" data-team-history-empty hidden></p>
+  </section>
 </dialog>
 <div
   hidden

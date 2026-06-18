@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-16 11:00+0200\n"
+"POT-Creation-Date: 2026-06-19 00:59+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FIFAriends\n"
 "Language-Team: uk\n"
@@ -855,7 +855,7 @@ msgstr[3] "Ви ще не зробили ставки на наступні ма
 
 #: .\tournament\templates\tournament\email\bet_reminder.html:10
 #: .\tournament\templates\tournament\email\bet_reminder.txt:6
-#: .\tournament\templates\tournament\open_biddings.html:85
+#: .\tournament\templates\tournament\open_biddings.html:97
 #: .\tournament\templates\tournament\pending_bids.html:25
 #: .\tournament\templates\tournament\schedules.html:27
 #: .\tournament\templates\tournament\schedules.html:78
@@ -866,13 +866,13 @@ msgstr "Початок"
 #: .\tournament\templates\tournament\email\bet_reminder.html:11
 #: .\tournament\templates\tournament\email\bet_reminder.txt:6
 #: .\tournament\templates\tournament\email\bet_reminder.txt:7
-#: .\tournament\templates\tournament\open_biddings.html:163
+#: .\tournament\templates\tournament\open_biddings.html:175
 msgid "at"
 msgstr "в"
 
 #: .\tournament\templates\tournament\email\bet_reminder.html:11
 #: .\tournament\templates\tournament\email\bet_reminder.txt:7
-#: .\tournament\templates\tournament\open_biddings.html:89
+#: .\tournament\templates\tournament\open_biddings.html:101
 msgid "Betting closes"
 msgstr "Ставки закрито"
 
@@ -1056,15 +1056,21 @@ msgstr "Ви зробили ставку"
 msgid "You did not place bets yet"
 msgstr "Ви ще не зробили ставку"
 
-#: .\tournament\templates\tournament\open_biddings.html:62
+#: .\tournament\templates\tournament\open_biddings.html:42
+#: .\tournament\templates\tournament\open_biddings.html:59
+#, python-format
+msgid "Show previous matches for %(team)s"
+msgstr "Показати попередні матчі команди %(team)s"
+
+#: .\tournament\templates\tournament\open_biddings.html:74
 msgid "You made a bet"
 msgstr "Ви зробили ставку"
 
-#: .\tournament\templates\tournament\open_biddings.html:64
+#: .\tournament\templates\tournament\open_biddings.html:76
 msgid "You and 1 friend made bets"
 msgstr "Ви та 1 друг робили ставки"
 
-#: .\tournament\templates\tournament\open_biddings.html:66
+#: .\tournament\templates\tournament\open_biddings.html:78
 #, python-format
 msgid "You and %(counter)s friend made bets"
 msgid_plural "You and %(counter)s friends made bets"
@@ -1073,15 +1079,15 @@ msgstr[1] "Ви та %(counter)s друзі зробили ставки"
 msgstr[2] "Ви та %(counter)s друзів зробили ставки"
 msgstr[3] "Ви та %(counter)s друга зробили ставки"
 
-#: .\tournament\templates\tournament\open_biddings.html:69
+#: .\tournament\templates\tournament\open_biddings.html:81
 msgid "No bids yet for this match"
 msgstr "На цей матч ще немає ставок"
 
-#: .\tournament\templates\tournament\open_biddings.html:71
+#: .\tournament\templates\tournament\open_biddings.html:83
 msgid "1 friend made a bet"
 msgstr "1 друг зробив парі"
 
-#: .\tournament\templates\tournament\open_biddings.html:73
+#: .\tournament\templates\tournament\open_biddings.html:85
 #, python-format
 msgid "%(counter)s friend made a bet"
 msgid_plural "%(counter)s friends made bets"
@@ -1090,32 +1096,32 @@ msgstr[1] "%(counter)s друзі зробили ставки"
 msgstr[2] "%(counter)s друзів зробили ставки"
 msgstr[3] "%(counter)s друга зробили ставки"
 
-#: .\tournament\templates\tournament\open_biddings.html:95
-#: .\tournament\templates\tournament\open_biddings.html:119
-#: .\tournament\templates\tournament\open_biddings.html:146
-#: .\tournament\templates\tournament\open_biddings.html:149
+#: .\tournament\templates\tournament\open_biddings.html:107
+#: .\tournament\templates\tournament\open_biddings.html:131
+#: .\tournament\templates\tournament\open_biddings.html:158
+#: .\tournament\templates\tournament\open_biddings.html:161
 msgid ""
 "Placing or altering the bet is no longer possible as the deadline has passed."
 msgstr ""
 "Зробити чи змінити ставку більше неможливо, оскільки кінцевий термін минув."
 
-#: .\tournament\templates\tournament\open_biddings.html:147
+#: .\tournament\templates\tournament\open_biddings.html:159
 msgid "Update bet"
 msgstr "Оновити ставку"
 
-#: .\tournament\templates\tournament\open_biddings.html:147
+#: .\tournament\templates\tournament\open_biddings.html:159
 msgid "Place bet"
 msgstr "Зробіть ставку"
 
-#: .\tournament\templates\tournament\open_biddings.html:150
+#: .\tournament\templates\tournament\open_biddings.html:162
 msgid "Cancel bet"
 msgstr "Скасувати ставку"
 
-#: .\tournament\templates\tournament\open_biddings.html:158
+#: .\tournament\templates\tournament\open_biddings.html:170
 msgid "No matches match the selected filters."
 msgstr "Немає матчів, що відповідають вибраним фільтрам."
 
-#: .\tournament\templates\tournament\open_biddings.html:163
+#: .\tournament\templates\tournament\open_biddings.html:175
 msgid ""
 "No bids can be placed at the moment as no match starts within the next 144 "
 "hours. Please come back here later. The nearest match is"
@@ -1123,19 +1129,19 @@ msgstr ""
 "Наразі не можна робити ставки, оскільки протягом наступних 144 годин жоден "
 "матч не розпочнеться. Будь ласка, поверніться сюди пізніше. Найближчий матч"
 
-#: .\tournament\templates\tournament\open_biddings.html:163
+#: .\tournament\templates\tournament\open_biddings.html:175
 msgid "on"
 msgstr "на"
 
-#: .\tournament\templates\tournament\open_biddings.html:163
+#: .\tournament\templates\tournament\open_biddings.html:175
 msgid "and you can"
 msgstr "і ти можеш"
 
-#: .\tournament\templates\tournament\open_biddings.html:163
+#: .\tournament\templates\tournament\open_biddings.html:175
 msgid "bet from"
 msgstr "ставка від"
 
-#: .\tournament\templates\tournament\open_biddings.html:165
+#: .\tournament\templates\tournament\open_biddings.html:177
 msgid ""
 "No bids can be placed at the moment. There are no future matches in the "
 "current schedule."
@@ -1143,45 +1149,54 @@ msgstr ""
 "На даний момент не можна робити ставки. У поточному розкладі немає майбутніх "
 "матчів."
 
-#: .\tournament\templates\tournament\open_biddings.html:173
+#: .\tournament\templates\tournament\open_biddings.html:185
 msgid "Confirm action"
 msgstr "Підтвердити дію"
 
-#: .\tournament\templates\tournament\open_biddings.html:174
+#: .\tournament\templates\tournament\open_biddings.html:186
 msgid "Are you sure you want to continue?"
 msgstr "Ви впевнені, що бажаєте продовжити?"
 
-#: .\tournament\templates\tournament\open_biddings.html:176
+#: .\tournament\templates\tournament\open_biddings.html:188
 msgid "No, cancel"
 msgstr "Ні, скасувати"
 
-#: .\tournament\templates\tournament\open_biddings.html:177
+#: .\tournament\templates\tournament\open_biddings.html:189
 msgid "Yes, proceed"
 msgstr "Так, продовжуйте"
 
-#: .\tournament\templates\tournament\open_biddings.html:184
+#: .\tournament\templates\tournament\open_biddings.html:197
+msgid "No completed matches yet."
+msgstr "Завершених матчів ще немає."
+
+#: .\tournament\templates\tournament\open_biddings.html:204
+#: .\tournament\templates\tournament\played_bids.html:150
+msgid "Close"
+msgstr "Закрити"
+
+#: .\tournament\templates\tournament\open_biddings.html:216
 msgid "Use whole numbers from 0 to 9 for both teams."
 msgstr "Використовуйте цілі числа від 0 до 9 для обох команд."
 
-#: .\tournament\templates\tournament\open_biddings.html:185
-#: .\tournament\views.py:335
+#: .\tournament\templates\tournament\open_biddings.html:217
+#: .\tournament\views.py:337
 msgid "A knockout match prediction cannot be a draw."
 msgstr "Прогноз на матч плей-офф не може передбачати нічию."
 
-#: .\tournament\templates\tournament\open_biddings.html:186
+#: .\tournament\templates\tournament\open_biddings.html:218
 msgid ""
 "This action is no longer possible because the betting deadline has passed."
 msgstr "Ця дія більше неможлива, оскільки минув кінцевий термін для ставок."
 
-#: .\tournament\templates\tournament\open_biddings.html:187
+#: .\tournament\templates\tournament\open_biddings.html:219
 msgid "Are you sure you want to cancel this bet?"
 msgstr "Ви впевнені, що хочете скасувати цю ставку?"
 
-#: .\tournament\templates\tournament\open_biddings.html:188
+#: .\tournament\templates\tournament\open_biddings.html:220
 msgid "Are you sure you want to update this bet?"
 msgstr "Ви впевнені, що бажаєте оновити цю ставку?"
 
-#: .\tournament\templates\tournament\open_biddings.html:189
+#: .\tournament\templates\tournament\open_biddings.html:221
 msgid "Are you sure you want to place this bet?"
 msgstr "Ви впевнені, що хочете зробити цю ставку?"
 
@@ -1321,10 +1336,6 @@ msgstr "Повернені бали"
 #: .\tournament\templates\tournament\played_bids.html:132
 msgid "Your points"
 msgstr "Ваші бали"
-
-#: .\tournament\templates\tournament\played_bids.html:150
-msgid "Close"
-msgstr "Закрити"
 
 #: .\tournament\templates\tournament\played_bids.html:172
 msgid "Clean win"
@@ -1556,40 +1567,81 @@ msgid "What happens if nobody predicts the exact score?"
 msgstr "Що станеться, якщо ніхто не передбачить точний рахунок?"
 
 #: .\tournament\templates\tournament\rules.html:103
-msgid "The rule below applies from 13:00 Zurich time on 16 June 2026. Earlier matches continue to use the rules that applied when their betting closed."
-msgstr "Правило нижче застосовується з 13:00 за часом Цюриха 16 червня 2026 року. До попередніх матчів і надалі застосовуються правила, які діяли на момент закриття ставок."
+msgid ""
+"The rule below applies from 13:00 Zurich time on 16 June 2026. Earlier "
+"matches continue to use the rules that applied when their betting closed."
+msgstr ""
+"Правило нижче застосовується з 13:00 за часом Цюриха 16 червня 2026 року. До "
+"попередніх матчів і надалі застосовуються правила, які діяли на момент "
+"закриття ставок."
 
 #: .\tournament\templates\tournament\rules.html:104
-msgid "If the match has a winner and nobody predicts the exact score, the following rules apply in order:"
-msgstr "Якщо в матчі є переможець і ніхто не передбачив точний рахунок, застосовуються такі правила по черзі:"
+msgid ""
+"If the match has a winner and nobody predicts the exact score, the following "
+"rules apply in order:"
+msgstr ""
+"Якщо в матчі є переможець і ніхто не передбачив точний рахунок, "
+"застосовуються такі правила по черзі:"
 
 #: .\tournament\templates\tournament\rules.html:106
 #, python-format
-msgid "50%% of the pot is shared by the player or players who predicted the winner and correctly predicted the winner's number of goals."
-msgstr "50%% банку діляться між гравцем або гравцями, які передбачили переможця і правильно передбачили кількість голів переможця."
+msgid ""
+"50%% of the pot is shared by the player or players who predicted the winner "
+"and correctly predicted the winner's number of goals."
+msgstr ""
+"50%% банку діляться між гравцем або гравцями, які передбачили переможця і "
+"правильно передбачили кількість голів переможця."
 
 #: .\tournament\templates\tournament\rules.html:107
 #, python-format
-msgid "If nobody qualifies under the previous item, 50%% of the pot is shared by the player or players who simply predicted the winner."
-msgstr "Якщо ніхто не кваліфікується за попереднім пунктом, 50%% банку діляться між гравцем або гравцями, які просто передбачили переможця."
+msgid ""
+"If nobody qualifies under the previous item, 50%% of the pot is shared by "
+"the player or players who simply predicted the winner."
+msgstr ""
+"Якщо ніхто не кваліфікується за попереднім пунктом, 50%% банку діляться між "
+"гравцем або гравцями, які просто передбачили переможця."
 
 #: .\tournament\templates\tournament\rules.html:109
-msgid "If the match is a draw and nobody predicts the exact score, the following rules apply in order:"
-msgstr "Якщо матч завершився нічиєю і ніхто не передбачив точний рахунок, застосовуються такі правила по черзі:"
+msgid ""
+"If the match is a draw and nobody predicts the exact score, the following "
+"rules apply in order:"
+msgstr ""
+"Якщо матч завершився нічиєю і ніхто не передбачив точний рахунок, "
+"застосовуються такі правила по черзі:"
 
 #: .\tournament\templates\tournament\rules.html:111
 #, python-format
-msgid "50%% of the pot is shared by the player or players who predicted a draw, regardless of the predicted score."
-msgstr "50%% банку діляться між гравцем або гравцями, які передбачили нічию, незалежно від передбаченого рахунку."
+msgid ""
+"50%% of the pot is shared by the player or players who predicted a draw, "
+"regardless of the predicted score."
+msgstr ""
+"50%% банку діляться між гравцем або гравцями, які передбачили нічию, "
+"незалежно від передбаченого рахунку."
 
 #: .\tournament\templates\tournament\rules.html:112
 #, python-format
-msgid "If nobody qualifies under the previous item, 50%% of the pot is shared by the player or players who predicted a team to win and correctly predicted that team's number of goals."
-msgstr "Якщо ніхто не кваліфікується за попереднім пунктом, 50%% банку діляться між гравцем або гравцями, які ставили на перемогу команди і правильно передбачили кількість голів цієї команди."
+msgid ""
+"If nobody qualifies under the previous item, 50%% of the pot is shared by "
+"the player or players who predicted a team to win and correctly predicted "
+"that team's number of goals."
+msgstr ""
+"Якщо ніхто не кваліфікується за попереднім пунктом, 50%% банку діляться між "
+"гравцем або гравцями, які ставили на перемогу команди і правильно "
+"передбачили кількість голів цієї команди."
 
 #: .\tournament\templates\tournament\rules.html:114
-msgid "Example: if the actual result is 2 : 2 and nobody predicted 2 : 2, predictions such as 1 : 1 or 0 : 0 qualify first because they predicted a draw. If there are no draw predictions, predictions such as 2 : 1, 2 : 0, 1 : 2, and 0 : 2 qualify. A prediction such as 3 : 2 does not qualify because the predicted winner's goal count was incorrect."
-msgstr "Приклад: якщо фактичний результат 2 : 2 і ніхто не передбачив 2 : 2, ставки на кшталт 1 : 1 або 0 : 0 кваліфікуються першими, бо вони передбачили нічию. Якщо ставок на нічию немає, кваліфікуються ставки на кшталт 2 : 1, 2 : 0, 1 : 2 та 0 : 2. Ставка на кшталт 3 : 2 не кваліфікується, бо кількість голів передбаченого переможця була неправильною."
+msgid ""
+"Example: if the actual result is 2 : 2 and nobody predicted 2 : 2, "
+"predictions such as 1 : 1 or 0 : 0 qualify first because they predicted a "
+"draw. If there are no draw predictions, predictions such as 2 : 1, 2 : 0, "
+"1 : 2, and 0 : 2 qualify. A prediction such as 3 : 2 does not qualify "
+"because the predicted winner's goal count was incorrect."
+msgstr ""
+"Приклад: якщо фактичний результат 2 : 2 і ніхто не передбачив 2 : 2, ставки "
+"на кшталт 1 : 1 або 0 : 0 кваліфікуються першими, бо вони передбачили нічию. "
+"Якщо ставок на нічию немає, кваліфікуються ставки на кшталт 2 : 1, 2 : 0, "
+"1 : 2 та 0 : 2. Ставка на кшталт 3 : 2 не кваліфікується, бо кількість голів "
+"передбаченого переможця була неправильною."
 
 #: .\tournament\templates\tournament\rules.html:119
 msgid "What do non-exact winners receive?"
@@ -1597,32 +1649,61 @@ msgstr "Що отримують переможці без точного рах�
 
 #: .\tournament\templates\tournament\rules.html:121
 #, python-format
-msgid "If there is at least one qualifying non-exact winner, 50%% of the pot is shared equally among those qualifying winners. The remaining 50%% is shared equally among everyone who placed a bet on that match."
-msgstr "Якщо є хоча б один переможець без точного рахунку, 50%% банку діляться порівну між такими переможцями. Решта 50%% повертається в рівних частках усім, хто зробив ставку на цей матч."
+msgid ""
+"If there is at least one qualifying non-exact winner, 50%% of the pot is "
+"shared equally among those qualifying winners. The remaining 50%% is shared "
+"equally among everyone who placed a bet on that match."
+msgstr ""
+"Якщо є хоча б один переможець без точного рахунку, 50%% банку діляться "
+"порівну між такими переможцями. Решта 50%% повертається в рівних частках "
+"усім, хто зробив ставку на цей матч."
 
 #: .\tournament\templates\tournament\rules.html:122
-msgid "Example: if 10 players placed bets, the pot is 1,000 points, and 2 players qualify as non-exact winners, each qualifying winner receives 300 points in total: 250 points from the non-exact prize plus 50 points from the participant share. Every other participant receives 50 points."
-msgstr "Приклад: якщо 10 гравців зробили ставки, банк становить 1 000 балів, а 2 гравці кваліфікуються як переможці без точного рахунку, кожен із них отримує загалом 300 балів: 250 балів із призу за неточний прогноз плюс 50 балів із частки учасника. Кожному з інших учасників повертається по 50 балів."
+msgid ""
+"Example: if 10 players placed bets, the pot is 1,000 points, and 2 players "
+"qualify as non-exact winners, each qualifying winner receives 300 points in "
+"total: 250 points from the non-exact prize plus 50 points from the "
+"participant share. Every other participant receives 50 points."
+msgstr ""
+"Приклад: якщо 10 гравців зробили ставки, банк становить 1 000 балів, а 2 "
+"гравці кваліфікуються як переможці без точного рахунку, кожен із них отримує "
+"загалом 300 балів: 250 балів із призу за неточний прогноз плюс 50 балів із "
+"частки учасника. Кожному з інших учасників повертається по 50 балів."
 
 #: .\tournament\templates\tournament\rules.html:127
 msgid "What if some non-exact predictions are closer than others?"
 msgstr "Що якщо деякі неточні ставки виглядають точнішими за інші?"
 
 #: .\tournament\templates\tournament\rules.html:129
-msgid "It does not matter. All qualifying winners within the applicable tier are treated equally."
-msgstr "Це не має значення. Усі переможці в межах відповідного рівня враховуються однаково."
+msgid ""
+"It does not matter. All qualifying winners within the applicable tier are "
+"treated equally."
+msgstr ""
+"Це не має значення. Усі переможці в межах відповідного рівня враховуються "
+"однаково."
 
 #: .\tournament\templates\tournament\rules.html:130
-msgid "Example: if the actual result is Team A 4 : 3 Team B and nobody predicted the exact score, both Team A 4 : 0 Team B and Team A 4 : 2 Team B qualify in the same tier and receive the same share of the non-exact prize."
-msgstr "Приклад: якщо фактичний результат Team A 4 : 3 Team B і ніхто не передбачив точний рахунок, ставки Team A 4 : 0 Team B і Team A 4 : 2 Team B кваліфікуються на одному рівні та отримують однакову частку призу за неточний прогноз."
+msgid ""
+"Example: if the actual result is Team A 4 : 3 Team B and nobody predicted "
+"the exact score, both Team A 4 : 0 Team B and Team A 4 : 2 Team B qualify in "
+"the same tier and receive the same share of the non-exact prize."
+msgstr ""
+"Приклад: якщо фактичний результат Team A 4 : 3 Team B і ніхто не передбачив "
+"точний рахунок, ставки Team A 4 : 0 Team B і Team A 4 : 2 Team B "
+"кваліфікуються на одному рівні та отримують однакову частку призу за "
+"неточний прогноз."
 
 #: .\tournament\templates\tournament\rules.html:135
 msgid "What happens if nobody qualifies for any prize?"
 msgstr "Що відбувається, якщо ніхто не кваліфікується на жоден приз?"
 
 #: .\tournament\templates\tournament\rules.html:137
-msgid "All participants receive their original 100-point stake back. No winner is declared."
-msgstr "Усі учасники отримують назад свою початкову ставку в 100 балів. Переможець не оголошується."
+msgid ""
+"All participants receive their original 100-point stake back. No winner is "
+"declared."
+msgstr ""
+"Усі учасники отримують назад свою початкову ставку в 100 балів. Переможець "
+"не оголошується."
 
 #: .\tournament\templates\tournament\rules.html:142
 msgid "Do I need to settle bets in cash after every match?"
@@ -1728,11 +1809,11 @@ msgid "Fixtures will appear when supplied by the competition data provider."
 msgstr ""
 "Розкладки відображатимуться, якщо їх надасть постачальник даних про змагання."
 
-#: .\tournament\views.py:280
+#: .\tournament\views.py:282
 msgid "This match is no longer available for betting."
 msgstr "Цей матч більше не доступний для ставок."
 
-#: .\tournament\views.py:288 .\tournament\views.py:303
+#: .\tournament\views.py:290 .\tournament\views.py:305
 msgid ""
 "This bet can no longer be placed, altered, or cancelled because the betting "
 "deadline has passed."
@@ -1740,27 +1821,27 @@ msgstr ""
 "Цю ставку більше не можна зробити, змінити чи скасувати, оскільки минув "
 "кінцевий термін для ставок."
 
-#: .\tournament\views.py:312
+#: .\tournament\views.py:314
 msgid "Your bet has been cancelled."
 msgstr "Вашу ставку скасовано."
 
-#: .\tournament\views.py:314
+#: .\tournament\views.py:316
 msgid "No existing bet was found to cancel."
 msgstr "Не знайдено існуючої ставки для скасування."
 
-#: .\tournament\views.py:318
+#: .\tournament\views.py:320
 msgid "Unknown betting action."
 msgstr "Невідома дія ставок."
 
-#: .\tournament\views.py:328
+#: .\tournament\views.py:330
 msgid "Enter a complete score using whole numbers from 0 to 9."
 msgstr "Введіть повний бал, використовуючи цілі числа від 0 до 9."
 
-#: .\tournament\views.py:344
+#: .\tournament\views.py:346
 msgid "Your bet has been updated."
 msgstr "Вашу ставку оновлено."
 
-#: .\tournament\views.py:346
+#: .\tournament\views.py:348
 msgid "Your bet has been placed."
 msgstr "Ваша ставка зроблена."
 

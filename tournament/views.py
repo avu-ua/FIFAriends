@@ -16,6 +16,7 @@ from .services import (
     betting_deadline,
     betting_is_open,
     betting_matches,
+    build_team_histories,
     build_group_tables,
     build_knockout_stages,
     build_rankings,
@@ -26,6 +27,8 @@ from .services import (
     match_by_id,
     nearest_future_match,
     schedule_mobile_header_state,
+    team_history_key,
+    team_world_rank,
 )
 
 
@@ -349,6 +352,16 @@ def open_biddings(request):
 
     now = timezone.now()
     matches = betting_matches(snapshot.payload, now)
+    visible_team_keys = {
+        team_history_key(team)
+        for match in matches
+        for team in (match["home"], match["away"])
+    }
+    team_histories = {
+        key: history
+        for key, history in build_team_histories(snapshot.payload, now).items()
+        if key in visible_team_keys
+    }
     match_ids = [match["id"] for match in matches]
     existing_bets = {
         bet.match_id: bet
@@ -378,6 +391,10 @@ def open_biddings(request):
                 "away_prediction": prediction[1] if prediction else "",
                 "has_bet": has_bet,
                 "friend_bet_count": friend_count,
+                "home_history_key": team_history_key(match["home"]),
+                "away_history_key": team_history_key(match["away"]),
+                "home_world_rank": team_world_rank(match["home"]),
+                "away_world_rank": team_world_rank(match["away"]),
             }
         )
 
@@ -393,5 +410,6 @@ def open_biddings(request):
             "nearest": nearest,
             "snapshot": snapshot,
             "show_placed_bets": request.GET.get("bets") == "placed",
+            "team_histories": team_histories,
         },
     )

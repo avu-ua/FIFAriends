@@ -16,6 +16,7 @@ from .services import (
     build_knockout_stages,
     build_rankings,
     build_schedule,
+    build_team_histories,
     calculate_settlements,
     get_snapshot,
     refresh_limit_status,
@@ -248,6 +249,75 @@ class TournamentTests(TestCase):
         self.assertEqual(matches[0]["home_score"], 2)
         self.assertTrue(matches[0]["home_winner"])
         self.assertIsNone(matches[1]["home_score"])
+
+    def test_team_histories_are_descending_and_keep_selected_team_on_left(self):
+        payload = {
+            "matches": [
+                {
+                    "id": 11,
+                    "utcDate": "2026-06-12T18:00:00Z",
+                    "status": "FINISHED",
+                    "stage": "GROUP_STAGE",
+                    "group": "GROUP_A",
+                    "homeTeam": {
+                        "id": 10,
+                        "shortName": "Mexico",
+                        "tla": "MEX",
+                    },
+                    "awayTeam": {
+                        "id": 20,
+                        "shortName": "USA",
+                        "tla": "USA",
+                    },
+                    "score": {
+                        "winner": "HOME_TEAM",
+                        "fullTime": {"home": 2, "away": 1},
+                    },
+                },
+                {
+                    "id": 12,
+                    "utcDate": "2026-06-15T18:00:00Z",
+                    "status": "FINISHED",
+                    "stage": "GROUP_STAGE",
+                    "group": "GROUP_A",
+                    "homeTeam": {
+                        "id": 30,
+                        "shortName": "Korea Republic",
+                        "tla": "KOR",
+                    },
+                    "awayTeam": {
+                        "id": 10,
+                        "shortName": "Mexico",
+                        "tla": "MEX",
+                    },
+                    "score": {
+                        "winner": "DRAW",
+                        "fullTime": {"home": 1, "away": 1},
+                    },
+                },
+            ]
+        }
+
+        history = build_team_histories(
+            payload,
+            datetime(2026, 6, 16, tzinfo=datetime_timezone.utc),
+        )["id-10"]
+
+        self.assertEqual(
+            [
+                (
+                    match["team"]["tla"],
+                    match["team"]["score"],
+                    match["rival"]["score"],
+                    match["rival"]["tla"],
+                )
+                for match in history["matches"]
+            ],
+            [
+                ("MEX", 1, 1, "KOR"),
+                ("MEX", 2, 1, "USA"),
+            ],
+        )
 
     def test_schedule_uses_workbook_venue_fallback(self):
         payload = {
@@ -1447,6 +1517,113 @@ class TournamentTests(TestCase):
         friend_bet.delete()
         response = self.client.get(reverse("tournament:open-biddings"))
         self.assertContains(response, "You made a bet")
+
+    @patch("tournament.views.get_snapshot")
+    @patch("tournament.views.timezone.now")
+    def test_open_biddings_includes_cached_team_history_dialog_data(
+        self,
+        now_mock,
+        get_snapshot,
+    ):
+        now = self.betting_now()
+        now_mock.return_value = now
+        payload = self.betting_payload(now, [timedelta(hours=2)])
+        payload["matches"].append(
+            {
+                "id": 7000,
+                "utcDate": (now - timedelta(days=1))
+                .isoformat()
+                .replace("+00:00", "Z"),
+                "status": "FINISHED",
+                "stage": "GROUP_STAGE",
+                "group": "GROUP_A",
+                "homeTeam": {
+                    "id": 101,
+                    "name": "Home 1",
+                    "shortName": "Home 1",
+                    "tla": "H1",
+                },
+                "awayTeam": {
+                    "id": 999,
+                    "name": "Rival",
+                    "shortName": "Rival",
+                    "tla": "RIV",
+                },
+                "score": {
+                    "winner": "HOME_TEAM",
+                    "fullTime": {"home": 2, "away": 1},
+                },
+            }
+        )
+        get_snapshot.return_value = SimpleNamespace(
+            payload=payload,
+            fetched_at=now,
+            last_error="",
+        )
+
+        response = self.client.get(reverse("tournament:open-biddings"))
+
+        self.assertContains(response, 'data-team-history="id-101"')
+        self.assertContains(response, 'id="team-history-data"')
+        self.assertContains(response, 'class="team-history-dialog"')
+        self.assertContains(response, '"tla": "H1"')
+        self.assertContains(response, '"tla": "RIV"')
+        self.assertContains(response, '"score": 2')
+        self.assertContains(response, '"score": 1')
+
+    @patch("tournament.views.get_snapshot")
+    @patch("tournament.views.timezone.now")
+    def test_open_biddings_shows_ranks_and_places_away_flag_last(
+        self,
+        now_mock,
+        get_snapshot,
+    ):
+        now = self.betting_now()
+        now_mock.return_value = now
+        payload = {
+            "matches": [
+                {
+                    "id": 8100,
+                    "utcDate": (now + timedelta(hours=2))
+                    .isoformat()
+                    .replace("+00:00", "Z"),
+                    "status": "TIMED",
+                    "stage": "GROUP_STAGE",
+                    "group": "GROUP_A",
+                    "homeTeam": {
+                        "id": 10,
+                        "name": "Mexico",
+                        "shortName": "Mexico",
+                        "tla": "MEX",
+                    },
+                    "awayTeam": {
+                        "id": 30,
+                        "name": "Korea Republic",
+                        "shortName": "Korea Republic",
+                        "tla": "KOR",
+                    },
+                    "score": {"winner": None, "fullTime": {}},
+                }
+            ]
+        }
+        get_snapshot.return_value = SimpleNamespace(
+            payload=payload,
+            fetched_at=now,
+            last_error="",
+        )
+
+        response = self.client.get(reverse("tournament:open-biddings"))
+        content = response.content.decode()
+        away_team_start = content.index('class="bet-team bet-team-away"')
+        away_team_end = content.index("</span>", away_team_start)
+        away_team_markup = content[away_team_start:away_team_end]
+
+        self.assertContains(response, "bet-team-rank-home\">14</span>")
+        self.assertContains(response, "bet-team-rank-away\">25</span>")
+        self.assertLess(
+            away_team_markup.index("<strong>Korea Republic</strong>"),
+            away_team_markup.index('class="bet-header-flag"'),
+        )
 
     @patch("tournament.views.get_snapshot")
     @patch("tournament.views.timezone.now")
