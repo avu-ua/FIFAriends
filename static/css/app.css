@@ -1136,7 +1136,7 @@ p { line-height: 1.65; }
 }
 .bet-matchup {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) 10px minmax(0, 1fr);
   align-items: center;
   gap: 10px;
 }
@@ -1145,6 +1145,13 @@ p { line-height: 1.65; }
   display: flex;
   align-items: center;
   gap: 9px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.bet-team:hover strong { color: var(--lime); }
+.bet-team:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 4px;
 }
 .bet-team-away { justify-content: flex-end; text-align: right; }
 .bet-header-flag {
@@ -1162,7 +1169,26 @@ p { line-height: 1.65; }
 }
 .bet-header-flag .flag-placeholder { width: 40px; height: 30px; }
 .bet-team strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.bet-versus { color: rgba(255,255,255,.65); font-size: .78rem; font-weight: 850; text-transform: uppercase; }
+.bet-versus { color: rgba(255,255,255,.65); font-size: .78rem; font-weight: 850; text-align: center; text-transform: uppercase; }
+.bet-team-ranks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 10px minmax(0, 1fr);
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  color: rgba(255,255,255,.72);
+  font-size: .62rem;
+  font-weight: 750;
+  line-height: 1;
+}
+.bet-team-rank {
+  width: 40px;
+  margin: 0;
+  padding: 2px 0 0;
+  text-align: center;
+}
+.bet-team-rank-home { justify-self: start; }
+.bet-team-rank-away { justify-self: end; }
 .bet-participation {
   margin: 11px 0 0;
   color: rgba(255,255,255,.72);
@@ -1576,6 +1602,107 @@ p { line-height: 1.65; }
 .bet-dialog p { margin: 0 0 24px; color: var(--muted); }
 .bet-dialog-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .bet-dialog-actions .btn-primary { width: auto; }
+.team-history-dialog {
+  width: min(var(--team-history-dialog-width, 620px), calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  max-height: min(var(--team-history-dialog-height, 80vh), calc(100vh - 24px));
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 18px;
+  color: var(--ink);
+  background: var(--white);
+  box-shadow: 0 24px 70px rgba(3,30,22,.38);
+  box-sizing: border-box;
+}
+.team-history-dialog::backdrop {
+  background: rgba(2,24,18,.72);
+  backdrop-filter: blur(3px);
+}
+.team-history-dialog-card {
+  position: relative;
+  max-height: min(var(--team-history-dialog-height, 80vh), calc(100vh - 24px));
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  border-radius: inherit;
+}
+.team-history-dialog-close {
+  position: absolute;
+  z-index: 2;
+  top: 9px;
+  right: 11px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0 0 2px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--white);
+  background: rgba(0,0,0,.24);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.team-history-dialog-title {
+  padding: 18px 52px;
+  color: var(--white);
+  background: var(--green-800);
+  text-align: center;
+}
+.team-history-dialog-title h2 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+.team-history-list { padding: 8px 14px 12px; }
+.team-history-row {
+  display: grid;
+  grid-template-columns: 28px minmax(34px, 1fr) 18px 8px 18px minmax(34px, 1fr) 28px;
+  align-items: center;
+  gap: 5px;
+  min-height: 42px;
+  border-bottom: 1px solid #e1e6e3;
+  font-size: .78rem;
+  font-variant-numeric: tabular-nums;
+}
+.team-history-row:last-child { border-bottom: 0; }
+.team-history-flag {
+  width: 28px;
+  height: 21px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.team-history-flag img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.team-history-flag-placeholder {
+  color: var(--muted);
+  font-size: .48rem;
+  font-weight: 800;
+}
+.team-history-code {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.team-history-row .team-history-code:nth-of-type(2) { text-align: left; }
+.team-history-row .team-history-code:nth-of-type(6) { text-align: right; }
+.team-history-score,
+.team-history-separator {
+  font-weight: 850;
+  text-align: center;
+}
+.team-history-empty {
+  margin: 0;
+  padding: 24px 18px;
+  color: var(--muted);
+  text-align: center;
+}
 .no-bets-card { width: min(100%, 760px); }
 .no-bets-card p { margin: 0; }
 .messages { position: fixed; z-index: 5; top: 84px; right: 22px; width: min(390px, calc(100% - 44px)); }

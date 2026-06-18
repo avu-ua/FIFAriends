@@ -273,6 +273,18 @@ def build_rankings():
     return [{**row, "crest": _flag_url(row["team"])} for row in rows]
 
 
+@lru_cache(maxsize=1)
+def _rankings_by_team():
+    return {
+        _normalize_team_name(row["team"]): row["rank"]
+        for row in build_rankings()
+    }
+
+
+def team_world_rank(team):
+    return _rankings_by_team().get(_normalize_team_name(team["name"]))
+
+
 def _team(team):
     team = team or {}
     name = team.get("shortName") or team.get("name") or "TBD"
@@ -570,6 +582,71 @@ def build_schedule(payload):
 
     result.sort(key=lambda match: match["kickoff"])
     return result
+
+
+def team_history_key(team):
+    if team["id"] is not None:
+        return f"id-{team['id']}"
+    return f"team-{_normalize_team_name(team['tla'] or team['name'])}"
+
+
+def build_team_histories(payload, now=None):
+    now = now or timezone.now()
+    histories = {}
+
+    for match in build_schedule(payload):
+        if (
+            match["kickoff"] > now
+            or match["home_score"] is None
+            or match["away_score"] is None
+        ):
+            continue
+
+        perspectives = (
+            (
+                match["home"],
+                match["home_score"],
+                match["away"],
+                match["away_score"],
+            ),
+            (
+                match["away"],
+                match["away_score"],
+                match["home"],
+                match["home_score"],
+            ),
+        )
+        for team, team_score, rival, rival_score in perspectives:
+            key = team_history_key(team)
+            history = histories.setdefault(
+                key,
+                {
+                    "name": team["name"],
+                    "matches": [],
+                },
+            )
+            history["matches"].append(
+                {
+                    "kickoff": match["kickoff"].isoformat(),
+                    "team": {
+                        "tla": team["tla"] or "TBD",
+                        "crest": team["crest"],
+                        "score": team_score,
+                    },
+                    "rival": {
+                        "tla": rival["tla"] or "TBD",
+                        "crest": rival["crest"],
+                        "score": rival_score,
+                    },
+                }
+            )
+
+    for history in histories.values():
+        history["matches"].sort(
+            key=lambda item: item["kickoff"],
+            reverse=True,
+        )
+    return histories
 
 
 def schedule_mobile_header_state(kickoff, now=None):
