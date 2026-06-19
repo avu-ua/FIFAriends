@@ -1323,6 +1323,40 @@ p { line-height: 1.65; }
 .played-summary-table tbody th { background: #f7faf8; }
 .played-summary-table thead th:first-child,
 .played-bids-table thead th:first-child { z-index: 3; background: var(--green-800); }
+.played-chart-header { padding: 0 !important; }
+.played-chart-trigger {
+  width: 100%;
+  min-height: 45px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  color: var(--lime);
+  background: transparent;
+  cursor: pointer;
+}
+.played-chart-trigger:hover,
+.played-chart-trigger:focus-visible { background: rgba(255,255,255,.09); }
+.played-chart-trigger:focus-visible { outline: 2px solid var(--lime); outline-offset: -3px; }
+.played-chart-trigger svg { width: 25px; height: 25px; fill: currentColor; }
+.played-chart-mobile-trigger {
+  width: 100%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 9px 12px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  color: var(--green-800);
+  background: #f7faf8;
+  font: inherit;
+  font-size: .72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.played-chart-mobile-trigger svg { width: 21px; height: 21px; fill: currentColor; }
 .points-balance-row > * { font-size: .95rem; font-weight: 900; }
 .outcome-subheading { margin: 0 0 14px; font-size: 1.15rem; }
 .outcome-empty-copy { margin: 0; padding: 12px; color: var(--muted); }
@@ -1491,6 +1525,173 @@ p { line-height: 1.65; }
   font-size: .58rem;
   letter-spacing: 0;
   line-height: 1.15;
+}
+.points-chart-dialog {
+  width: 95vw;
+  max-width: 1200px;
+  max-height: 92vh;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #ccc;
+  border-radius: 18px;
+  color: var(--ink);
+  background: var(--white);
+  box-shadow: 0 24px 70px rgba(3,30,22,.38);
+}
+.points-chart-dialog::backdrop {
+  background: rgba(2,24,18,.72);
+  backdrop-filter: blur(3px);
+}
+.points-chart-dialog-card {
+  position: relative;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.points-chart-close {
+  position: absolute;
+  z-index: 3;
+  top: 9px;
+  right: 11px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0 0 2px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--white);
+  background: rgba(0,0,0,.24);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.points-chart-title {
+  flex: 0 0 auto;
+  padding: 18px 52px;
+  color: var(--white);
+  background: var(--green-800);
+  text-align: center;
+}
+.points-chart-title h2 { margin: 0; font-size: 1.08rem; }
+.points-chart-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  height: min(464px, calc(92vh - 130px));
+  min-height: 0;
+  overflow: hidden;
+}
+.points-chart-scroll {
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: auto;
+  background: #fff;
+}
+.points-chart-axis {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 58px;
+  height: 348px;
+  background: rgba(255,255,255,.94);
+  pointer-events: none;
+}
+.points-chart-canvas {
+  position: relative;
+  min-width: 100%;
+}
+.points-chart-svg {
+  display: block;
+  overflow: visible;
+}
+.points-chart-grid,
+.points-chart-x-grid {
+  stroke: #e5e9e7;
+  stroke-width: 1;
+}
+.points-chart-x-grid { stroke-dasharray: 2 4; }
+.points-chart-x-grid-active {
+  stroke: #000;
+  stroke-width: 1;
+  stroke-dasharray: none;
+}
+.points-chart-zero { stroke: #65716b; stroke-width: 2; }
+.points-chart-y-axis-line { stroke: #65716b; stroke-width: 1.5; }
+.points-chart-positive { fill: #f1faef; }
+.points-chart-negative { fill: #fff1f3; }
+.points-chart-y-label {
+  fill: #58635e;
+  font-size: 11px;
+  text-anchor: end;
+}
+.points-chart-y-title {
+  fill: #35413b;
+  font-size: 12px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+.points-chart-line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.points-chart-point { stroke: #fff; stroke-width: 1.5; }
+.points-chart-fixtures {
+  position: absolute;
+  inset: 0;
+}
+.points-chart-fixture {
+  position: absolute;
+  width: 82px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #35413b;
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  transform-origin: 50% 50%;
+  white-space: nowrap;
+  cursor: crosshair;
+  touch-action: none;
+}
+.points-chart-fixture-flag {
+  width: 24px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.points-chart-fixture-flag img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.points-chart-legend {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  padding: 12px 18px 14px;
+  border-top: 1px solid #e0e5e2;
+  background: #f7faf8;
+  font-size: .72rem;
+  font-weight: 750;
+}
+.points-chart-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.points-chart-legend-swatch {
+  width: 18px;
+  height: 0;
+  border-top-width: 3px;
+  border-top-color: currentColor;
 }
 .bet-form { padding: 20px; }
 .bet-details { display: grid; gap: 10px; margin: 0 0 20px; }
@@ -1969,6 +2170,7 @@ footer { position: relative; z-index: 1; padding: 0 20px 22px; color: rgba(255,2
   .played-mobile-bids { min-width: 0; max-width: 100%; }
   .played-desktop-view { display: none; }
   .played-mobile-view { display: block; }
+  .played-chart-mobile-trigger { display: flex; }
   .played-summary-mobile {
     width: 100%;
     table-layout: fixed;
