@@ -9,6 +9,7 @@ from django.utils import timezone
 from accounts.models import User
 
 from .models import Bet, CompetitionRefreshAttempt, CompetitionSnapshot
+from .outcomes import build_played_bids_data
 from .services import (
     RefreshRateLimitError,
     build_group_tables,
@@ -1322,6 +1323,55 @@ class TournamentTests(TestCase):
         self.assertContains(response, "Semi-wins")
         self.assertContains(response, "2 : 1")
         self.assertContains(response, "See Pending Bids")
+        self.assertContains(response, "data-points-chart-open", count=2)
+        self.assertContains(response, 'id="points-balance-chart-data"')
+        self.assertContains(response, "data-points-chart-dialog")
+        self.assertContains(response, "data-points-chart-axis")
+        self.assertContains(response, "played-chart-mobile-trigger")
+        self.assertContains(response, "Historic cumulative points balance")
+
+    def test_played_bids_chart_data_is_chronological_and_cumulative(self):
+        friend = User.objects.create_user(
+            "chart@example.com",
+            "Chart Friend",
+            "WorldCup!2026",
+            is_active=True,
+        )
+        first_match = self.settlement_payload()["matches"][0]
+        second_match = {
+            **first_match,
+            "id": 9002,
+            "utcDate": "2026-06-12T18:00:00Z",
+            "score": {
+                "winner": "AWAY_TEAM",
+                "fullTime": {"home": 0, "away": 1},
+            },
+        }
+        payload = {"matches": [first_match, second_match]}
+        created = self.betting_now()
+        self.create_bet(self.user, 9001, (2, 1), created)
+        self.create_bet(friend, 9001, (0, 0), created + timedelta(seconds=1))
+        self.create_bet(self.user, 9002, (1, 0), created + timedelta(seconds=2))
+        self.create_bet(friend, 9002, (0, 1), created + timedelta(seconds=3))
+
+        data = build_played_bids_data(
+            snapshot=SimpleNamespace(
+                payload=payload,
+                fetched_at=created,
+                last_error="",
+            )
+        )
+        series = {
+            item["name"]: item["values"]
+            for item in data["chart_data"]["series"]
+        }
+
+        self.assertEqual(
+            [match["id"] for match in data["chart_data"]["matches"]],
+            [9001, 9002],
+        )
+        self.assertEqual(series[self.user.nickname], [100, 0])
+        self.assertEqual(series[friend.nickname], [-100, 0])
 
     @patch("tournament.views.get_snapshot")
     def test_played_bids_uses_requested_ukrainian_headers(self, get_snapshot):

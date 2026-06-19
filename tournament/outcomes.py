@@ -111,11 +111,46 @@ def build_played_bids_data(current_user=None, snapshot=None):
             "is_balance": True,
         },
     ]
+
+    running_balances = {user.pk: 0 for user in users}
+    chart_matches = []
+    chart_values = {user.pk: [] for user in users}
+    for settlement in reversed(detailed_rows):
+        chart_matches.append(
+            {
+                "id": settlement["match"]["id"],
+                "home": {
+                    "crest": settlement["match"]["home"]["crest"],
+                    "score": settlement["match"]["home_score"],
+                },
+                "away": {
+                    "crest": settlement["match"]["away"]["crest"],
+                    "score": settlement["match"]["away_score"],
+                },
+            }
+        )
+        for cell in settlement["cells"]:
+            running_balances[cell["user"].pk] += cell["balance"]
+        for user in users:
+            chart_values[user.pk].append(running_balances[user.pk])
+
+    chart_data = {
+        "matches": chart_matches,
+        "series": [
+            {
+                "name": user.nickname,
+                "values": chart_values[user.pk],
+            }
+            for user in users
+        ],
+    }
+
     return {
         "users": users,
         "summaries": summaries,
         "summary_lines": summary_lines,
         "settlements": detailed_rows,
+        "chart_data": chart_data,
         "snapshot": snapshot,
         "preferred_table_width": 320 + len(users) * 105,
     }

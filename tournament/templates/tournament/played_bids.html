@@ -25,7 +25,19 @@
               <table class="outcome-table played-summary-table">
                 <thead>
                   <tr>
-                    <th scope="col"><span class="sr-only">{% translate "Description" %}</span></th>
+                    <th scope="col" class="played-chart-header">
+                      <button
+                        type="button"
+                        class="played-chart-trigger"
+                        data-points-chart-open
+                        aria-label="{% translate 'Open historic points balance chart' %}"
+                      >
+                        <span class="sr-only">{% translate "Description" %}</span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                          <path d="M4 19h16v2H2V3h2v16Zm3-3.4 3.8-4.1 3 2.5 4.8-6 1.6 1.3-6.1 7.5-3.1-2.6-2.6 2.8L7 15.6Z"/>
+                        </svg>
+                      </button>
+                    </th>
                     {% for user in users %}<th scope="col">{{ user.nickname }}</th>{% endfor %}
                   </tr>
                 </thead>
@@ -41,6 +53,17 @@
             </div>
 
             <div class="outcome-table-wrap played-mobile-view">
+              <button
+                type="button"
+                class="played-chart-mobile-trigger"
+                data-points-chart-open
+                aria-label="{% translate 'Open historic points balance chart' %}"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M4 19h16v2H2V3h2v16Zm3-3.4 3.8-4.1 3 2.5 4.8-6 1.6 1.3-6.1 7.5-3.1-2.6-2.6 2.8L7 15.6Z"/>
+                </svg>
+                <span>{% translate "Historic cumulative points balance" %}</span>
+              </button>
               <table class="outcome-table played-summary-mobile">
                 <thead>
                   <tr>
@@ -195,6 +218,35 @@
         </div>
       </details>
     </div>
+    {{ chart_data|json_script:"points-balance-chart-data" }}
+    <dialog class="points-chart-dialog" data-points-chart-dialog>
+      <section class="points-chart-dialog-card">
+        <button type="button" class="points-chart-close" data-points-chart-close aria-label="{% translate 'Close' %}">&times;</button>
+        <header class="points-chart-title">
+          <h2>{% translate "Historic cumulative points balance" %}</h2>
+        </header>
+        <div class="points-chart-viewport">
+          <svg
+            class="points-chart-axis"
+            data-points-chart-axis
+            data-y-axis-label="{% translate 'Points balance' %}"
+            aria-hidden="true"
+          ></svg>
+          <div class="points-chart-scroll" data-points-chart-scroll>
+            <div class="points-chart-canvas" data-points-chart-canvas>
+              <svg
+                class="points-chart-svg"
+                data-points-chart-svg
+                role="img"
+                aria-label="{% translate 'Historic cumulative points balance' %}"
+              ></svg>
+              <div class="points-chart-fixtures" data-points-chart-fixtures></div>
+            </div>
+          </div>
+        </div>
+        <div class="points-chart-legend" data-points-chart-legend></div>
+      </section>
+    </dialog>
   {% else %}
     <div class="data-notice">{% translate "No bids have been settled yet." %}</div>
   {% endif %}

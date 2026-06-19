@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-19 00:59+0200\n"
+"POT-Creation-Date: 2026-06-19 11:23+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FIFAriends\n"
 "Language-Team: uk\n"
@@ -777,6 +777,7 @@ msgid "Number of second-prize wins"
 msgstr "Кількість виграшів другого місця"
 
 #: .\tournament\outcomes.py:109
+#: .\tournament\templates\tournament\played_bids.html:222
 msgid "Points balance"
 msgstr "Баланс балів"
 
@@ -820,21 +821,21 @@ msgstr "Чвертьфінал"
 msgid "Semi-final"
 msgstr "Півфінал"
 
-#: .\tournament\services.py:352 .\tournament\services.py:434
-#: .\tournament\services.py:473
+#: .\tournament\services.py:364 .\tournament\services.py:446
+#: .\tournament\services.py:485
 #, python-format
 msgid "Group %(letter)s"
 msgstr "Група %(letter)s"
 
-#: .\tournament\services.py:476
+#: .\tournament\services.py:488
 msgid "Stage to be confirmed"
 msgstr "Етап підлягає підтвердження"
 
-#: .\tournament\services.py:488 .\tournament\services.py:548
+#: .\tournament\services.py:500 .\tournament\services.py:560
 msgid "To be confirmed"
 msgstr "Буде підтверджено"
 
-#: .\tournament\services.py:543
+#: .\tournament\services.py:555
 msgid "Stadium to be confirmed"
 msgstr "Стадіон уточнюється"
 
@@ -855,7 +856,7 @@ msgstr[3] "Ви ще не зробили ставки на наступні ма
 
 #: .\tournament\templates\tournament\email\bet_reminder.html:10
 #: .\tournament\templates\tournament\email\bet_reminder.txt:6
-#: .\tournament\templates\tournament\open_biddings.html:97
+#: .\tournament\templates\tournament\open_biddings.html:102
 #: .\tournament\templates\tournament\pending_bids.html:25
 #: .\tournament\templates\tournament\schedules.html:27
 #: .\tournament\templates\tournament\schedules.html:78
@@ -866,13 +867,13 @@ msgstr "Початок"
 #: .\tournament\templates\tournament\email\bet_reminder.html:11
 #: .\tournament\templates\tournament\email\bet_reminder.txt:6
 #: .\tournament\templates\tournament\email\bet_reminder.txt:7
-#: .\tournament\templates\tournament\open_biddings.html:175
+#: .\tournament\templates\tournament\open_biddings.html:180
 msgid "at"
 msgstr "в"
 
 #: .\tournament\templates\tournament\email\bet_reminder.html:11
 #: .\tournament\templates\tournament\email\bet_reminder.txt:7
-#: .\tournament\templates\tournament\open_biddings.html:101
+#: .\tournament\templates\tournament\open_biddings.html:106
 msgid "Betting closes"
 msgstr "Ставки закрито"
 
@@ -979,7 +980,7 @@ msgid "L"
 msgstr "L"
 
 #: .\tournament\templates\tournament\groups.html:39
-#: .\tournament\templates\tournament\played_bids.html:51
+#: .\tournament\templates\tournament\played_bids.html:63
 msgid "Points"
 msgstr "Очки"
 
@@ -1025,6 +1026,7 @@ msgid "Match dates, kickoff times, and venues"
 msgstr "Дати матчів, час початку та стадіони"
 
 #: .\tournament\templates\tournament\info.html:28
+#: .\tournament\templates\tournament\open_biddings.html:71
 msgid "FIFA world rankings for the finalists"
 msgstr "Світові рейтинги FIFA для фіналістів"
 
@@ -1062,15 +1064,15 @@ msgstr "Ви ще не зробили ставку"
 msgid "Show previous matches for %(team)s"
 msgstr "Показати попередні матчі команди %(team)s"
 
-#: .\tournament\templates\tournament\open_biddings.html:74
+#: .\tournament\templates\tournament\open_biddings.html:79
 msgid "You made a bet"
 msgstr "Ви зробили ставку"
 
-#: .\tournament\templates\tournament\open_biddings.html:76
+#: .\tournament\templates\tournament\open_biddings.html:81
 msgid "You and 1 friend made bets"
 msgstr "Ви та 1 друг робили ставки"
 
-#: .\tournament\templates\tournament\open_biddings.html:78
+#: .\tournament\templates\tournament\open_biddings.html:83
 #, python-format
 msgid "You and %(counter)s friend made bets"
 msgid_plural "You and %(counter)s friends made bets"
@@ -1079,15 +1081,15 @@ msgstr[1] "Ви та %(counter)s друзі зробили ставки"
 msgstr[2] "Ви та %(counter)s друзів зробили ставки"
 msgstr[3] "Ви та %(counter)s друга зробили ставки"
 
-#: .\tournament\templates\tournament\open_biddings.html:81
+#: .\tournament\templates\tournament\open_biddings.html:86
 msgid "No bids yet for this match"
 msgstr "На цей матч ще немає ставок"
 
-#: .\tournament\templates\tournament\open_biddings.html:83
+#: .\tournament\templates\tournament\open_biddings.html:88
 msgid "1 friend made a bet"
 msgstr "1 друг зробив парі"
 
-#: .\tournament\templates\tournament\open_biddings.html:85
+#: .\tournament\templates\tournament\open_biddings.html:90
 #, python-format
 msgid "%(counter)s friend made a bet"
 msgid_plural "%(counter)s friends made bets"
@@ -1096,32 +1098,32 @@ msgstr[1] "%(counter)s друзі зробили ставки"
 msgstr[2] "%(counter)s друзів зробили ставки"
 msgstr[3] "%(counter)s друга зробили ставки"
 
-#: .\tournament\templates\tournament\open_biddings.html:107
-#: .\tournament\templates\tournament\open_biddings.html:131
-#: .\tournament\templates\tournament\open_biddings.html:158
-#: .\tournament\templates\tournament\open_biddings.html:161
+#: .\tournament\templates\tournament\open_biddings.html:112
+#: .\tournament\templates\tournament\open_biddings.html:136
+#: .\tournament\templates\tournament\open_biddings.html:163
+#: .\tournament\templates\tournament\open_biddings.html:166
 msgid ""
 "Placing or altering the bet is no longer possible as the deadline has passed."
 msgstr ""
 "Зробити чи змінити ставку більше неможливо, оскільки кінцевий термін минув."
 
-#: .\tournament\templates\tournament\open_biddings.html:159
+#: .\tournament\templates\tournament\open_biddings.html:164
 msgid "Update bet"
 msgstr "Оновити ставку"
 
-#: .\tournament\templates\tournament\open_biddings.html:159
+#: .\tournament\templates\tournament\open_biddings.html:164
 msgid "Place bet"
 msgstr "Зробіть ставку"
 
-#: .\tournament\templates\tournament\open_biddings.html:162
+#: .\tournament\templates\tournament\open_biddings.html:167
 msgid "Cancel bet"
 msgstr "Скасувати ставку"
 
-#: .\tournament\templates\tournament\open_biddings.html:170
+#: .\tournament\templates\tournament\open_biddings.html:175
 msgid "No matches match the selected filters."
 msgstr "Немає матчів, що відповідають вибраним фільтрам."
 
-#: .\tournament\templates\tournament\open_biddings.html:175
+#: .\tournament\templates\tournament\open_biddings.html:180
 msgid ""
 "No bids can be placed at the moment as no match starts within the next 144 "
 "hours. Please come back here later. The nearest match is"
@@ -1129,19 +1131,19 @@ msgstr ""
 "Наразі не можна робити ставки, оскільки протягом наступних 144 годин жоден "
 "матч не розпочнеться. Будь ласка, поверніться сюди пізніше. Найближчий матч"
 
-#: .\tournament\templates\tournament\open_biddings.html:175
+#: .\tournament\templates\tournament\open_biddings.html:180
 msgid "on"
 msgstr "на"
 
-#: .\tournament\templates\tournament\open_biddings.html:175
+#: .\tournament\templates\tournament\open_biddings.html:180
 msgid "and you can"
 msgstr "і ти можеш"
 
-#: .\tournament\templates\tournament\open_biddings.html:175
+#: .\tournament\templates\tournament\open_biddings.html:180
 msgid "bet from"
 msgstr "ставка від"
 
-#: .\tournament\templates\tournament\open_biddings.html:177
+#: .\tournament\templates\tournament\open_biddings.html:182
 msgid ""
 "No bids can be placed at the moment. There are no future matches in the "
 "current schedule."
@@ -1149,54 +1151,55 @@ msgstr ""
 "На даний момент не можна робити ставки. У поточному розкладі немає майбутніх "
 "матчів."
 
-#: .\tournament\templates\tournament\open_biddings.html:185
+#: .\tournament\templates\tournament\open_biddings.html:190
 msgid "Confirm action"
 msgstr "Підтвердити дію"
 
-#: .\tournament\templates\tournament\open_biddings.html:186
+#: .\tournament\templates\tournament\open_biddings.html:191
 msgid "Are you sure you want to continue?"
 msgstr "Ви впевнені, що бажаєте продовжити?"
 
-#: .\tournament\templates\tournament\open_biddings.html:188
+#: .\tournament\templates\tournament\open_biddings.html:193
 msgid "No, cancel"
 msgstr "Ні, скасувати"
 
-#: .\tournament\templates\tournament\open_biddings.html:189
+#: .\tournament\templates\tournament\open_biddings.html:194
 msgid "Yes, proceed"
 msgstr "Так, продовжуйте"
 
-#: .\tournament\templates\tournament\open_biddings.html:197
+#: .\tournament\templates\tournament\open_biddings.html:202
 msgid "No completed matches yet."
 msgstr "Завершених матчів ще немає."
 
-#: .\tournament\templates\tournament\open_biddings.html:204
-#: .\tournament\templates\tournament\played_bids.html:150
+#: .\tournament\templates\tournament\open_biddings.html:209
+#: .\tournament\templates\tournament\played_bids.html:162
+#: .\tournament\templates\tournament\played_bids.html:213
 msgid "Close"
 msgstr "Закрити"
 
-#: .\tournament\templates\tournament\open_biddings.html:216
+#: .\tournament\templates\tournament\open_biddings.html:221
 msgid "Use whole numbers from 0 to 9 for both teams."
 msgstr "Використовуйте цілі числа від 0 до 9 для обох команд."
 
-#: .\tournament\templates\tournament\open_biddings.html:217
-#: .\tournament\views.py:337
+#: .\tournament\templates\tournament\open_biddings.html:222
+#: .\tournament\views.py:338
 msgid "A knockout match prediction cannot be a draw."
 msgstr "Прогноз на матч плей-офф не може передбачати нічию."
 
-#: .\tournament\templates\tournament\open_biddings.html:218
+#: .\tournament\templates\tournament\open_biddings.html:223
 msgid ""
 "This action is no longer possible because the betting deadline has passed."
 msgstr "Ця дія більше неможлива, оскільки минув кінцевий термін для ставок."
 
-#: .\tournament\templates\tournament\open_biddings.html:219
+#: .\tournament\templates\tournament\open_biddings.html:224
 msgid "Are you sure you want to cancel this bet?"
 msgstr "Ви впевнені, що хочете скасувати цю ставку?"
 
-#: .\tournament\templates\tournament\open_biddings.html:220
+#: .\tournament\templates\tournament\open_biddings.html:225
 msgid "Are you sure you want to update this bet?"
 msgstr "Ви впевнені, що бажаєте оновити цю ставку?"
 
-#: .\tournament\templates\tournament\open_biddings.html:221
+#: .\tournament\templates\tournament\open_biddings.html:226
 msgid "Are you sure you want to place this bet?"
 msgstr "Ви впевнені, що хочете зробити цю ставку?"
 
@@ -1277,79 +1280,88 @@ msgstr "Перегляньте поточні ставки"
 msgid "Summary"
 msgstr "Підсумкова таблиця"
 
-#: .\tournament\templates\tournament\played_bids.html:28
+#: .\tournament\templates\tournament\played_bids.html:33
+msgid "Open historic points balance chart"
+msgstr "Відкрити графік історії балансу балів"
+
+#: .\tournament\templates\tournament\played_bids.html:35
 msgid "Description"
 msgstr "опис"
 
-#: .\tournament\templates\tournament\played_bids.html:47
-#: .\tournament\templates\tournament\played_bids.html:169
+#: .\tournament\templates\tournament\played_bids.html:59
+#: .\tournament\templates\tournament\played_bids.html:181
 msgid "Player"
 msgstr "гравець"
 
-#: .\tournament\templates\tournament\played_bids.html:48
+#: .\tournament\templates\tournament\played_bids.html:60
 msgid "Bets"
 msgstr "Ставки"
 
-#: .\tournament\templates\tournament\played_bids.html:49
+#: .\tournament\templates\tournament\played_bids.html:61
 msgid "Wins"
 msgstr "Перемоги"
 
-#: .\tournament\templates\tournament\played_bids.html:50
+#: .\tournament\templates\tournament\played_bids.html:62
 msgid "Semi-wins"
 msgstr "Другі призи"
 
-#: .\tournament\templates\tournament\played_bids.html:68
+#: .\tournament\templates\tournament\played_bids.html:80
 msgid "No users have a settled bid yet."
 msgstr "Жоден користувач ще не встановив ставку."
 
-#: .\tournament\templates\tournament\played_bids.html:74
+#: .\tournament\templates\tournament\played_bids.html:86
 msgid "Details"
 msgstr "Детально"
 
-#: .\tournament\templates\tournament\played_bids.html:80
-#: .\tournament\templates\tournament\played_bids.html:131
+#: .\tournament\templates\tournament\played_bids.html:92
+#: .\tournament\templates\tournament\played_bids.html:143
 msgid "Matches"
 msgstr "МАТЧІ"
 
-#: .\tournament\templates\tournament\played_bids.html:105
-#: .\tournament\templates\tournament\played_bids.html:170
+#: .\tournament\templates\tournament\played_bids.html:117
+#: .\tournament\templates\tournament\played_bids.html:182
 msgid "Bet"
 msgstr "Ставка"
 
-#: .\tournament\templates\tournament\played_bids.html:109
-#: .\tournament\templates\tournament\played_bids.html:171
+#: .\tournament\templates\tournament\played_bids.html:121
+#: .\tournament\templates\tournament\played_bids.html:183
 msgid "Bet price"
 msgstr "Ціна ставки"
 
-#: .\tournament\templates\tournament\played_bids.html:113
+#: .\tournament\templates\tournament\played_bids.html:125
 msgid "Clean win points"
 msgstr "Чисті виграшні бали"
 
-#: .\tournament\templates\tournament\played_bids.html:117
+#: .\tournament\templates\tournament\played_bids.html:129
 msgid "Second prize points"
 msgstr "Другі призові бали"
 
-#: .\tournament\templates\tournament\played_bids.html:121
+#: .\tournament\templates\tournament\played_bids.html:133
 msgid "Returned points"
 msgstr "Повернені бали"
 
-#: .\tournament\templates\tournament\played_bids.html:132
+#: .\tournament\templates\tournament\played_bids.html:144
 msgid "Your points"
 msgstr "Ваші бали"
 
-#: .\tournament\templates\tournament\played_bids.html:172
+#: .\tournament\templates\tournament\played_bids.html:184
 msgid "Clean win"
 msgstr "Чиста перемога"
 
-#: .\tournament\templates\tournament\played_bids.html:173
+#: .\tournament\templates\tournament\played_bids.html:185
 msgid "Semi-win"
 msgstr "Другий приз"
 
-#: .\tournament\templates\tournament\played_bids.html:174
+#: .\tournament\templates\tournament\played_bids.html:186
 msgid "Returned"
 msgstr "Повернувся"
 
-#: .\tournament\templates\tournament\played_bids.html:199
+#: .\tournament\templates\tournament\played_bids.html:215
+#: .\tournament\templates\tournament\played_bids.html:224
+msgid "Historic cumulative points balance"
+msgstr "Історія накопичувального балансу балів"
+
+#: .\tournament\templates\tournament\played_bids.html:233
 msgid "No bids have been settled yet."
 msgstr "Пропозиції ще не прийняті."
 
@@ -1809,11 +1821,11 @@ msgid "Fixtures will appear when supplied by the competition data provider."
 msgstr ""
 "Розкладки відображатимуться, якщо їх надасть постачальник даних про змагання."
 
-#: .\tournament\views.py:282
+#: .\tournament\views.py:283
 msgid "This match is no longer available for betting."
 msgstr "Цей матч більше не доступний для ставок."
 
-#: .\tournament\views.py:290 .\tournament\views.py:305
+#: .\tournament\views.py:291 .\tournament\views.py:306
 msgid ""
 "This bet can no longer be placed, altered, or cancelled because the betting "
 "deadline has passed."
@@ -1821,27 +1833,27 @@ msgstr ""
 "Цю ставку більше не можна зробити, змінити чи скасувати, оскільки минув "
 "кінцевий термін для ставок."
 
-#: .\tournament\views.py:314
+#: .\tournament\views.py:315
 msgid "Your bet has been cancelled."
 msgstr "Вашу ставку скасовано."
 
-#: .\tournament\views.py:316
+#: .\tournament\views.py:317
 msgid "No existing bet was found to cancel."
 msgstr "Не знайдено існуючої ставки для скасування."
 
-#: .\tournament\views.py:320
+#: .\tournament\views.py:321
 msgid "Unknown betting action."
 msgstr "Невідома дія ставок."
 
-#: .\tournament\views.py:330
+#: .\tournament\views.py:331
 msgid "Enter a complete score using whole numbers from 0 to 9."
 msgstr "Введіть повний бал, використовуючи цілі числа від 0 до 9."
 
-#: .\tournament\views.py:346
+#: .\tournament\views.py:347
 msgid "Your bet has been updated."
 msgstr "Вашу ставку оновлено."
 
-#: .\tournament\views.py:348
+#: .\tournament\views.py:349
 msgid "Your bet has been placed."
 msgstr "Ваша ставка зроблена."
 
