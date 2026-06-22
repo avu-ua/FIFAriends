@@ -38,7 +38,7 @@
                         </svg>
                       </button>
                     </th>
-                    {% for user in users %}<th scope="col">{{ user.nickname }}</th>{% endfor %}
+                    {% for summary in summaries %}<th scope="col">{{ summary.user.nickname }}</th>{% endfor %}
                   </tr>
                 </thead>
                 <tbody>

@@ -89,7 +89,13 @@ def build_played_bids_data(current_user=None, snapshot=None):
             }
         )
 
-    summaries = list(summary_by_user.values())
+    summaries = sorted(
+        summary_by_user.values(),
+        key=lambda summary: (
+            -summary["points_balance"],
+            summary["user"].nickname.casefold(),
+        ),
+    )
     summary_lines = [
         {
             "label": _("Number of bets"),
@@ -138,10 +144,10 @@ def build_played_bids_data(current_user=None, snapshot=None):
         "matches": chart_matches,
         "series": [
             {
-                "name": user.nickname,
-                "values": chart_values[user.pk],
+                "name": summary["user"].nickname,
+                "values": chart_values[summary["user"].pk],
             }
-            for user in users
+            for summary in summaries
         ],
     }
 

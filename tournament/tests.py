@@ -1390,6 +1390,39 @@ class TournamentTests(TestCase):
         self.assertEqual(series[self.user.nickname], [100, 0])
         self.assertEqual(series[friend.nickname], [-100, 0])
 
+    def test_played_bids_summary_and_chart_series_are_sorted_by_points(self):
+        friend = User.objects.create_user(
+            "leader@example.com",
+            "Points Leader",
+            "WorldCup!2026",
+            is_active=True,
+        )
+        created = self.betting_now()
+        self.create_bet(self.user, 9001, (0, 0), created)
+        self.create_bet(friend, 9001, (2, 1), created + timedelta(seconds=1))
+
+        data = build_played_bids_data(
+            snapshot=SimpleNamespace(
+                payload=self.settlement_payload(),
+                fetched_at=created,
+                last_error="",
+            )
+        )
+
+        expected_order = [friend.nickname, self.user.nickname]
+        self.assertEqual(
+            [summary["user"].nickname for summary in data["summaries"]],
+            expected_order,
+        )
+        self.assertEqual(
+            [series["name"] for series in data["chart_data"]["series"]],
+            expected_order,
+        )
+        self.assertEqual(
+            data["summary_lines"][-1]["values"],
+            [100, -100],
+        )
+
     @patch("tournament.views.get_snapshot")
     def test_played_bids_uses_requested_ukrainian_headers(self, get_snapshot):
         get_snapshot.return_value = SimpleNamespace(
